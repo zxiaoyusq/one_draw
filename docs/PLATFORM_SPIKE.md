@@ -4,9 +4,11 @@
 
 ## 结论
 
-**BLOCKED**
+**KNOWN ISSUE**
 
-标准 WebGL 构建已通过；微信小游戏转换未能执行。阻塞原因是官方微信小游戏转换 SDK 在 Unity `6000.5.1f1` 导入后产生编译错误，Unity 无法进入可转换状态。未降级 Unity，未修改 SDK 源码，未伪造微信开发者工具或真机结果。
+标准 WebGL 构建已通过；按 D-006 将官方微信小游戏转换 SDK 固定为 embedded package 并补丁后，Unity `6000.5.1f1` 下已可编译并完成微信小游戏转换，生成 `minigame/project.config.json` 等产物。
+
+未伪造外部验证：本机未发现微信开发者工具 CLI，未在微信开发者工具或手机上运行转换产物。因此平台结论不是 PASS，而是 KNOWN ISSUE。
 
 ## 环境
 
@@ -20,11 +22,13 @@
 ## 微信转换 SDK
 
 - 官方仓库：<https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk>
-- 安装 URL：`https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk.git#ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228`
 - commit：`ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228`
 - 包名：`com.qq.weixin.minigame`
 - `package.json` version：`0.1.1`
 - `package.json` Unity baseline：`2019.4.29f1`
+- 当前接入方式：embedded package，路径 `game/Packages/com.qq.weixin.minigame/`
+- 本地补丁：`Runtime/WXRuntimeExtDef.cs` 在 Unity 6000 使用 `Object.GetEntityId().GetHashCode()`，旧版本保留 `Object.GetInstanceID()`
+- 上游说明：`game/Packages/com.qq.weixin.minigame/UPSTREAM.md`
 
 ## 执行记录
 
@@ -44,46 +48,48 @@
    - errors：`0`
    - warnings：`0`
    - 构建产物未提交。
-   - Unity 构建预处理自动保存了 `DefaultVolumeProfile.asset`、`PC_RPAsset.asset`、`UniversalRenderPipelineGlobalSettings.asset` 和 `ProjectSettings.asset` 的设置变化；保留这些项目设置变化，构建输出目录不提交。
-5. 安装微信转换 SDK：
-   - job：`a99169c2c58141e6aa8f07054054576b`
-   - 结果：Package Manager install succeeded
-   - 之后 Unity 编译失败，无法执行转换。
-6. 移除 SDK，恢复项目编译状态；最终 Console 为 `0` 条。
+5. 官方 Git package 首次导入后阻塞：
+   - `WXRuntimeExtDef.cs` 调用 `Object.GetInstanceID()`，在 Unity `6000.5.1f1` 报 CS0619。
+   - 已记录为 `BUG-0003`，本次通过 D-006 embedded package 补丁解决。
+6. 微信转换：
+   - 配置路径：`Assets/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset`
+   - 项目名：`one_draw_task020_spike`
+   - AppID：`wx0000000000000000`，仅用于 Spike 的占位值
+   - 相对输出：`Builds/TASK-020-WeChatPatched`
+   - 调用：`WeChatWASM.WXEditorWin.DoExport(true)`
+   - 结果：日志出现 `[Converter] All done!`
+   - 生成内容：`minigame/project.config.json`、`game.js`、`game.json`、`webgl.wasm.framework.unityweb.js`、`wasmcode/*.br` 等
+   - 转换产物已在记录证据后删除，未提交构建输出。
 
-## 阻塞错误
+## 已知问题
 
-```text
-Library\PackageCache\com.qq.weixin.minigame@ed4ad28f433c\Runtime\WXRuntimeExtDef.cs(135,28): error CS0619: 'Object.GetInstanceID()' is obsolete: 'GetInstanceID is deprecated. Use GetEntityId instead. This will be removed in a future version.'
-```
+- 未在微信开发者工具中打开转换产物；本机常见 Tencent/本地安装目录和 PATH 未发现可调用的开发者工具 CLI。
+- 未做手机真机验证，因此触控、音频、前后台、基础库版本兼容性仍未证明。
+- 转换过程中 SDK 输出过一条非阻断 `Exception` 日志：`UnMatched WXReplaceRules rule: return *handleException(e);?`；之后仍打印 `[Converter] All done!`。
+- SDK 当前仍有 6 条编译 warning，均来自 SDK 自身的 obsolete API 或未使用字段；无 C# compile error。
 
-同次 Console 还出现：
+## 人工验证步骤
 
-```text
-Failed to find entry-points:
-```
+1. 安装并登录微信开发者工具。
+2. 从 Unity 重新执行微信转换，或打开本任务同等配置生成的 `Builds/TASK-020-WeChatPatched/minigame`。
+3. 在微信开发者工具中导入 `minigame/project.config.json` 所在目录。
+4. 点击 `Play Beep`，确认按钮日志、音频、Canvas 比例和屏幕尺寸文本。
+5. 真机运行同一场景，记录设备型号、基础库版本、前后台切换、触控、音频、日志和截图。
 
-## 未执行的人工验证
+## 最终验证
 
-由于 SDK 导入后编译失败，没有生成微信小游戏转换工程，因此以下步骤未执行：
-
-- 在微信开发者工具中导入转换结果。
-- 验证开发者工具内点击、Canvas 比例、音频和日志。
-- 在手机上验证触控、音频、前后台和日志。
-
-阻塞解除后的人工步骤：
-
-1. 使用兼容 Unity `6000.5.1f1` 的微信转换 SDK 或官方修复 commit。
-2. 重新转换标准 WebGL 输出或由 SDK 直接转换 Unity WebGL 构建。
-3. 在微信开发者工具打开转换产物。
-4. 点击 `Play Beep`，确认日志、音频、Canvas 比例和屏幕尺寸文本。
-5. 真机运行同一场景，记录设备型号、基础库版本、日志和截图。
+- `WechatSpikeProbe.cs` validate：0 errors，0 warnings。
+- EditMode tests：2 total，2 passed，0 failed。
+- PlayMode runner：Succeeded；当前无 authored PlayMode test cases，0 failed。
+- 最终 Console：清理测试噪声后 0 entries。
 
 ## 保留证据
 
 - `artifacts/evals/TASK-020/verification.md`
 - `artifacts/evals/TASK-020/webgl_build.json`
 - `artifacts/evals/TASK-020/sdk_error.json`
+- `artifacts/evals/TASK-020/sdk_patch.md`
+- `artifacts/evals/TASK-020/wechat_conversion.md`
 - `artifacts/evals/TASK-020/test_results.json`
 - `artifacts/evals/TASK-020/console_final.json`
 - `artifacts/evals/TASK-020/webgl_smoke_gameview.png`

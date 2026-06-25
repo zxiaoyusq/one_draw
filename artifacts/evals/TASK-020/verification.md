@@ -35,29 +35,38 @@ Date: 2026-06-25
 - Warnings: `0`
 - Build output was removed after recording evidence and is not committed.
 
-## WeChat SDK
+## WeChat SDK Patch
 
 - Repository: `https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk`
-- Install URL: `https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk.git#ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228`
 - Commit: `ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228`
 - Package: `com.qq.weixin.minigame`
 - Package version: `0.1.1`
-- Package Manager install job: `a99169c2c58141e6aa8f07054054576b`
-- Install result: succeeded
-- Unity compile result after import: failed
+- Decision: D-006
+- Current package path: `game/Packages/com.qq.weixin.minigame/`
+- Patch: `Runtime/WXRuntimeExtDef.cs` uses `Object.GetEntityId().GetHashCode()` on Unity 6000 and keeps `Object.GetInstanceID()` for older Unity versions.
+- Compile result after patch: no C# compile errors.
+- Remaining SDK compile warnings: 6, all in SDK editor code.
 
-## Blocker
+## WeChat Conversion
 
-```text
-Library\PackageCache\com.qq.weixin.minigame@ed4ad28f433c\Runtime\WXRuntimeExtDef.cs(135,28): error CS0619: 'Object.GetInstanceID()' is obsolete: 'GetInstanceID is deprecated. Use GetEntityId instead. This will be removed in a future version.'
-```
+- Config asset: `Assets/WX-WASM-SDK-V2/Editor/MiniGameConfig.asset`
+- Project name: `one_draw_task020_spike`
+- AppID: `wx0000000000000000`
+- Output path used during run: `Builds/TASK-020-WeChatPatched`
+- Invocation: `WeChatWASM.WXEditorWin.DoExport(true)`
+- Result evidence: Editor log printed `[Converter] All done!`
+- Generated output included `minigame/project.config.json`, `game.js`, `game.json`, `webgl.wasm.framework.unityweb.js`, and `wasmcode/*.br`.
+- Conversion output was removed after recording evidence and is not committed.
 
-The SDK was removed after recording the error so the Unity project returns to a compilable state.
+## Known Issues
+
+- WeChat Developer Tools CLI was not found in PATH or common Tencent/local install directories.
+- Developer Tools import and phone run were not executed.
+- Conversion logged one non-blocking SDK `Exception`: `UnMatched WXReplaceRules rule: return *handleException(e);?`
 
 ## Final Checks
 
 - Script validation for `WechatSpikeProbe.cs`: `0` errors, `0` warnings.
-- Scene validation for `TASK020_WebGLSmoke`: `0` issues, `0` missing scripts, `0` broken prefabs.
 - EditMode tests: `2` total, `2` passed, `0` failed.
-- PlayMode runner: `0` failed.
-- Final Console after SDK removal and test runner cleanup: `0` entries.
+- PlayMode runner: succeeded; project currently has `0` authored PlayMode test cases, `0` failed.
+- Final Console after clearing test runner noise: `0` entries.

@@ -29,6 +29,15 @@
 - 状态：ACCEPTED
 - 原因：避免为可能被推翻的地图和机制提前生产大批素材。
 
+## D-006 — 临时嵌入并补丁微信转换 SDK
+
+- 状态：ACCEPTED
+- 背景：TASK-020 使用官方 `com.qq.weixin.minigame` SDK commit `ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228` 时，Unity `6000.5.1f1` 对 `Object.GetInstanceID()` 报 CS0619 编译错误，阻塞微信转换验证。
+- 选择：将该官方 SDK commit 作为 embedded package 固定在 `game/Packages/com.qq.weixin.minigame/`，只修改 `WXRuntimeExtDef.cs` 中对象 ID 获取逻辑：Unity 6000 使用 `GetEntityId().GetHashCode()`，旧版本保留 `GetInstanceID()`。
+- 替代方案：等待官方 Unity 6000 兼容 commit；或降级 Unity。等待会阻塞平台 Spike，降级与当前技术基线冲突。
+- 影响：仓库会暂时包含第三方 SDK 源码和一处可审计补丁；后续若官方发布兼容版本，应移除 embedded package 并回到官方 Git dependency。
+- 日期：2026-06-25
+
 ## 新决策模板
 
 ```text
