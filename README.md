@@ -6,7 +6,7 @@
 
 - 引擎：Unity `6000.5.1f1`（Unity 6.5）
 - Unity 工程目录：`game/`
-- 模板：2D Core / Built-in Render Pipeline
+- 模板：2D URP / URP 2D Renderer
 - 首要平台：Unity Editor、WebGL
 - 目标平台验证：微信小游戏快适配
 - 画面方向：竖屏 9:16
@@ -15,7 +15,7 @@
 ## 人工前置步骤
 
 1. 使用 Unity Hub 安装 Unity `6000.5.1f1`，同时安装 Web Build Support。
-2. 在本仓库的 `game/` 创建 2D Core 项目并打开一次。
+2. 在本仓库的 `game/` 创建 2D URP 项目并打开一次，渲染器使用 URP 2D Renderer。
 3. 在 Unity Package Manager 安装 MCP for Unity：
 
 ```text

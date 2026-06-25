@@ -3,7 +3,7 @@
 ## 1. 基线
 
 - Unity：`6000.5.1f1`
-- 模板：2D Core，Built-in Render Pipeline
+- 模板：2D URP，URP 2D Renderer
 - 目标：Editor、WebGL、微信小游戏快适配验证
 - UI：uGUI + TextMeshPro
 - 输入：统一指针抽象，Editor 鼠标与触屏共用绘制接口

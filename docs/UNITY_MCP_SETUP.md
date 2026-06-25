@@ -4,7 +4,7 @@
 
 - 安装 Unity `6000.5.1f1`。
 - 安装 Web Build Support。
-- 在仓库根目录创建 `game/` 2D Core 项目。
+- 在仓库根目录创建 `game/` 2D URP 项目，渲染器使用 URP 2D Renderer。
 - 立即把 `game/ProjectSettings/ProjectVersion.txt` 提交到 Git，以固定编辑器版本。
 
 ## 2. 安装 MCP for Unity

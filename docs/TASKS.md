@@ -45,7 +45,7 @@
 
 ## TASK-010 — Unity 6.5 项目与 MCP 冒烟
 
-**人工前置**：用户已在 `game/` 创建 Unity 6000.5.1f1 2D Core 工程并安装 MCP for Unity，Bridge 已启动。
+**人工前置**：用户已在 `game/` 创建 Unity 6000.5.1f1 2D URP 工程，渲染器使用 URP 2D Renderer，并安装 MCP for Unity，Bridge 已启动。
 
 **目标**：证明 Codex 能读取和安全操作正确 Unity 实例。
 

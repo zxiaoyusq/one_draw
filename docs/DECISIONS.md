@@ -7,11 +7,12 @@
 - 影响：微信转换插件兼容性必须在 M0 单独冒烟，不假设天然兼容。
 - 日期：2026-06-25
 
-## D-002 — 2D Core / Built-in Render Pipeline
+## D-002 — 2D URP / URP 2D Renderer
 
 - 状态：ACCEPTED
-- 原因：MVP 以 Sprite、LineRenderer、简单粒子为主，优先降低 WebGL/小游戏渲染与包体复杂度。
-- 后果：不使用依赖 URP 2D Light 的核心视觉效果。
+- 原因：当前工程已采用 URP；MVP 仍以 Sprite、LineRenderer、简单粒子和 2D 场景为主，使用 URP 2D Renderer 统一移动端/WebGL 渲染基线。
+- 后果：允许使用 URP 2D Renderer 支持的 2D Light 和 Sprite-Lit 能力，但不得把核心玩法依赖复杂实时光照或高成本后处理。
+- 日期：2026-06-25
 
 ## D-003 — 运行时 UI 使用 uGUI
 
