@@ -1,0 +1,303 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace OneStrokeDemon
+{
+    public sealed class EdictController : MonoBehaviour
+    {
+        private readonly List<EnemyController> enemyBuffer = new List<EnemyController>(64);
+        private readonly List<EnemyController> affectedBuffer = new List<EnemyController>(32);
+
+        [SerializeField] private RuneForceController runeForce;
+        [SerializeField] private OpenRuneRuntime runeRuntime;
+        [SerializeField] private WaveController waveController;
+        [SerializeField] private Button edictButton;
+        [SerializeField] private int baseDamage = 15;
+        [SerializeField] private int damagePerMark = 8;
+        [SerializeField] private float openPulseRadius = 0.55f;
+
+        private bool buttonListenerRegistered;
+
+        public int CastCount { get; private set; }
+        public int LastAffectedEnemyCount { get; private set; }
+        public int LastTotalDamage { get; private set; }
+        public bool LastCastUsedFireWindCombo { get; private set; }
+        public Vector3 LastFireWindComboCenter { get; private set; }
+
+        public void Configure(RuneForceController force, OpenRuneRuntime runtime, WaveController waves)
+        {
+            runeForce = force;
+            runeRuntime = runtime;
+            waveController = waves;
+            UpdateButtonState();
+        }
+
+        public void SetEdictButton(Button button)
+        {
+            if (edictButton == button)
+            {
+                UpdateButtonState();
+                return;
+            }
+
+            if (edictButton != null)
+            {
+                UnregisterButtonListener();
+            }
+
+            edictButton = button;
+            RegisterButtonListener();
+
+            UpdateButtonState();
+        }
+
+        public bool TryCast()
+        {
+            ResolveReferences();
+            enemyBuffer.Clear();
+            if (waveController != null)
+            {
+                waveController.CopyActiveEnemies(enemyBuffer);
+            }
+            else
+            {
+                var enemies = FindObjectsByType<EnemyController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                for (var i = 0; i < enemies.Length; i++)
+                {
+                    enemyBuffer.Add(enemies[i]);
+                }
+            }
+
+            return TryCast(enemyBuffer);
+        }
+
+        public bool TryCast(IReadOnlyList<EnemyController> enemies)
+        {
+            ResolveReferences();
+            if (runeForce == null || !runeForce.TrySpendFull())
+            {
+                UpdateButtonState();
+                return false;
+            }
+
+            ApplyCurrentRune(enemies);
+            CastCount++;
+            UpdateButtonState();
+            return true;
+        }
+
+        public int ApplyCurrentRune(IReadOnlyList<EnemyController> enemies)
+        {
+            affectedBuffer.Clear();
+            LastAffectedEnemyCount = 0;
+            LastTotalDamage = 0;
+            LastCastUsedFireWindCombo = runeRuntime != null && runeRuntime.HasFireWindCombo;
+            LastFireWindComboCenter = Vector3.zero;
+
+            if (enemies == null)
+            {
+                return 0;
+            }
+
+            for (var i = 0; i < enemies.Count; i++)
+            {
+                var enemy = enemies[i];
+                if (!CanAffect(enemy) || !IsInsideCurrentRune(enemy.transform.position))
+                {
+                    continue;
+                }
+
+                affectedBuffer.Add(enemy);
+            }
+
+            for (var i = 0; i < affectedBuffer.Count; i++)
+            {
+                LastTotalDamage += DetonateMarks(affectedBuffer[i]);
+            }
+
+            LastAffectedEnemyCount = affectedBuffer.Count;
+            if (LastCastUsedFireWindCombo && affectedBuffer.Count > 0)
+            {
+                LastFireWindComboCenter = ComputeCenter(affectedBuffer);
+            }
+
+            return LastAffectedEnemyCount;
+        }
+
+        public int DetonateMarks(EnemyController enemy)
+        {
+            if (!CanAffect(enemy) || enemy.Damageable == null)
+            {
+                return 0;
+            }
+
+            var marks = enemy.Marks == null ? 0 : enemy.Marks.MarkCount;
+            var damage = Mathf.Max(0, baseDamage) + marks * Mathf.Max(0, damagePerMark);
+            if (enemy.Marks != null)
+            {
+                enemy.Marks.ClearMarks();
+            }
+
+            enemy.PlayHitFeedback();
+            enemy.Damageable.TakeDamage(damage);
+            return damage;
+        }
+
+        private void Awake()
+        {
+            ResolveReferences();
+        }
+
+        private void OnEnable()
+        {
+            ResolveReferences();
+            if (runeForce != null)
+            {
+                runeForce.ForceChanged += HandleForceChanged;
+            }
+
+            RegisterButtonListener();
+
+            UpdateButtonState();
+        }
+
+        private void OnDisable()
+        {
+            if (runeForce != null)
+            {
+                runeForce.ForceChanged -= HandleForceChanged;
+            }
+
+            UnregisterButtonListener();
+        }
+
+        private void ResolveReferences()
+        {
+            if (runeForce == null)
+            {
+                runeForce = GetComponent<RuneForceController>();
+            }
+
+            if (runeForce == null)
+            {
+                runeForce = FindAnyObjectByType<RuneForceController>();
+            }
+
+            if (runeRuntime == null)
+            {
+                runeRuntime = FindAnyObjectByType<OpenRuneRuntime>();
+            }
+
+            if (waveController == null)
+            {
+                waveController = GetComponent<WaveController>();
+            }
+
+            if (waveController == null)
+            {
+                waveController = FindAnyObjectByType<WaveController>();
+            }
+        }
+
+        private void HandleForceChanged(int current, int maximum)
+        {
+            UpdateButtonState();
+        }
+
+        private void UpdateButtonState()
+        {
+            if (edictButton != null)
+            {
+                edictButton.interactable = runeForce != null && runeForce.IsReady;
+            }
+        }
+
+        private void RegisterButtonListener()
+        {
+            if (edictButton == null || buttonListenerRegistered)
+            {
+                return;
+            }
+
+            edictButton.onClick.AddListener(HandleEdictButtonClicked);
+            buttonListenerRegistered = true;
+        }
+
+        private void UnregisterButtonListener()
+        {
+            if (edictButton == null || !buttonListenerRegistered)
+            {
+                return;
+            }
+
+            edictButton.onClick.RemoveListener(HandleEdictButtonClicked);
+            buttonListenerRegistered = false;
+        }
+
+        private void HandleEdictButtonClicked()
+        {
+            TryCast();
+        }
+
+        private bool IsInsideCurrentRune(Vector3 point)
+        {
+            if (runeRuntime == null)
+            {
+                return false;
+            }
+
+            var seal = runeRuntime.ActiveSealField;
+            if (seal != null)
+            {
+                return seal.ContainsPoint(point);
+            }
+
+            for (var i = 0; i < runeRuntime.ActiveSegmentCount; i++)
+            {
+                var segment = runeRuntime.GetActiveSegment(i);
+                if (segment != null && DistancePointToSegment(point, segment.StartPoint, segment.EndPoint) <= openPulseRadius)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool CanAffect(EnemyController enemy)
+        {
+            return enemy != null
+                && enemy.isActiveAndEnabled
+                && enemy.Damageable != null
+                && enemy.Damageable.IsAlive;
+        }
+
+        private static Vector3 ComputeCenter(IReadOnlyList<EnemyController> enemies)
+        {
+            var sum = Vector3.zero;
+            for (var i = 0; i < enemies.Count; i++)
+            {
+                sum += enemies[i].transform.position;
+            }
+
+            return sum / Mathf.Max(1, enemies.Count);
+        }
+
+        private static float DistancePointToSegment(Vector3 point, Vector3 start, Vector3 end)
+        {
+            var a = (Vector2)start;
+            var b = (Vector2)end;
+            var p = (Vector2)point;
+            var ab = b - a;
+            var lengthSquared = ab.sqrMagnitude;
+            if (lengthSquared <= Mathf.Epsilon)
+            {
+                return Vector2.Distance(p, a);
+            }
+
+            var t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / lengthSquared);
+            return Vector2.Distance(p, a + ab * t);
+        }
+    }
+}

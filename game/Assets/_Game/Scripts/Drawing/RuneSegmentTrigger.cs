@@ -101,6 +101,7 @@ namespace OneStrokeDemon
                 enemy.TryApplyWindKnockback(windKnockbackDistance, now, windCooldownSeconds);
             }
 
+            owner?.NotifyOpenRuneHit(enemy);
             return marked || slowed || damaged;
         }
 

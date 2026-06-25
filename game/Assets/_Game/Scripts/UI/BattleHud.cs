@@ -66,9 +66,14 @@ namespace OneStrokeDemon
                 cinnabarLabel.text = $"Cinnabar {cinnabarLength:0.#}";
             }
 
+            SetForce(force, 100);
+        }
+
+        public void SetForce(int current, int maximum)
+        {
             if (forceLabel != null)
             {
-                forceLabel.text = $"Force {force}";
+                forceLabel.text = $"Force {Mathf.Max(0, current)}/{Mathf.Max(1, maximum)}";
             }
         }
 

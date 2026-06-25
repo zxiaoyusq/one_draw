@@ -10,6 +10,9 @@ namespace OneStrokeDemon
         private readonly List<EnemyController> trackedEnemies = new List<EnemyController>();
         private readonly Dictionary<EnemyController, float> nextMarkTimes = new Dictionary<EnemyController, float>();
 
+        [SerializeField] private RuneForceController runeForce;
+        [SerializeField] private int markForceGain = 4;
+
         private PolygonCollider2D polygonCollider;
         private Rigidbody2D body;
         private Vector3[] polygonPoints = System.Array.Empty<Vector3>();
@@ -21,6 +24,11 @@ namespace OneStrokeDemon
         public int TrackedEnemyCount => trackedEnemies.Count;
         public int PolygonPointCount => polygonPoints.Length;
         public bool IsConfigured { get; private set; }
+
+        public void SetRuneForceController(RuneForceController controller)
+        {
+            runeForce = controller;
+        }
 
         public void Configure(
             Vector3[] points,
@@ -81,6 +89,44 @@ namespace OneStrokeDemon
             return true;
         }
 
+        public void TickTrackedEnemies(float now)
+        {
+            for (var i = trackedEnemies.Count - 1; i >= 0; i--)
+            {
+                var enemy = trackedEnemies[i];
+                if (enemy == null || !enemy.gameObject.activeInHierarchy || !ContainsPoint(enemy.transform.position))
+                {
+                    trackedEnemies.RemoveAt(i);
+                    if (enemy != null)
+                    {
+                        nextMarkTimes.Remove(enemy);
+                    }
+                    continue;
+                }
+
+                enemy.ApplySlow(slowSpeedMultiplier, markTickSeconds + 0.1f);
+                if (!nextMarkTimes.TryGetValue(enemy, out var nextMarkTime) || now < nextMarkTime)
+                {
+                    continue;
+                }
+
+                if (enemy.Marks != null)
+                {
+                    if (enemy.Marks.AddMark(1))
+                    {
+                        runeForce?.Gain(markForceGain);
+                    }
+
+                    if (enemy.Marks.MarkCount >= immobilizeMarkThreshold)
+                    {
+                        enemy.ApplyImmobilize(immobilizeSeconds);
+                    }
+                }
+
+                nextMarkTimes[enemy] = now + markTickSeconds;
+            }
+        }
+
         private void Awake()
         {
             EnsureComponents();
@@ -127,40 +173,6 @@ namespace OneStrokeDemon
             }
 
             TryTrackEnemy(other.GetComponentInParent<EnemyController>(), Time.time);
-        }
-
-        private void TickTrackedEnemies(float now)
-        {
-            for (var i = trackedEnemies.Count - 1; i >= 0; i--)
-            {
-                var enemy = trackedEnemies[i];
-                if (enemy == null || !enemy.gameObject.activeInHierarchy || !ContainsPoint(enemy.transform.position))
-                {
-                    trackedEnemies.RemoveAt(i);
-                    if (enemy != null)
-                    {
-                        nextMarkTimes.Remove(enemy);
-                    }
-                    continue;
-                }
-
-                enemy.ApplySlow(slowSpeedMultiplier, markTickSeconds + 0.1f);
-                if (!nextMarkTimes.TryGetValue(enemy, out var nextMarkTime) || now < nextMarkTime)
-                {
-                    continue;
-                }
-
-                if (enemy.Marks != null)
-                {
-                    enemy.Marks.AddMark(1);
-                    if (enemy.Marks.MarkCount >= immobilizeMarkThreshold)
-                    {
-                        enemy.ApplyImmobilize(immobilizeSeconds);
-                    }
-                }
-
-                nextMarkTimes[enemy] = now + markTickSeconds;
-            }
         }
 
         private void EnsureComponents()

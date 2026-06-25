@@ -35,6 +35,7 @@ namespace OneStrokeDemon
         public int CurrentWaveNumber => CurrentWaveIndex < 0 ? 0 : CurrentWaveIndex + 1;
         public int TotalWaves => waves == null ? 0 : waves.Length;
         public int ActiveEnemyCount => activeEnemies.Count;
+        public IReadOnlyList<EnemyController> ActiveEnemies => activeEnemies;
         public int SpawnedEnemyCount { get; private set; }
         public int ReturnedEnemyCount { get; private set; }
         public int WaveStartedCount { get; private set; }
@@ -104,6 +105,26 @@ namespace OneStrokeDemon
         public void SetPaused(bool paused)
         {
             IsPaused = paused;
+        }
+
+        public int CopyActiveEnemies(List<EnemyController> buffer)
+        {
+            if (buffer == null)
+            {
+                return 0;
+            }
+
+            buffer.Clear();
+            for (var i = 0; i < activeEnemies.Count; i++)
+            {
+                var enemy = activeEnemies[i];
+                if (enemy != null && enemy.isActiveAndEnabled)
+                {
+                    buffer.Add(enemy);
+                }
+            }
+
+            return buffer.Count;
         }
 
         private IEnumerator RunWaves()

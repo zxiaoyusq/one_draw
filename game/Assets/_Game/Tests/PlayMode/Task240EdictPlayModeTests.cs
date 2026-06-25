@@ -1,0 +1,96 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace OneStrokeDemon.Tests
+{
+    public sealed class Task240EdictPlayModeTests
+    {
+        [UnityTest]
+        public IEnumerator BattleSceneSupportsRuneForceEdictAndShrineAutoAttack()
+        {
+            SceneManager.LoadScene(MvpSceneNames.Battle);
+            yield return null;
+            yield return null;
+
+            var bootstrap = Object.FindAnyObjectByType<BattleBootstrap>();
+            Assert.That(bootstrap, Is.Not.Null);
+            Assert.That(bootstrap.PaperDemonPrefab, Is.Not.Null);
+            Assert.That(bootstrap.PaperDemonConfig, Is.Not.Null);
+
+            if (bootstrap.WaveController != null)
+            {
+                bootstrap.WaveController.RestartRun();
+                bootstrap.WaveController.SetPaused(true);
+                yield return null;
+            }
+
+            var runtime = Object.FindAnyObjectByType<OpenRuneRuntime>();
+            var force = Object.FindAnyObjectByType<RuneForceController>();
+            var edict = Object.FindAnyObjectByType<EdictController>();
+            var autoAttack = Object.FindAnyObjectByType<ShrineAutoAttack>();
+            var button = GameObject.Find("EdictButton")?.GetComponent<Button>();
+            Assert.That(runtime, Is.Not.Null);
+            Assert.That(force, Is.Not.Null);
+            Assert.That(edict, Is.Not.Null);
+            Assert.That(autoAttack, Is.Not.Null);
+            Assert.That(button, Is.Not.Null);
+
+            autoAttack.enabled = false;
+            runtime.ClearSegments();
+            force.ResetForce();
+
+            var pathObject = new GameObject("Task240Path");
+            var poolRoot = new GameObject("Task240PoolRoot");
+            var path = pathObject.AddComponent<WaypointPath>();
+            path.SetLocalPoints(new[]
+            {
+                new Vector3(-5f, 0.2f, 0f),
+                new Vector3(5f, 0.2f, 0f)
+            });
+
+            var pool = new ObjectPool<EnemyController>(bootstrap.PaperDemonPrefab, poolRoot.transform);
+            var enemy = pool.Get();
+            enemy.Spawn(bootstrap.PaperDemonConfig, path, bootstrap.Shrine, pool);
+            enemy.Mover.Stop();
+            enemy.transform.position = new Vector3(0f, 0.2f, 0f);
+            enemy.Damageable.ResetHealth(100);
+            enemy.Marks.AddMark(2);
+
+            runtime.ApplyStroke(new RuneStroke(
+                new[] { new Vector3(-1f, 0.2f, 0f), new Vector3(1f, 0.2f, 0f) },
+                new[] { new Vector3(-1f, 0.2f, 0f), new Vector3(1f, 0.2f, 0f) },
+                2f));
+
+            Assert.That(button.interactable, Is.False);
+            force.Gain(100);
+            yield return null;
+            Assert.That(button.interactable, Is.True);
+
+            Assert.That(edict.TryCast(new[] { enemy }), Is.True);
+            Assert.That(force.CurrentForce, Is.EqualTo(0));
+            Assert.That(enemy.Damageable.CurrentHealth, Is.EqualTo(69));
+            Assert.That(enemy.Marks.MarkCount, Is.EqualTo(0));
+            Assert.That(edict.LastAffectedEnemyCount, Is.EqualTo(1));
+
+            force.Gain(100);
+            enemy.Marks.AddMark(1);
+            Assert.That(edict.TryCast(new[] { enemy }), Is.True);
+            Assert.That(force.CurrentForce, Is.EqualTo(0));
+            Assert.That(enemy.Damageable.CurrentHealth, Is.EqualTo(46));
+            Assert.That(edict.CastCount, Is.GreaterThanOrEqualTo(2));
+
+            enemy.Marks.AddMark(1);
+            Assert.That(autoAttack.TryAttackOnce(new[] { enemy }), Is.True);
+            Assert.That(autoAttack.LastTarget, Is.EqualTo(enemy));
+            Assert.That(enemy.Damageable.CurrentHealth, Is.EqualTo(41));
+
+            Object.Destroy(pathObject);
+            Object.Destroy(poolRoot);
+            runtime.ClearSegments();
+        }
+    }
+}

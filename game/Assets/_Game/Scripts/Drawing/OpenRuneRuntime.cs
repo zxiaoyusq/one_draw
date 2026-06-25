@@ -13,9 +13,11 @@ namespace OneStrokeDemon
         [SerializeField] private Transform segmentRoot;
         [SerializeField] private SealFieldRuntime sealField;
         [SerializeField] private ElementNode[] elementNodes = System.Array.Empty<ElementNode>();
+        [SerializeField] private RuneForceController runeForce;
         [SerializeField] private int maxActivatedElementNodes = 2;
         [SerializeField] private float segmentWidth = 0.24f;
         [SerializeField] private int baseDamage = 10;
+        [SerializeField] private int openHitForceGain = 8;
         [SerializeField] private float segmentCooldownSeconds = 0.35f;
         [SerializeField] private float slowSpeedMultiplier = 0.8f;
         [SerializeField] private float slowSeconds = 0.8f;
@@ -46,6 +48,15 @@ namespace OneStrokeDemon
         public RuneElementFlags ActiveElements { get; private set; }
         public int ActiveElementNodeCount { get; private set; }
         public bool HasFireWindCombo => (ActiveElements & RuneElementFlags.Fire) != 0 && (ActiveElements & RuneElementFlags.Wind) != 0;
+
+        public void SetRuneForceController(RuneForceController controller)
+        {
+            runeForce = controller;
+            if (sealField != null)
+            {
+                sealField.SetRuneForceController(runeForce);
+            }
+        }
 
         public void SetElementNodes(ElementNode[] nodes)
         {
@@ -165,6 +176,14 @@ namespace OneStrokeDemon
             audioSource.PlayOneShot(hitClip, 0.25f);
         }
 
+        public void NotifyOpenRuneHit(EnemyController enemy)
+        {
+            if (enemy != null)
+            {
+                runeForce?.Gain(openHitForceGain);
+            }
+        }
+
         public static bool AreSegmentsNearDuplicate(Vector3 aStart, Vector3 aEnd, Vector3 bStart, Vector3 bEnd, float tolerance)
         {
             var a = (Vector2)aStart;
@@ -218,6 +237,15 @@ namespace OneStrokeDemon
             EnsureSegmentRoot();
             EnsureSealField();
             EnsureElementNodes();
+            if (runeForce == null)
+            {
+                runeForce = FindAnyObjectByType<RuneForceController>();
+            }
+
+            if (sealField != null)
+            {
+                sealField.SetRuneForceController(runeForce);
+            }
         }
 
         private void OnEnable()
@@ -331,6 +359,8 @@ namespace OneStrokeDemon
             {
                 sealField = fieldObject.AddComponent<SealFieldRuntime>();
             }
+
+            sealField.SetRuneForceController(runeForce);
         }
 
         private void EnsureSegmentRoot()
