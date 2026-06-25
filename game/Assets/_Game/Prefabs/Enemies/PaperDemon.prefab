@@ -13,6 +13,10 @@ GameObject:
   - component: {fileID: 5263280504825650743}
   - component: {fileID: 9202280991446708563}
   - component: {fileID: 5511255363494017171}
+  - component: {fileID: 4535326523140363837}
+  - component: {fileID: 5658957164590100985}
+  - component: {fileID: 1240377242823533543}
+  - component: {fileID: 2249217056611688822}
   m_Layer: 11
   m_Name: PaperDemon
   m_TagString: Untagged
@@ -155,3 +159,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7b08f135b26a674696e0ec61f813471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.EnemyController
+--- !u!114 &4535326523140363837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807960714741080195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7713735e01099974091b7a5e25cc84fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.Damageable
+  maxHealth: 20
+--- !u!114 &5658957164590100985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807960714741080195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a2136af9c315743bcc8c42cde74bb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.DemonMarkController
+  maxMarks: 5
+  markIcon: {fileID: 0}
+  iconLocalOffset: {x: 0, y: 0.55, z: 0}
+  iconScale: 0.16
+  lowMarkColor: {r: 1, g: 0.85, b: 0.2, a: 0.9}
+  highMarkColor: {r: 1, g: 0.15, b: 0.05, a: 1}
+--- !u!114 &1240377242823533543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807960714741080195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 035941a0ea3f693449e9c9ceffbc651c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.DemonHitFeedback
+  renderers: []
+  hitColor: {r: 1, g: 1, b: 1, a: 1}
+  flashSeconds: 0.08
+--- !u!50 &2249217056611688822
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4807960714741080195}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4

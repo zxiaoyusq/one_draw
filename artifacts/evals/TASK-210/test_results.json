@@ -1,0 +1,52 @@
+{
+  "task": "TASK-210",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "scriptValidation": {
+    "runtime": {
+      "files": [
+        "Assets/_Game/Scripts/Combat/Damageable.cs",
+        "Assets/_Game/Scripts/Combat/DemonMarkController.cs",
+        "Assets/_Game/Scripts/Combat/DemonHitFeedback.cs",
+        "Assets/_Game/Scripts/Drawing/OpenRuneRuntime.cs",
+        "Assets/_Game/Scripts/Drawing/RuneSegmentTrigger.cs",
+        "Assets/_Game/Scripts/Drawing/StrokeInputController.cs",
+        "Assets/_Game/Scripts/Enemies/EnemyController.cs",
+        "Assets/_Game/Scripts/Enemies/EnemyMover.cs",
+        "Assets/_Game/Scripts/Waves/WaveController.cs"
+      ],
+      "errors": 0,
+      "warnings": 0
+    },
+    "tests": {
+      "files": [
+        "Assets/_Game/Tests/EditMode/Task210OpenRuneTests.cs",
+        "Assets/_Game/Tests/PlayMode/Task210OpenRunePlayModeTests.cs"
+      ],
+      "errors": 0,
+      "notes": "PlayMode test script validate reported one line-0 generic GC warning, but the file has no Update() method and full PlayMode tests passed."
+    }
+  },
+  "editMode": {
+    "jobId": "7295fd834cc946038de3733f0ad2643e",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "aa803b0ef5614f85839682abf7ce4225",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sceneValidation": {
+    "scene": "Assets/_Game/Scenes/Battle_MVP.unity",
+    "totalIssues": 0,
+    "missingScripts": 0,
+    "brokenPrefabs": 0
+  }
+}

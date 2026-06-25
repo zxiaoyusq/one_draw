@@ -1,0 +1,253 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace OneStrokeDemon
+{
+    [RequireComponent(typeof(AudioSource))]
+    public sealed class OpenRuneRuntime : MonoBehaviour
+    {
+        private readonly List<RuneSegmentTrigger> activeSegments = new List<RuneSegmentTrigger>();
+        private readonly Stack<RuneSegmentTrigger> inactiveSegments = new Stack<RuneSegmentTrigger>();
+
+        [SerializeField] private StrokeInputController strokeInput;
+        [SerializeField] private Transform segmentRoot;
+        [SerializeField] private float segmentWidth = 0.24f;
+        [SerializeField] private int baseDamage = 10;
+        [SerializeField] private float segmentCooldownSeconds = 0.35f;
+        [SerializeField] private float slowSpeedMultiplier = 0.8f;
+        [SerializeField] private float slowSeconds = 0.8f;
+        [SerializeField] private float duplicateTolerance = 0.12f;
+        [SerializeField] private bool playTemporaryAudio = true;
+        [SerializeField] private AudioSource audioSource;
+
+        private int nextStrokeSerial = 1;
+        private AudioClip hitClip;
+
+        public int ActiveSegmentCount => activeSegments.Count;
+        public int PooledSegmentCount => activeSegments.Count + inactiveSegments.Count;
+        public RuneStroke ActiveStroke { get; private set; }
+
+        public void ApplyStroke(RuneStroke stroke)
+        {
+            ClearSegments();
+            ActiveStroke = stroke;
+
+            if (stroke == null || stroke.Points == null || stroke.Points.Length < 2)
+            {
+                return;
+            }
+
+            var strokeSerial = nextStrokeSerial++;
+            for (var i = 1; i < stroke.Points.Length; i++)
+            {
+                var start = stroke.Points[i - 1];
+                var end = stroke.Points[i];
+                if (Vector3.Distance(start, end) <= Mathf.Epsilon || HasDuplicateSegment(start, end))
+                {
+                    continue;
+                }
+
+                var segment = GetSegment();
+                segment.Configure(
+                    strokeSerial * 1000 + i,
+                    start,
+                    end,
+                    segmentWidth,
+                    baseDamage,
+                    segmentCooldownSeconds,
+                    slowSpeedMultiplier,
+                    slowSeconds,
+                    this);
+                activeSegments.Add(segment);
+            }
+        }
+
+        public void ClearSegments()
+        {
+            for (var i = activeSegments.Count - 1; i >= 0; i--)
+            {
+                var segment = activeSegments[i];
+                if (segment != null)
+                {
+                    segment.Deactivate();
+                    inactiveSegments.Push(segment);
+                }
+            }
+
+            activeSegments.Clear();
+            ActiveStroke = null;
+        }
+
+        public RuneSegmentTrigger GetActiveSegment(int index)
+        {
+            return activeSegments[index];
+        }
+
+        public void PlayTemporaryHitAudio()
+        {
+            if (!playTemporaryAudio)
+            {
+                return;
+            }
+
+            EnsureAudioSource();
+            if (audioSource == null)
+            {
+                return;
+            }
+
+            if (hitClip == null)
+            {
+                hitClip = CreateHitClip();
+            }
+
+            audioSource.PlayOneShot(hitClip, 0.25f);
+        }
+
+        public static bool AreSegmentsNearDuplicate(Vector3 aStart, Vector3 aEnd, Vector3 bStart, Vector3 bEnd, float tolerance)
+        {
+            var a = (Vector2)aStart;
+            var b = (Vector2)aEnd;
+            var c = (Vector2)bStart;
+            var d = (Vector2)bEnd;
+            var ab = b - a;
+            var cd = d - c;
+            var abLength = ab.magnitude;
+            var cdLength = cd.magnitude;
+            if (abLength <= Mathf.Epsilon || cdLength <= Mathf.Epsilon)
+            {
+                return false;
+            }
+
+            var direct = Vector2.Distance(a, c) <= tolerance && Vector2.Distance(b, d) <= tolerance;
+            var reversed = Vector2.Distance(a, d) <= tolerance && Vector2.Distance(b, c) <= tolerance;
+            if (direct || reversed)
+            {
+                return true;
+            }
+
+            var abDirection = ab / abLength;
+            var cdDirection = cd / cdLength;
+            if (Mathf.Abs(Vector2.Dot(abDirection, cdDirection)) < 0.985f)
+            {
+                return false;
+            }
+
+            if (DistancePointToLine(c, a, abDirection) > tolerance || DistancePointToLine(d, a, abDirection) > tolerance)
+            {
+                return false;
+            }
+
+            var cProjection = Vector2.Dot(c - a, abDirection);
+            var dProjection = Vector2.Dot(d - a, abDirection);
+            var overlapStart = Mathf.Max(0f, Mathf.Min(cProjection, dProjection));
+            var overlapEnd = Mathf.Min(abLength, Mathf.Max(cProjection, dProjection));
+            var overlap = Mathf.Max(0f, overlapEnd - overlapStart);
+            return overlap >= Mathf.Min(abLength, cdLength) * 0.8f;
+        }
+
+        private void Awake()
+        {
+            if (strokeInput == null)
+            {
+                strokeInput = GetComponent<StrokeInputController>();
+            }
+
+            EnsureAudioSource();
+            EnsureSegmentRoot();
+        }
+
+        private void OnEnable()
+        {
+            if (strokeInput != null)
+            {
+                strokeInput.StrokeConfirmed += ApplyStroke;
+                strokeInput.StrokeCleared += ClearSegments;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (strokeInput != null)
+            {
+                strokeInput.StrokeConfirmed -= ApplyStroke;
+                strokeInput.StrokeCleared -= ClearSegments;
+            }
+        }
+
+        private bool HasDuplicateSegment(Vector3 start, Vector3 end)
+        {
+            for (var i = 0; i < activeSegments.Count; i++)
+            {
+                var existing = activeSegments[i];
+                if (existing != null && AreSegmentsNearDuplicate(start, end, existing.StartPoint, existing.EndPoint, duplicateTolerance))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private RuneSegmentTrigger GetSegment()
+        {
+            EnsureSegmentRoot();
+
+            if (inactiveSegments.Count > 0)
+            {
+                return inactiveSegments.Pop();
+            }
+
+            var segmentObject = new GameObject("RuneSegmentTrigger");
+            segmentObject.transform.SetParent(segmentRoot, false);
+            return segmentObject.AddComponent<RuneSegmentTrigger>();
+        }
+
+        private void EnsureSegmentRoot()
+        {
+            if (segmentRoot != null)
+            {
+                return;
+            }
+
+            var root = new GameObject("RuneSegmentPool");
+            root.transform.SetParent(transform, false);
+            segmentRoot = root.transform;
+        }
+
+        private void EnsureAudioSource()
+        {
+            if (audioSource == null)
+            {
+                audioSource = GetComponent<AudioSource>();
+            }
+        }
+
+        private static float DistancePointToLine(Vector2 point, Vector2 linePoint, Vector2 lineDirection)
+        {
+            var offset = point - linePoint;
+            var projection = Vector2.Dot(offset, lineDirection);
+            var closest = linePoint + lineDirection * projection;
+            return Vector2.Distance(point, closest);
+        }
+
+        private static AudioClip CreateHitClip()
+        {
+            const int sampleRate = 22050;
+            const float duration = 0.08f;
+            var sampleCount = Mathf.CeilToInt(sampleRate * duration);
+            var samples = new float[sampleCount];
+            for (var i = 0; i < sampleCount; i++)
+            {
+                var t = i / (float)sampleRate;
+                var envelope = 1f - i / (float)sampleCount;
+                samples[i] = Mathf.Sin(t * 900f * Mathf.PI * 2f) * envelope * 0.2f;
+            }
+
+            var clip = AudioClip.Create("RuneHitTemp", sampleCount, 1, sampleRate, false);
+            clip.SetData(samples, 0);
+            clip.hideFlags = HideFlags.HideAndDontSave;
+            return clip;
+        }
+    }
+}

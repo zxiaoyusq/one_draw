@@ -1,0 +1,15 @@
+TASK-210 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+OpenRuneRuntime: True
+StrokeInputRef: True
+AudioSource: True
+RuneSegmentPool: True
+MainCameraAudioListener: True
+PaperDemonDamageable: True
+PaperDemonDemonMarkController: True
+PaperDemonHitFeedback: True
+PaperDemonRigidbody2D: True
+RuntimeBaseDamage: 10
+SegmentCooldownSeconds: 0.35
+SlowSpeedMultiplier: 0.8
+SlowSeconds: 0.8

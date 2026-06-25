@@ -26,6 +26,7 @@ namespace OneStrokeDemon
         private int activeFingerId = -1;
 
         public event Action<RuneStroke> StrokeConfirmed;
+        public event Action StrokeCleared;
 
         public RuneStroke ConfirmedStroke { get; private set; }
         public bool IsConfirmed { get; private set; }
@@ -122,6 +123,8 @@ namespace OneStrokeDemon
             {
                 lineRenderer.positionCount = 0;
             }
+
+            StrokeCleared?.Invoke();
         }
 
         public bool IsScreenPositionDrawable(Vector2 screenPosition, bool isOverUi = false)

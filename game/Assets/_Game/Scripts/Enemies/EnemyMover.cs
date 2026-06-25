@@ -6,20 +6,43 @@ namespace OneStrokeDemon
     public sealed class EnemyMover : MonoBehaviour
     {
         private WaypointPath path;
-        private float speed;
+        private float baseSpeed;
+        private float slowSpeedMultiplier = 1f;
+        private float slowRemainingSeconds;
 
         public event Action<EnemyMover> ReachedEnd;
 
         public bool IsMoving { get; private set; }
         public float DistanceTravelled { get; private set; }
+        public float CurrentSpeedMultiplier => slowRemainingSeconds > 0f ? slowSpeedMultiplier : 1f;
+        public float CurrentSpeed => baseSpeed * CurrentSpeedMultiplier;
 
         public void Begin(WaypointPath waypointPath, float moveSpeed)
         {
             path = waypointPath != null ? waypointPath : throw new ArgumentNullException(nameof(waypointPath));
-            speed = Mathf.Max(0.01f, moveSpeed);
+            baseSpeed = Mathf.Max(0.01f, moveSpeed);
+            slowSpeedMultiplier = 1f;
+            slowRemainingSeconds = 0f;
             DistanceTravelled = 0f;
             IsMoving = true;
             transform.position = path.EvaluatePosition(0f);
+        }
+
+        public bool ApplySlow(float speedMultiplier, float seconds)
+        {
+            if (seconds <= 0f || speedMultiplier >= 1f)
+            {
+                return false;
+            }
+
+            speedMultiplier = Mathf.Clamp(speedMultiplier, 0.05f, 1f);
+            if (slowRemainingSeconds <= 0f || speedMultiplier < slowSpeedMultiplier)
+            {
+                slowSpeedMultiplier = speedMultiplier;
+            }
+
+            slowRemainingSeconds = Mathf.Max(slowRemainingSeconds, seconds);
+            return true;
         }
 
         public void Tick(float deltaTime)
@@ -29,7 +52,10 @@ namespace OneStrokeDemon
                 return;
             }
 
-            DistanceTravelled += speed * Mathf.Max(0f, deltaTime);
+            deltaTime = Mathf.Max(0f, deltaTime);
+            var speedMultiplier = CurrentSpeedMultiplier;
+            DistanceTravelled += baseSpeed * speedMultiplier * deltaTime;
+            TickSlow(deltaTime);
             var endDistance = path.TotalLength;
 
             if (DistanceTravelled >= endDistance)
@@ -48,7 +74,24 @@ namespace OneStrokeDemon
         {
             IsMoving = false;
             path = null;
-            speed = 0f;
+            baseSpeed = 0f;
+            slowSpeedMultiplier = 1f;
+            slowRemainingSeconds = 0f;
+        }
+
+        private void TickSlow(float deltaTime)
+        {
+            if (slowRemainingSeconds <= 0f)
+            {
+                return;
+            }
+
+            slowRemainingSeconds -= deltaTime;
+            if (slowRemainingSeconds <= 0f)
+            {
+                slowRemainingSeconds = 0f;
+                slowSpeedMultiplier = 1f;
+            }
         }
 
         private void Update()

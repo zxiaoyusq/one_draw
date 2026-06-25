@@ -192,6 +192,7 @@ namespace OneStrokeDemon
             var enemy = enemyPool.Get();
             activeEnemies.Add(enemy);
             enemy.ReachedShrine += HandleEnemyReachedShrine;
+            enemy.Died += HandleEnemyDied;
             enemy.Spawn(config, path, shrine, enemyPool);
             spawnedInCurrentWave++;
             SpawnedEnemyCount++;
@@ -213,6 +214,12 @@ namespace OneStrokeDemon
         {
             activeEnemies.Remove(enemy);
             ReturnedEnemyCount++;
+            UpdateHud();
+        }
+
+        private void HandleEnemyDied(EnemyController enemy)
+        {
+            activeEnemies.Remove(enemy);
             UpdateHud();
         }
 
