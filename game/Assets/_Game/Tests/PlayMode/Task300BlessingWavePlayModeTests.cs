@@ -24,6 +24,14 @@ namespace OneStrokeDemon.Tests
             yield return null;
             yield return null;
 
+            var flowController = Object.FindAnyObjectByType<BattleFlowController>();
+            if (flowController != null)
+            {
+                Object.Destroy(flowController);
+                yield return null;
+                Time.timeScale = 8f;
+            }
+
             var bootstrap = Object.FindAnyObjectByType<BattleBootstrap>();
             Assert.That(bootstrap, Is.Not.Null);
             Assert.That(bootstrap.WaveController, Is.Not.Null);
@@ -34,8 +42,8 @@ namespace OneStrokeDemon.Tests
 
             try
             {
-                var deadline = Time.time + 80f;
-                while (!bootstrap.WaveController.BlessingChoicePending && Time.time < deadline)
+                var deadline = Time.realtimeSinceStartup + 80f / Mathf.Max(1f, Time.timeScale);
+                while (!bootstrap.WaveController.BlessingChoicePending && Time.realtimeSinceStartup < deadline)
                 {
                     yield return null;
                 }
@@ -53,8 +61,8 @@ namespace OneStrokeDemon.Tests
                 Assert.That(bootstrap.BlessingRuntime.SelectedType, Is.EqualTo(BlessingType.CinnabarFierce));
                 Assert.That(bootstrap.BlessingPanel.IsVisible, Is.False);
 
-                deadline = Time.time + 20f;
-                while (bootstrap.WaveController.CurrentWaveNumber < 4 && Time.time < deadline)
+                deadline = Time.realtimeSinceStartup + 20f / Mathf.Max(1f, Time.timeScale);
+                while (bootstrap.WaveController.CurrentWaveNumber < 4 && Time.realtimeSinceStartup < deadline)
                 {
                     yield return null;
                 }

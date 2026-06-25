@@ -24,6 +24,14 @@ namespace OneStrokeDemon.Tests
             yield return null;
             yield return null;
 
+            var flowController = UnityEngine.Object.FindAnyObjectByType<BattleFlowController>();
+            if (flowController != null)
+            {
+                UnityEngine.Object.Destroy(flowController);
+                yield return null;
+                Time.timeScale = 8f;
+            }
+
             var bootstrap = UnityEngine.Object.FindAnyObjectByType<BattleBootstrap>();
             Assert.That(bootstrap, Is.Not.Null);
             Assert.That(bootstrap.WaveController, Is.Not.Null);

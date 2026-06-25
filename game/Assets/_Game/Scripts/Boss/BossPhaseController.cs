@@ -79,6 +79,46 @@ namespace OneStrokeDemon
             }
         }
 
+        public void ResetEncounter()
+        {
+            if (phasePreviewCoroutine != null)
+            {
+                StopCoroutine(phasePreviewCoroutine);
+                phasePreviewCoroutine = null;
+            }
+
+            if (boss != null)
+            {
+                boss.PhaseChanged -= HandleBossPhaseChanged;
+                boss.ResetEncounter();
+            }
+
+            for (var i = summons.Count - 1; i >= 0; i--)
+            {
+                var summon = summons[i];
+                if (summon == null)
+                {
+                    continue;
+                }
+
+                summon.ReachedShrine -= HandleSummonRemoved;
+                summon.Died -= HandleSummonRemoved;
+                summon.Despawn();
+            }
+
+            summons.Clear();
+            EncounterStarted = false;
+            IsInPhasePreview = false;
+            DisabledSegmentCount = 0;
+            SummonedCount = 0;
+            nextDisableTime = 0f;
+            nextSummonTime = 0f;
+            nextSummonPathIndex = 0;
+            strokeInput?.SetExternalDrawingAllowed(false);
+            bossHealthBar?.Hide();
+            SetSealPromptVisible(false);
+        }
+
         public EnemyController SummonPaperDemon()
         {
             ResolveReferences();

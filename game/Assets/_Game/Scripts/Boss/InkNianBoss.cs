@@ -66,7 +66,27 @@ namespace OneStrokeDemon
         public void SetMovementPaused(bool paused)
         {
             EnsureReferences();
-            enemy.Mover.SetPaused(paused);
+            if (enemy != null && enemy.Mover != null)
+            {
+                enemy.Mover.SetPaused(paused);
+            }
+        }
+
+        public void ResetEncounter()
+        {
+            UnsubscribeDamageable();
+            IsEncounterActive = false;
+            CurrentPhase = BossPhase.Inactive;
+            PhaseChangeCount = 0;
+            PhaseOnePathSwitchCount = 0;
+            if (enemy != null)
+            {
+                enemy.Despawn();
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
         }
 
         public bool SwitchPhaseOnePath()

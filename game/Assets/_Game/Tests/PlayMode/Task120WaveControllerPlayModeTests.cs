@@ -24,6 +24,14 @@ namespace OneStrokeDemon.Tests
             yield return null;
             yield return null;
 
+            var flowController = Object.FindAnyObjectByType<BattleFlowController>();
+            if (flowController != null)
+            {
+                Object.Destroy(flowController);
+                yield return null;
+                Time.timeScale = 8f;
+            }
+
             var bootstrap = Object.FindAnyObjectByType<BattleBootstrap>();
             Assert.That(bootstrap, Is.Not.Null);
             Assert.That(bootstrap.WaveController, Is.Not.Null);
@@ -67,8 +75,9 @@ namespace OneStrokeDemon.Tests
 
         private static IEnumerator WaitForRunComplete(WaveController controller, float timeoutSeconds)
         {
-            var deadline = Time.time + timeoutSeconds;
-            while (!controller.IsRunComplete && Time.time < deadline)
+            var timeout = timeoutSeconds / Mathf.Max(1f, Time.timeScale);
+            var deadline = Time.realtimeSinceStartup + timeout;
+            while (!controller.IsRunComplete && Time.realtimeSinceStartup < deadline)
             {
                 if (controller.BlessingChoicePending)
                 {

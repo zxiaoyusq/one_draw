@@ -19,6 +19,7 @@
 - TASK-240 — 符势、敕令与神龛补攻
 - TASK-300 — 三类敌人、6 波配置、法诀选择
 - TASK-310 — 吞墨年兽三阶段 Boss
+- TASK-400 — 教程、结算、重开和完整闭环
 
 ## 当前风险
 
@@ -29,22 +30,22 @@
 - TASK-300 已完成纸傀妖、疾行鬼火、铁甲妖规则差异，6 波普通关卡配置，第 3 波后法诀三选一，以及快速测试波次配置。
 - TASK-310 已完成吞墨年兽三阶段 Boss、阶段切换重画、P2 临时禁线与召唤、P3 环形路径和 Boss 血条。
 - 火+风完整旋风 VFX 仍仅保留组合标记与敕令中心占位，后续由反馈/VFX 任务处理。
-- 教程、胜负结算、重开和完整闭环仍未实现。
+- TASK-400 已完成主菜单入口、教程 Coach、暂停/静音、胜负结算、评分、失败提示、结果页重开和连续重开状态清理。
 
 ## 下一步
 
-- 按 `prompts/01_NEXT_TASK.md`，下一个表内最靠前的 READY 任务是 TASK-400 — 教程、结算、重开和完整闭环。
+- 按 `prompts/01_NEXT_TASK.md`，下一个表内最靠前的 READY 任务是 TASK-410 — 正式美术生产与导入。
 - 微信开发者工具和真机验证保留为 TASK-020 的人工后续步骤；不得把未运行的设备结果当作 PASS。
 
 ## 会话交接模板
 
 ```text
 日期：2026-06-26
-完成：TASK-000；TASK-010；TASK-020 平台 Spike；TASK-100 工程骨架、asmdef、Boot/MainMenu/Battle_MVP 场景、灰盒战斗布局、Tags/Layers/Sorting Layers、BattleBootstrap 空状态机；TASK-110 神龛、WaypointPath、纸傀妖占位 Prefab、基础敌人移动与对象池；TASK-120 WaveController、SpawnSequence/WaveConfig 和基础 BattleHud；TASK-200 一笔输入、采样、长度限制、RDP 简化、LineRenderer 预览、重画和确认；TASK-210 开放符线段池、segmentId 冷却、基础伤害、减速、镇妖印、命中闪白、印记图标和临时音效；TASK-220 闭合封阵几何判定、PolygonCollider2D 封阵、阵内叠印/减速/短定身、非法闭环回退开放线；TASK-230 火/风阵眼激活、火燃烧、风沿路径回退和火+风组合标记；TASK-240 符势累计、主动敕令、印记引爆、同波再次蓄满和神龛补攻；TASK-300 纸傀妖/疾行鬼火/铁甲妖、6 波普通关卡、第 3 波后法诀三选一和快速测试波次；TASK-310 吞墨年兽三阶段 Boss、阶段重画、P2 禁线召唤、P3 环形路径和 Boss 血条；删除 game/.git 并只使用根 Git；文档基线已对齐 Unity 6000.5.1f1 与 2D URP / URP 2D Renderer。
-验证：Unity MCP active instance 为 game@8f449be4f6764976；Unity 版本为 6000.5.1f1；RendererData 为 UnityEngine.Rendering.Universal.Renderer2DData；Battle_MVP 场景校验 0 issues；TASK-310 EditMode 测试 4/4 通过；TASK-310 PlayMode 测试 1/1 通过；全量 EditMode 测试 44/44 通过；全量 PlayMode 测试 10/10 通过；真实 Play Mode 验收通过，覆盖 Boss 激活、P2 禁线、召唤、P3 环路、闭环提示和血条；截图和日志位于 artifacts/evals/TASK-310/。
-未完成：教程、胜负结算、重开或完整单局闭环；TASK-020 未在微信开发者工具或手机上运行转换产物；本机未发现可调用的微信开发者工具 CLI。
+完成：TASK-000；TASK-010；TASK-020 平台 Spike；TASK-100 工程骨架、asmdef、Boot/MainMenu/Battle_MVP 场景、灰盒战斗布局、Tags/Layers/Sorting Layers、BattleBootstrap 空状态机；TASK-110 神龛、WaypointPath、纸傀妖占位 Prefab、基础敌人移动与对象池；TASK-120 WaveController、SpawnSequence/WaveConfig 和基础 BattleHud；TASK-200 一笔输入、采样、长度限制、RDP 简化、LineRenderer 预览、重画和确认；TASK-210 开放符线段池、segmentId 冷却、基础伤害、减速、镇妖印、命中闪白、印记图标和临时音效；TASK-220 闭合封阵几何判定、PolygonCollider2D 封阵、阵内叠印/减速/短定身、非法闭环回退开放线；TASK-230 火/风阵眼激活、火燃烧、风沿路径回退和火+风组合标记；TASK-240 符势累计、主动敕令、印记引爆、同波再次蓄满和神龛补攻；TASK-300 纸傀妖/疾行鬼火/铁甲妖、6 波普通关卡、第 3 波后法诀三选一和快速测试波次；TASK-310 吞墨年兽三阶段 Boss、阶段重画、P2 禁线召唤、P3 环形路径和 Boss 血条；TASK-400 主菜单入口、教程 Coach、暂停/静音、胜负结算、评分、失败提示、结果页重开和连续重开状态清理；删除 game/.git 并只使用根 Git；文档基线已对齐 Unity 6000.5.1f1 与 2D URP / URP 2D Renderer。
+验证：Unity MCP active instance 为 game@8f449be4f6764976；Unity 版本为 6000.5.1f1；RendererData 为 UnityEngine.Rendering.Universal.Renderer2DData；Battle_MVP 场景校验 0 issues；TASK-400 PlayMode 测试 3/3 通过；全量 EditMode 测试 44/44 通过；全量 PlayMode 测试 13/13 通过；真实 Play Mode 验收通过，覆盖 MainMenu Start/Mute、Battle Pause/Mute、教程、胜利结算、失败结算、结果页重开和连续 3 次重开；截图和日志位于 artifacts/evals/TASK-400/。
+未完成：TASK-020 未在微信开发者工具或手机上运行转换产物；本机未发现可调用的微信开发者工具 CLI；TASK-410 需要人工提供或确认正式美术 Selected 素材。
 已知问题：TASK-020 结论为 KNOWN ISSUE；BUG-0003 已通过 D-006 本地补丁解决，但仍需关注官方 SDK 更新；微信开发者工具和真机验证需人工完成。
-下一任务：TASK-400 — 教程、结算、重开和完整闭环。
-关键文件：docs/TASKS.md；docs/PROGRESS.md；artifacts/evals/TASK-310/verification.md；game/Assets/_Game/Scenes/Battle_MVP.unity；game/Assets/_Game/Data/Enemies/；game/Assets/_Game/Art/Materials/BossSealPrompt.mat；game/Assets/_Game/Scripts/Boss/；game/Assets/_Game/Scripts/UI/BossHealthBar.cs；game/Assets/_Game/Tests/EditMode/Task310BossTests.cs；game/Assets/_Game/Tests/PlayMode/Task310BossPlayModeTests.cs。
-Git commit：见本次 TASK-310 原子提交。
+下一任务：TASK-410 — 正式美术生产与导入。
+关键文件：docs/TASKS.md；docs/PROGRESS.md；artifacts/evals/TASK-400/verification.md；game/Assets/_Game/Scenes/MainMenu.unity；game/Assets/_Game/Scenes/Battle_MVP.unity；game/Assets/_Game/Scripts/Core/BattleFlowController.cs；game/Assets/_Game/Scripts/UI/MainMenuController.cs；game/Assets/_Game/Scripts/UI/ResultPanel.cs；game/Assets/_Game/Scripts/UI/TutorialCoach.cs；game/Assets/_Game/Tests/PlayMode/Task400LoopPlayModeTests.cs。
+Git commit：见本次 TASK-400 原子提交。
 ```

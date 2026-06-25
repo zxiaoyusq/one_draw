@@ -14,8 +14,9 @@ namespace OneStrokeDemon.Tests
             SceneManager.LoadScene(MvpSceneNames.MainMenu);
             yield return null;
 
-            var startButton = UnityEngine.Object.FindAnyObjectByType<Button>();
-            Assert.That(startButton, Is.Not.Null);
+            var startButtonObject = UnityEngine.GameObject.Find("StartButton");
+            Assert.That(startButtonObject, Is.Not.Null);
+            Assert.That(startButtonObject.TryGetComponent(out Button startButton), Is.True);
 
             startButton.onClick.Invoke();
             yield return null;
