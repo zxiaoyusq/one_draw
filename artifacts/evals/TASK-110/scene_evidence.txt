@@ -1,0 +1,8 @@
+TASK-110 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+ShrineRef: True
+PaperDemonPrefabRef: True
+PaperDemonConfigRef: True
+EnemyPathCount: 2
+LeftEnemyPath: points=4, length=10.94651
+RightEnemyPath: points=4, length=10.94651
