@@ -2,7 +2,7 @@
 
 ## 1. Unity
 
-- 安装 Unity `6000.5.0f1`。
+- 安装 Unity `6000.5.1f1`。
 - 安装 Web Build Support。
 - 在仓库根目录创建 `game/` 2D Core 项目。
 - 立即把 `game/ProjectSettings/ProjectVersion.txt` 提交到 Git，以固定编辑器版本。

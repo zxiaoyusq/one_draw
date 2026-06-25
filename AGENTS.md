@@ -9,7 +9,7 @@
 
 ## Unity 与 MCP
 
-- Unity 版本固定为 `6000.5.0f1`。不得自动升级编辑器或核心包。
+- Unity 版本固定为 `6000.5.1f1`。不得自动升级编辑器或核心包。
 - 每个会话先检查 `unity_instances`；存在多个实例时，使用 `set_active_instance` 选择当前仓库的 Unity 实例。
 - 场景、GameObject、组件、Prefab、ScriptableObject、资源导入设置、测试、Console、Play Mode、Build 和 Profiler 优先使用 Unity MCP。
 - 批量编辑使用 `batch_execute`，避免大量逐项调用。

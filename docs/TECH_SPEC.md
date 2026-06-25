@@ -2,7 +2,7 @@
 
 ## 1. 基线
 
-- Unity：`6000.5.0f1`
+- Unity：`6000.5.1f1`
 - 模板：2D Core，Built-in Render Pipeline
 - 目标：Editor、WebGL、微信小游戏快适配验证
 - UI：uGUI + TextMeshPro

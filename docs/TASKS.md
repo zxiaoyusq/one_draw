@@ -45,13 +45,13 @@
 
 ## TASK-010 — Unity 6.5 项目与 MCP 冒烟
 
-**人工前置**：用户已在 `game/` 创建 Unity 6000.5.0f1 2D Core 工程并安装 MCP for Unity，Bridge 已启动。
+**人工前置**：用户已在 `game/` 创建 Unity 6000.5.1f1 2D Core 工程并安装 MCP for Unity，Bridge 已启动。
 
 **目标**：证明 Codex 能读取和安全操作正确 Unity 实例。
 
 **执行**：
 
-- 检查 `ProjectVersion.txt` 为 6000.5.0f1。
+- 检查 `ProjectVersion.txt` 为 6000.5.1f1。
 - 读取 `unity_instances` 并设置 active instance。
 - 读取 project_info。
 - 创建临时场景 `MCP_Smoke.unity`，放置 Camera、Sprite、Canvas 文本。
