@@ -1,0 +1,12 @@
+TASK-220 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+OpenRuneRuntime: True
+SealFieldRuntime: True
+SealCloseDistance: 0.5
+SealMinimumArea: 1
+SealMinimumPointCount: 5
+SealMarkTickSeconds: 1
+SealSlowSpeedMultiplier: 0.75
+SealImmobilizeMarkThreshold: 3
+SealImmobilizeSeconds: 0.5
+EvidencePlayMode: insideMarks=5; insideImmobilized=True; outsideMarks=0

@@ -1,0 +1,40 @@
+{
+  "task": "TASK-220",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "scriptValidation": {
+    "files": [
+      "Assets/_Game/Scripts/Drawing/StrokeValidator.cs",
+      "Assets/_Game/Scripts/Drawing/SealFieldRuntime.cs",
+      "Assets/_Game/Scripts/Drawing/OpenRuneRuntime.cs",
+      "Assets/_Game/Scripts/Enemies/EnemyMover.cs",
+      "Assets/_Game/Scripts/Enemies/EnemyController.cs",
+      "Assets/_Game/Tests/EditMode/Task220SealGeometryTests.cs",
+      "Assets/_Game/Tests/PlayMode/Task220SealFieldPlayModeTests.cs"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "editMode": {
+    "jobId": "d0d1fd3fe0ac4f9eaa2aea16d75b21ae",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "0cb71794d1b54096a18f9cda35cfe353",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sceneValidation": {
+    "scene": "Assets/_Game/Scenes/Battle_MVP.unity",
+    "totalIssues": 0,
+    "missingScripts": 0,
+    "brokenPrefabs": 0
+  }
+}

@@ -14,6 +14,7 @@
 - TASK-120 — 波次状态机与基础 HUD
 - TASK-200 — 一笔输入、采样、长度限制和渲染
 - TASK-210 — 开放符线触发、伤害、减速与印记
+- TASK-220 — 闭合封阵与几何测试
 
 ## 当前风险
 
@@ -21,22 +22,22 @@
 - 微信转换 SDK 当前通过 embedded package 本地补丁接入；后续应关注官方 Unity `6000.5.1f1` 兼容版本并移除本地补丁。
 - 微信 SDK 仍有 6 条非阻断 warning；转换阶段有一条非阻断 `UnMatched WXReplaceRules` Exception 日志，需要在开发者工具验证时重点关注运行时表现。
 - 核心画线已通过模拟鼠标/触屏路径验证；仍需真机触屏手感验证。
-- TASK-210 只完成开放符线触发、基础伤害、减速、印记和临时反馈；闭合封阵、阵眼、符势、敕令、法诀、Boss 和正式 6 波配置仍未实现。
+- TASK-220 已完成开放符线与闭合封阵的基础判定/运行时；阵眼、符势、敕令、法诀、Boss 和正式 6 波配置仍未实现。
 
 ## 下一步
 
-- 按 `prompts/01_NEXT_TASK.md`，下一个表内最靠前的 READY 任务是 TASK-220 — 闭合封阵与几何测试。
+- 按 `prompts/01_NEXT_TASK.md`，下一个表内最靠前的 READY 任务是 TASK-230 — 火/风阵眼与组合规则。
 - 微信开发者工具和真机验证保留为 TASK-020 的人工后续步骤；不得把未运行的设备结果当作 PASS。
 
 ## 会话交接模板
 
 ```text
 日期：2026-06-25
-完成：TASK-000；TASK-010；TASK-020 平台 Spike；TASK-100 工程骨架、asmdef、Boot/MainMenu/Battle_MVP 场景、灰盒战斗布局、Tags/Layers/Sorting Layers、BattleBootstrap 空状态机；TASK-110 神龛、WaypointPath、纸傀妖占位 Prefab、基础敌人移动与对象池；TASK-120 临时 2 波 WaveController、SpawnSequence/WaveConfig 和基础 BattleHud；TASK-200 一笔输入、采样、长度限制、RDP 简化、LineRenderer 预览、重画和确认；TASK-210 开放符线段池、segmentId 冷却、基础伤害、减速、镇妖印、命中闪白、印记图标和临时音效；删除 game/.git 并只使用根 Git；文档基线已对齐 Unity 6000.5.1f1 与 2D URP / URP 2D Renderer。
-验证：Unity MCP active instance 为 game@8f449be4f6764976；Unity 版本为 6000.5.1f1；RendererData 为 UnityEngine.Rendering.Universal.Renderer2DData；TASK-210 相关运行时代码 validate_script 0 errors/0 warnings；Battle_MVP 场景校验 0 issues；EditMode 测试 20/20 通过；PlayMode 测试 5/5 通过；覆盖同线段冷却、不同线段多次触发、重复线段过滤、Battle 场景内穿线伤害/印记/减速/回池；截图和日志位于 artifacts/evals/TASK-210/。
-未完成：TASK-210 未实现闭合封阵、阵眼、符势、敕令、法诀、Boss、正式 6 波或完整单局闭环；TASK-020 未在微信开发者工具或手机上运行转换产物；本机未发现可调用的微信开发者工具 CLI。
+完成：TASK-000；TASK-010；TASK-020 平台 Spike；TASK-100 工程骨架、asmdef、Boot/MainMenu/Battle_MVP 场景、灰盒战斗布局、Tags/Layers/Sorting Layers、BattleBootstrap 空状态机；TASK-110 神龛、WaypointPath、纸傀妖占位 Prefab、基础敌人移动与对象池；TASK-120 临时 2 波 WaveController、SpawnSequence/WaveConfig 和基础 BattleHud；TASK-200 一笔输入、采样、长度限制、RDP 简化、LineRenderer 预览、重画和确认；TASK-210 开放符线段池、segmentId 冷却、基础伤害、减速、镇妖印、命中闪白、印记图标和临时音效；TASK-220 闭合封阵几何判定、PolygonCollider2D 封阵、阵内叠印/减速/短定身、非法闭环回退开放线；删除 game/.git 并只使用根 Git；文档基线已对齐 Unity 6000.5.1f1 与 2D URP / URP 2D Renderer。
+验证：Unity MCP active instance 为 game@8f449be4f6764976；Unity 版本为 6000.5.1f1；RendererData 为 UnityEngine.Rendering.Universal.Renderer2DData；TASK-220 相关脚本 validate_script 0 errors/0 warnings；Battle_MVP 场景校验 0 issues；EditMode 测试 26/26 通过；PlayMode 测试 6/6 通过；覆盖凸/凹/过小/未闭合/自交几何边界、Battle 场景内封阵生成、阵内叠印/减速/定身和阵外不受影响；截图和日志位于 artifacts/evals/TASK-220/。
+未完成：TASK-220 未实现阵眼、符势、敕令、法诀、Boss、正式 6 波或完整单局闭环；TASK-020 未在微信开发者工具或手机上运行转换产物；本机未发现可调用的微信开发者工具 CLI。
 已知问题：TASK-020 结论为 KNOWN ISSUE；BUG-0003 已通过 D-006 本地补丁解决，但仍需关注官方 SDK 更新；微信开发者工具和真机验证需人工完成。
-下一任务：TASK-220 — 闭合封阵与几何测试。
-关键文件：docs/TASKS.md；docs/PROGRESS.md；artifacts/evals/TASK-210/verification.md；game/Assets/_Game/Scenes/Battle_MVP.unity；game/Assets/_Game/Prefabs/Enemies/PaperDemon.prefab；game/Assets/_Game/Scripts/Drawing/；game/Assets/_Game/Scripts/Combat/；game/Assets/_Game/Scripts/Enemies/。
-Git commit：见本次 TASK-210 原子提交。
+下一任务：TASK-230 — 火/风阵眼与组合规则。
+关键文件：docs/TASKS.md；docs/PROGRESS.md；artifacts/evals/TASK-220/verification.md；game/Assets/_Game/Scenes/Battle_MVP.unity；game/Assets/_Game/Scripts/Drawing/；game/Assets/_Game/Scripts/Enemies/。
+Git commit：见本次 TASK-220 原子提交。
 ```

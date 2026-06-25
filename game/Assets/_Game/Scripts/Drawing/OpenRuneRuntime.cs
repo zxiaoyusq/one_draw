@@ -11,12 +11,20 @@ namespace OneStrokeDemon
 
         [SerializeField] private StrokeInputController strokeInput;
         [SerializeField] private Transform segmentRoot;
+        [SerializeField] private SealFieldRuntime sealField;
         [SerializeField] private float segmentWidth = 0.24f;
         [SerializeField] private int baseDamage = 10;
         [SerializeField] private float segmentCooldownSeconds = 0.35f;
         [SerializeField] private float slowSpeedMultiplier = 0.8f;
         [SerializeField] private float slowSeconds = 0.8f;
         [SerializeField] private float duplicateTolerance = 0.12f;
+        [SerializeField] private float sealCloseDistance = StrokeValidator.DefaultCloseDistance;
+        [SerializeField] private float sealMinimumArea = StrokeValidator.DefaultMinimumArea;
+        [SerializeField] private int sealMinimumPointCount = StrokeValidator.DefaultMinimumPointCount;
+        [SerializeField] private float sealMarkTickSeconds = 1f;
+        [SerializeField] private float sealSlowSpeedMultiplier = 0.75f;
+        [SerializeField] private int sealImmobilizeMarkThreshold = 3;
+        [SerializeField] private float sealImmobilizeSeconds = 0.5f;
         [SerializeField] private bool playTemporaryAudio = true;
         [SerializeField] private AudioSource audioSource;
 
@@ -26,15 +34,39 @@ namespace OneStrokeDemon
         public int ActiveSegmentCount => activeSegments.Count;
         public int PooledSegmentCount => activeSegments.Count + inactiveSegments.Count;
         public RuneStroke ActiveStroke { get; private set; }
+        public SealFieldRuntime ActiveSealField => sealField != null && sealField.IsConfigured ? sealField : null;
+        public SealValidationResult LastSealValidation { get; private set; }
+        public SealValidationReason LastRejectedSealReason { get; private set; }
 
         public void ApplyStroke(RuneStroke stroke)
         {
             ClearSegments();
             ActiveStroke = stroke;
+            SetRuneLineColor(Color.white);
 
             if (stroke == null || stroke.Points == null || stroke.Points.Length < 2)
             {
                 return;
+            }
+
+            LastSealValidation = StrokeValidator.ValidateSeal(stroke, sealCloseDistance, sealMinimumArea, sealMinimumPointCount);
+            if (LastSealValidation.IsValid)
+            {
+                LastRejectedSealReason = SealValidationReason.None;
+                EnsureSealField();
+                sealField.Configure(
+                    LastSealValidation.PolygonPoints,
+                    sealMarkTickSeconds,
+                    sealSlowSpeedMultiplier,
+                    sealImmobilizeMarkThreshold,
+                    sealImmobilizeSeconds);
+                return;
+            }
+
+            if (LastSealValidation.IsClosedAttempt)
+            {
+                LastRejectedSealReason = LastSealValidation.Reason;
+                ShowInvalidSealHint();
             }
 
             var strokeSerial = nextStrokeSerial++;
@@ -76,6 +108,11 @@ namespace OneStrokeDemon
 
             activeSegments.Clear();
             ActiveStroke = null;
+            LastRejectedSealReason = SealValidationReason.None;
+            if (sealField != null)
+            {
+                sealField.Clear();
+            }
         }
 
         public RuneSegmentTrigger GetActiveSegment(int index)
@@ -155,6 +192,7 @@ namespace OneStrokeDemon
 
             EnsureAudioSource();
             EnsureSegmentRoot();
+            EnsureSealField();
         }
 
         private void OnEnable()
@@ -203,6 +241,23 @@ namespace OneStrokeDemon
             return segmentObject.AddComponent<RuneSegmentTrigger>();
         }
 
+        private void EnsureSealField()
+        {
+            if (sealField != null)
+            {
+                return;
+            }
+
+            var fieldTransform = transform.Find("SealFieldRuntime");
+            var fieldObject = fieldTransform == null ? new GameObject("SealFieldRuntime") : fieldTransform.gameObject;
+            fieldObject.transform.SetParent(transform, false);
+            sealField = fieldObject.GetComponent<SealFieldRuntime>();
+            if (sealField == null)
+            {
+                sealField = fieldObject.AddComponent<SealFieldRuntime>();
+            }
+        }
+
         private void EnsureSegmentRoot()
         {
             if (segmentRoot != null)
@@ -248,6 +303,23 @@ namespace OneStrokeDemon
             clip.SetData(samples, 0);
             clip.hideFlags = HideFlags.HideAndDontSave;
             return clip;
+        }
+
+        private void ShowInvalidSealHint()
+        {
+            SetRuneLineColor(new Color(1f, 0.35f, 0.1f, 1f));
+        }
+
+        private void SetRuneLineColor(Color color)
+        {
+            var lineRenderer = GetComponent<LineRenderer>();
+            if (lineRenderer == null)
+            {
+                return;
+            }
+
+            lineRenderer.startColor = color;
+            lineRenderer.endColor = color;
         }
     }
 }

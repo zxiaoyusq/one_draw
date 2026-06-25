@@ -92,6 +92,12 @@ namespace OneStrokeDemon
             return mover != null && mover.ApplySlow(speedMultiplier, seconds);
         }
 
+        public bool ApplyImmobilize(float seconds)
+        {
+            EnsureComponents();
+            return mover != null && mover.ApplyImmobilize(seconds);
+        }
+
         public void PlayHitFeedback()
         {
             EnsureComponents();

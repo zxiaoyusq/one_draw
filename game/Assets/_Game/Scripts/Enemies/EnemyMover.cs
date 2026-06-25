@@ -9,12 +9,14 @@ namespace OneStrokeDemon
         private float baseSpeed;
         private float slowSpeedMultiplier = 1f;
         private float slowRemainingSeconds;
+        private float immobilizeRemainingSeconds;
 
         public event Action<EnemyMover> ReachedEnd;
 
         public bool IsMoving { get; private set; }
         public float DistanceTravelled { get; private set; }
-        public float CurrentSpeedMultiplier => slowRemainingSeconds > 0f ? slowSpeedMultiplier : 1f;
+        public bool IsImmobilized => immobilizeRemainingSeconds > 0f;
+        public float CurrentSpeedMultiplier => IsImmobilized ? 0f : slowRemainingSeconds > 0f ? slowSpeedMultiplier : 1f;
         public float CurrentSpeed => baseSpeed * CurrentSpeedMultiplier;
 
         public void Begin(WaypointPath waypointPath, float moveSpeed)
@@ -23,9 +25,21 @@ namespace OneStrokeDemon
             baseSpeed = Mathf.Max(0.01f, moveSpeed);
             slowSpeedMultiplier = 1f;
             slowRemainingSeconds = 0f;
+            immobilizeRemainingSeconds = 0f;
             DistanceTravelled = 0f;
             IsMoving = true;
             transform.position = path.EvaluatePosition(0f);
+        }
+
+        public bool ApplyImmobilize(float seconds)
+        {
+            if (seconds <= 0f)
+            {
+                return false;
+            }
+
+            immobilizeRemainingSeconds = Mathf.Max(immobilizeRemainingSeconds, seconds);
+            return true;
         }
 
         public bool ApplySlow(float speedMultiplier, float seconds)
@@ -55,6 +69,7 @@ namespace OneStrokeDemon
             deltaTime = Mathf.Max(0f, deltaTime);
             var speedMultiplier = CurrentSpeedMultiplier;
             DistanceTravelled += baseSpeed * speedMultiplier * deltaTime;
+            TickImmobilize(deltaTime);
             TickSlow(deltaTime);
             var endDistance = path.TotalLength;
 
@@ -77,6 +92,17 @@ namespace OneStrokeDemon
             baseSpeed = 0f;
             slowSpeedMultiplier = 1f;
             slowRemainingSeconds = 0f;
+            immobilizeRemainingSeconds = 0f;
+        }
+
+        private void TickImmobilize(float deltaTime)
+        {
+            if (immobilizeRemainingSeconds <= 0f)
+            {
+                return;
+            }
+
+            immobilizeRemainingSeconds = Mathf.Max(0f, immobilizeRemainingSeconds - deltaTime);
         }
 
         private void TickSlow(float deltaTime)
