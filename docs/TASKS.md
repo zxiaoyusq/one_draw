@@ -8,7 +8,7 @@
 |---|---|---|---|
 | TASK-000 | 仓库与 Harness 初始化 | 无 | DONE |
 | TASK-010 | Unity 6.5 项目与 MCP 冒烟 | 000 | DONE |
-| TASK-020 | 微信小游戏 Unity 6.5 兼容性 Spike | 010 | READY |
+| TASK-020 | 微信小游戏 Unity 6.5 兼容性 Spike | 010 | BLOCKED |
 | TASK-100 | 游戏目录、asmdef、场景和灰盒地图 | 010 | READY |
 | TASK-110 | 神龛、路径、基础敌人移动 | 100 | BLOCKED |
 | TASK-120 | 波次状态机与基础 HUD | 110 | BLOCKED |

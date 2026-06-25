@@ -1,0 +1,29 @@
+{
+  "task": "TASK-020",
+  "date": "2026-06-25",
+  "script_validation": {
+    "uri": "Assets/_Game/Tests/PlatformSpike/WechatSpikeProbe.cs",
+    "errors": 0,
+    "warnings": 0
+  },
+  "editmode": {
+    "job_id": "547be1f8a08a46d9a90c0a3e066279fe",
+    "status": "succeeded",
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "result_state": "Passed"
+    }
+  },
+  "playmode": {
+    "job_id": "f40f6bc06dc44cc4abb755060cb1bbab",
+    "status": "succeeded",
+    "summary": {
+      "authored_test_cases": 0,
+      "failed": 0,
+      "result_state": "Passed"
+    }
+  }
+}

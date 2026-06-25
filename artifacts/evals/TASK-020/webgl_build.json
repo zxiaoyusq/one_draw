@@ -1,0 +1,14 @@
+{
+  "task": "TASK-020",
+  "date": "2026-06-25",
+  "job_id": "build-6993ebe3e8",
+  "target": "WebGL",
+  "scene": "Assets/_Game/Tests/PlatformSpike/TASK020_WebGLSmoke.unity",
+  "result": "succeeded",
+  "output_path": "Builds/TASK-020-WebGL",
+  "duration_seconds": 573.3908674,
+  "total_size_mb": 112.39,
+  "errors": 0,
+  "warnings": 0,
+  "committed_build_output": false
+}

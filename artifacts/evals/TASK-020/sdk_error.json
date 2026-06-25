@@ -1,0 +1,18 @@
+{
+  "task": "TASK-020",
+  "date": "2026-06-25",
+  "sdk": {
+    "repository": "https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk",
+    "install_url": "https://github.com/wechat-miniprogram/minigame-tuanjie-transform-sdk.git#ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228",
+    "commit": "ed4ad28f433c6b52b5fd3f22a6fa155a0c98c228",
+    "package_name": "com.qq.weixin.minigame",
+    "package_version": "0.1.1",
+    "package_unity_baseline": "2019.4.29f1",
+    "install_job_id": "a99169c2c58141e6aa8f07054054576b",
+    "install_result": "succeeded"
+  },
+  "conversion_result": "blocked",
+  "compile_error": "Library\\PackageCache\\com.qq.weixin.minigame@ed4ad28f433c\\Runtime\\WXRuntimeExtDef.cs(135,28): error CS0619: 'Object.GetInstanceID()' is obsolete: 'GetInstanceID is deprecated. Use GetEntityId instead. This will be removed in a future version.'",
+  "secondary_console_message": "Failed to find entry-points:",
+  "post_evidence_cleanup": "SDK package removed from manifest/packages-lock so the project compiles again."
+}
