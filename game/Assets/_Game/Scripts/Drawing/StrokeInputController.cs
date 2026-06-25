@@ -24,6 +24,7 @@ namespace OneStrokeDemon
 
         private StrokeSampler sampler;
         private int activeFingerId = -1;
+        private bool externalDrawingAllowed;
 
         public event Action<RuneStroke> StrokeConfirmed;
         public event Action StrokeCleared;
@@ -125,6 +126,11 @@ namespace OneStrokeDemon
             }
 
             StrokeCleared?.Invoke();
+        }
+
+        public void SetExternalDrawingAllowed(bool allowed)
+        {
+            externalDrawingAllowed = allowed;
         }
 
         public bool IsScreenPositionDrawable(Vector2 screenPosition, bool isOverUi = false)
@@ -281,7 +287,7 @@ namespace OneStrokeDemon
 
         private bool CanDraw()
         {
-            return !requireWaveDrawingState || waveController == null || waveController.DrawingEnabled;
+            return externalDrawingAllowed || !requireWaveDrawingState || waveController == null || waveController.DrawingEnabled;
         }
 
         private bool IsInsideDrawableArea(Vector2 screenPosition)

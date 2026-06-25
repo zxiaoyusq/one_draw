@@ -124,7 +124,7 @@ namespace OneStrokeDemon
                         runeForce?.Gain(markForceGain);
                     }
 
-                    if (enemy.Marks.MarkCount >= immobilizeMarkThreshold)
+                    if (enemy.CanBeImmobilizedBySeal && enemy.Marks.MarkCount >= immobilizeMarkThreshold)
                     {
                         enemy.ApplyImmobilize(immobilizeSeconds);
                     }

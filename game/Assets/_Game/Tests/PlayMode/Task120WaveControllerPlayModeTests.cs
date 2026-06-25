@@ -100,7 +100,11 @@ namespace OneStrokeDemon.Tests
             Assert.That(controller.ActiveEnemyCount, Is.EqualTo(0));
             Assert.That(controller.DrawingEnabled, Is.False);
             Assert.That(controller.SpawningEnabled, Is.False);
-            Assert.That(bootstrap.StateMachine.Current, Is.EqualTo(BattleState.WaveResolved));
+            Assert.That(
+                bootstrap.StateMachine.Current == BattleState.WaveResolved
+                || bootstrap.StateMachine.Current == BattleState.BossPhasePreview
+                || bootstrap.StateMachine.Current == BattleState.BossCombat,
+                Is.True);
         }
     }
 }

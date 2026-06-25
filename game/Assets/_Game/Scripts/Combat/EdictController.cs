@@ -13,6 +13,7 @@ namespace OneStrokeDemon
         [SerializeField] private RuneForceController runeForce;
         [SerializeField] private OpenRuneRuntime runeRuntime;
         [SerializeField] private WaveController waveController;
+        [SerializeField] private BossPhaseController bossPhaseController;
         [SerializeField] private BlessingRuntime blessingRuntime;
         [SerializeField] private Button edictButton;
         [SerializeField] private int baseDamage = 15;
@@ -68,10 +69,11 @@ namespace OneStrokeDemon
             if (waveController != null)
             {
                 waveController.CopyActiveEnemies(enemyBuffer);
+                bossPhaseController?.CopyActiveBossEnemies(enemyBuffer);
             }
             else
             {
-                var enemies = FindObjectsByType<EnemyController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                var enemies = FindObjectsByType<EnemyController>(FindObjectsInactive.Exclude);
                 for (var i = 0; i < enemies.Length; i++)
                 {
                     enemyBuffer.Add(enemies[i]);
@@ -213,6 +215,11 @@ namespace OneStrokeDemon
             if (waveController == null)
             {
                 waveController = FindAnyObjectByType<WaveController>();
+            }
+
+            if (bossPhaseController == null)
+            {
+                bossPhaseController = FindAnyObjectByType<BossPhaseController>();
             }
 
             if (blessingRuntime == null)

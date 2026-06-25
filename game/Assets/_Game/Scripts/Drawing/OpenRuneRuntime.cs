@@ -164,6 +164,29 @@ namespace OneStrokeDemon
             return activeSegments[index];
         }
 
+        public RuneSegmentTrigger GetMostTriggeredSegment()
+        {
+            RuneSegmentTrigger best = null;
+            var bestCount = 0;
+            for (var i = 0; i < activeSegments.Count; i++)
+            {
+                var segment = activeSegments[i];
+                if (segment != null && segment.TriggerCount > bestCount)
+                {
+                    best = segment;
+                    bestCount = segment.TriggerCount;
+                }
+            }
+
+            return best;
+        }
+
+        public bool TryDisableMostTriggeredSegment(float seconds, float now)
+        {
+            var segment = GetMostTriggeredSegment();
+            return segment != null && segment.DisableFor(seconds, now);
+        }
+
         public void PlayTemporaryHitAudio()
         {
             if (!playTemporaryAudio)
@@ -315,7 +338,7 @@ namespace OneStrokeDemon
                 return;
             }
 
-            elementNodes = FindObjectsByType<ElementNode>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            elementNodes = FindObjectsByType<ElementNode>(FindObjectsInactive.Include);
         }
 
         private void ActivateElementNodes(Vector3[] points)

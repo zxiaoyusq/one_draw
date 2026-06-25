@@ -73,6 +73,10 @@ namespace OneStrokeDemon.Tests
             yield return null;
             Assert.That(button.interactable, Is.True);
 
+            enemy.Damageable.ResetHealth(100);
+            enemy.Marks.ClearMarks();
+            enemy.Marks.AddMark(2);
+
             Assert.That(edict.TryCast(new[] { enemy }), Is.True);
             Assert.That(force.CurrentForce, Is.EqualTo(0));
             Assert.That(enemy.Damageable.CurrentHealth, Is.EqualTo(69));

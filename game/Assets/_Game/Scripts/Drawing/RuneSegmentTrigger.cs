@@ -18,11 +18,15 @@ namespace OneStrokeDemon
         private float fireSeconds;
         private float windKnockbackDistance;
         private float windCooldownSeconds;
+        private int triggerCount;
+        private float disabledUntil = float.NegativeInfinity;
 
         public int SegmentId { get; private set; }
         public Vector3 StartPoint { get; private set; }
         public Vector3 EndPoint { get; private set; }
         public float Length { get; private set; }
+        public int TriggerCount => triggerCount;
+        public float DisabledUntil => disabledUntil;
 
         public void Configure(
             int segmentId,
@@ -56,6 +60,8 @@ namespace OneStrokeDemon
             windKnockbackDistance = Mathf.Max(0f, windDistance);
             windCooldownSeconds = Mathf.Max(0f, windCooldown);
             owner = runtimeOwner;
+            triggerCount = 0;
+            disabledUntil = float.NegativeInfinity;
 
             var midpoint = (startPoint + endPoint) * 0.5f;
             var direction = endPoint - startPoint;
@@ -75,12 +81,29 @@ namespace OneStrokeDemon
         public void Deactivate()
         {
             owner = null;
+            disabledUntil = float.NegativeInfinity;
             gameObject.SetActive(false);
+        }
+
+        public bool DisableFor(float seconds, float now)
+        {
+            if (seconds <= 0f)
+            {
+                return false;
+            }
+
+            disabledUntil = Mathf.Max(disabledUntil, now + seconds);
+            return true;
+        }
+
+        public bool IsTemporarilyDisabled(float now)
+        {
+            return now < disabledUntil;
         }
 
         public bool TryApply(EnemyController enemy, float now)
         {
-            if (enemy == null || !enemy.TryRecordRuneSegmentHit(SegmentId, now, cooldownSeconds))
+            if (IsTemporarilyDisabled(now) || enemy == null || !enemy.TryRecordRuneSegmentHit(SegmentId, now, cooldownSeconds))
             {
                 return false;
             }
@@ -102,6 +125,7 @@ namespace OneStrokeDemon
             }
 
             owner?.NotifyOpenRuneHit(enemy);
+            triggerCount++;
             return marked || slowed || damaged;
         }
 

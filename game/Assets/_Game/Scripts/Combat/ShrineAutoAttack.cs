@@ -8,6 +8,7 @@ namespace OneStrokeDemon
         private readonly List<EnemyController> enemyBuffer = new List<EnemyController>(64);
 
         [SerializeField] private WaveController waveController;
+        [SerializeField] private BossPhaseController bossPhaseController;
         [SerializeField] private Transform attackOrigin;
         [SerializeField] private float intervalSeconds = 0.7f;
         [SerializeField] private int damage = 5;
@@ -34,6 +35,7 @@ namespace OneStrokeDemon
 
             enemyBuffer.Clear();
             waveController.CopyActiveEnemies(enemyBuffer);
+            bossPhaseController?.CopyActiveBossEnemies(enemyBuffer);
             return TryAttackOnce(enemyBuffer);
         }
 
@@ -81,6 +83,11 @@ namespace OneStrokeDemon
             if (waveController == null)
             {
                 waveController = FindAnyObjectByType<WaveController>();
+            }
+
+            if (bossPhaseController == null)
+            {
+                bossPhaseController = FindAnyObjectByType<BossPhaseController>();
             }
         }
 

@@ -10,11 +10,13 @@ namespace OneStrokeDemon
         private float slowSpeedMultiplier = 1f;
         private float slowRemainingSeconds;
         private float immobilizeRemainingSeconds;
+        private bool isPaused;
 
         public event Action<EnemyMover> ReachedEnd;
 
         public bool IsMoving { get; private set; }
         public float DistanceTravelled { get; private set; }
+        public bool IsPaused => isPaused;
         public bool IsImmobilized => immobilizeRemainingSeconds > 0f;
         public float CurrentSpeedMultiplier => IsImmobilized ? 0f : slowRemainingSeconds > 0f ? slowSpeedMultiplier : 1f;
         public float CurrentSpeed => baseSpeed * CurrentSpeedMultiplier;
@@ -26,9 +28,15 @@ namespace OneStrokeDemon
             slowSpeedMultiplier = 1f;
             slowRemainingSeconds = 0f;
             immobilizeRemainingSeconds = 0f;
+            isPaused = false;
             DistanceTravelled = 0f;
             IsMoving = true;
             transform.position = path.EvaluatePosition(0f);
+        }
+
+        public void SetPaused(bool paused)
+        {
+            isPaused = paused;
         }
 
         public bool ApplyImmobilize(float seconds)
@@ -73,7 +81,7 @@ namespace OneStrokeDemon
 
         public void Tick(float deltaTime)
         {
-            if (!IsMoving || path == null)
+            if (!IsMoving || isPaused || path == null)
             {
                 return;
             }
@@ -105,6 +113,7 @@ namespace OneStrokeDemon
             slowSpeedMultiplier = 1f;
             slowRemainingSeconds = 0f;
             immobilizeRemainingSeconds = 0f;
+            isPaused = false;
         }
 
         private void TickImmobilize(float deltaTime)

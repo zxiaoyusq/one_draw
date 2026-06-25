@@ -32,6 +32,7 @@ namespace OneStrokeDemon
         public DemonMarkController Marks => marks;
         public EnemyMover Mover => mover;
         public BurningStatus Burning => burning;
+        public bool CanBeImmobilizedBySeal => config == null || config.CanBeImmobilizedBySeal;
 
         public void Spawn(EnemyConfig enemyConfig, WaypointPath path, ShrineController shrine, ObjectPool<EnemyController> pool)
         {
@@ -178,7 +179,14 @@ namespace OneStrokeDemon
             reachedShrine = true;
             targetShrine.TakeDamage(config.ShrineDamage);
             ReachedShrine?.Invoke(this);
-            Despawn();
+            if (config.DespawnOnReachShrine)
+            {
+                Despawn();
+                return;
+            }
+
+            reachedShrine = false;
+            mover.Stop();
         }
 
         private void HandleDied(Damageable deadDamageable)
