@@ -1,0 +1,17 @@
+TASK-120 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+WaveControllerRef: True
+BattleHudRef: True
+WaveCount: 2
+Wave[0]: TASK120_Wave01, totalEnemies=3
+Wave[1]: TASK120_Wave02, totalEnemies=4
+EnemyPrefabRef: True
+DefaultConfigRef: True
+ShrineRef: True
+HudRef: True
+PathCount: 2
+HudShrineHp: True
+HudWave: True
+HudEnemyCount: True
+HudCinnabar: True
+HudForce: True

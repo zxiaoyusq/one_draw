@@ -10,12 +10,16 @@ namespace OneStrokeDemon
         [SerializeField] private WaypointPath[] enemyPaths;
         [SerializeField] private EnemyController paperDemonPrefab;
         [SerializeField] private EnemyConfig paperDemonConfig;
+        [SerializeField] private WaveController waveController;
+        [SerializeField] private BattleHud battleHud;
 
         public BattleStateMachine StateMachine { get; } = new BattleStateMachine();
         public ShrineController Shrine => shrine;
         public WaypointPath[] EnemyPaths => enemyPaths;
         public EnemyController PaperDemonPrefab => paperDemonPrefab;
         public EnemyConfig PaperDemonConfig => paperDemonConfig;
+        public WaveController WaveController => waveController;
+        public BattleHud BattleHud => battleHud;
 
         private void Awake()
         {
@@ -24,6 +28,13 @@ namespace OneStrokeDemon
 
         private void Start()
         {
+            if (waveController != null)
+            {
+                waveController.Initialize(this);
+                waveController.BeginRun();
+                return;
+            }
+
             StateMachine.TryEnter(BattleState.WavePreview);
         }
 

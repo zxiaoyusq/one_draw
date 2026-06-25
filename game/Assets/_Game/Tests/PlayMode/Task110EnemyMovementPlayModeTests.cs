@@ -23,6 +23,14 @@ namespace OneStrokeDemon.Tests
             Assert.That(bootstrap.EnemyPaths, Is.Not.Null);
             Assert.That(bootstrap.EnemyPaths.Length, Is.GreaterThanOrEqualTo(2));
 
+            if (bootstrap.WaveController != null)
+            {
+                bootstrap.WaveController.RestartRun();
+                bootstrap.WaveController.SetPaused(true);
+                yield return null;
+                Assert.That(bootstrap.WaveController.ActiveEnemyCount, Is.EqualTo(0));
+            }
+
             bootstrap.Shrine.ResetHealth();
             var poolRoot = new GameObject("Task110PoolRoot");
             var pool = new ObjectPool<EnemyController>(bootstrap.PaperDemonPrefab, poolRoot.transform);

@@ -1,0 +1,34 @@
+{
+  "task": "TASK-120",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "scriptValidation": {
+    "SpawnSequence.cs": { "errors": 0, "warnings": 0 },
+    "WaveConfig.cs": { "errors": 0, "warnings": 0 },
+    "WaveController.cs": { "errors": 0, "warnings": 0 },
+    "BattleHud.cs": { "errors": 0, "warnings": 0 },
+    "BattleBootstrap.cs": { "errors": 0, "warnings": 0 },
+    "Task120WaveTests.cs": { "errors": 0, "warnings": 0 },
+    "Task120WaveControllerPlayModeTests.cs": { "errors": 0, "warnings": 0 }
+  },
+  "sceneValidation": {
+    "Battle_MVP": { "totalIssues": 0, "missingScripts": 0, "brokenPrefabs": 0 }
+  },
+  "editMode": {
+    "jobId": "b2967af762644dbeb14d4886fdb5d664",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "cf063f9132974f7f8d3f8486e67a65c5",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "acceptedPath": "Temporary 2-wave run resolves once per wave, only clears after enemies return, pauses before spawn, and restarts without stale enemies."
+  }
+}

@@ -1,0 +1,313 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace OneStrokeDemon
+{
+    public sealed class WaveController : MonoBehaviour
+    {
+        [SerializeField] private WaveConfig[] waves = new WaveConfig[0];
+        [SerializeField] private EnemyController enemyPrefab;
+        [SerializeField] private EnemyConfig defaultEnemyConfig;
+        [SerializeField] private WaypointPath[] enemyPaths = new WaypointPath[0];
+        [SerializeField] private ShrineController shrine;
+        [SerializeField] private BattleHud hud;
+        [SerializeField] private float previewSeconds = 0.25f;
+        [SerializeField] private float drawingSeconds = 0.15f;
+        [SerializeField] private float resolvedSeconds = 0.2f;
+        [SerializeField] private float cinnabarLength = 14f;
+
+        private readonly List<EnemyController> activeEnemies = new List<EnemyController>();
+        private ObjectPool<EnemyController> enemyPool;
+        private BattleStateMachine stateMachine;
+        private Coroutine runCoroutine;
+        private Transform poolRoot;
+        private WaveConfig currentWave;
+        private int currentWaveTotalEnemies;
+        private int spawnedInCurrentWave;
+
+        public int RunId { get; private set; }
+        public bool IsPaused { get; private set; }
+        public bool IsRunComplete { get; private set; }
+        public bool DrawingEnabled { get; private set; }
+        public bool SpawningEnabled { get; private set; }
+        public int CurrentWaveIndex { get; private set; } = -1;
+        public int CurrentWaveNumber => CurrentWaveIndex < 0 ? 0 : CurrentWaveIndex + 1;
+        public int TotalWaves => waves == null ? 0 : waves.Length;
+        public int ActiveEnemyCount => activeEnemies.Count;
+        public int SpawnedEnemyCount { get; private set; }
+        public int ReturnedEnemyCount { get; private set; }
+        public int WaveStartedCount { get; private set; }
+        public int WaveResolvedCount { get; private set; }
+
+        public void Initialize(BattleBootstrap bootstrap)
+        {
+            stateMachine = bootstrap.StateMachine;
+
+            if (shrine == null)
+            {
+                shrine = bootstrap.Shrine;
+            }
+
+            if ((enemyPaths == null || enemyPaths.Length == 0) && bootstrap.EnemyPaths != null)
+            {
+                enemyPaths = bootstrap.EnemyPaths;
+            }
+
+            if (enemyPrefab == null)
+            {
+                enemyPrefab = bootstrap.PaperDemonPrefab;
+            }
+
+            if (defaultEnemyConfig == null)
+            {
+                defaultEnemyConfig = bootstrap.PaperDemonConfig;
+            }
+
+            if (hud == null)
+            {
+                hud = bootstrap.BattleHud;
+            }
+        }
+
+        public void BeginRun()
+        {
+            StopRunningWave();
+            RunId++;
+            IsPaused = false;
+            IsRunComplete = false;
+            DrawingEnabled = false;
+            SpawningEnabled = false;
+            CurrentWaveIndex = -1;
+            SpawnedEnemyCount = 0;
+            ReturnedEnemyCount = 0;
+            WaveStartedCount = 0;
+            WaveResolvedCount = 0;
+            currentWaveTotalEnemies = 0;
+            spawnedInCurrentWave = 0;
+            DespawnActiveEnemies();
+
+            if (shrine != null)
+            {
+                shrine.ResetHealth();
+            }
+
+            BindHud();
+            runCoroutine = StartCoroutine(RunWaves());
+        }
+
+        public void RestartRun()
+        {
+            BeginRun();
+        }
+
+        public void SetPaused(bool paused)
+        {
+            IsPaused = paused;
+        }
+
+        private IEnumerator RunWaves()
+        {
+            if (waves == null || waves.Length == 0)
+            {
+                IsRunComplete = true;
+                UpdateHud();
+                yield break;
+            }
+
+            for (var i = 0; i < waves.Length; i++)
+            {
+                currentWave = waves[i];
+                CurrentWaveIndex = i;
+                currentWaveTotalEnemies = currentWave != null ? currentWave.TotalEnemyCount : 0;
+                spawnedInCurrentWave = 0;
+                WaveStartedCount++;
+
+                EnterState(BattleState.WavePreview, false, false);
+                yield return WaitForSecondsOrPaused(previewSeconds);
+
+                EnterState(BattleState.Drawing, true, false);
+                yield return WaitForSecondsOrPaused(drawingSeconds);
+
+                EnterState(BattleState.WaveCombat, false, true);
+                yield return SpawnCurrentWave();
+
+                SpawningEnabled = false;
+                UpdateHud();
+                while (activeEnemies.Count > 0)
+                {
+                    yield return null;
+                }
+
+                ResolveCurrentWave();
+                yield return WaitForSecondsOrPaused(resolvedSeconds);
+            }
+
+            IsRunComplete = true;
+            DrawingEnabled = false;
+            SpawningEnabled = false;
+            UpdateHud();
+        }
+
+        private IEnumerator SpawnCurrentWave()
+        {
+            if (currentWave == null || currentWave.SpawnSequences == null)
+            {
+                yield break;
+            }
+
+            for (var sequenceIndex = 0; sequenceIndex < currentWave.SpawnSequences.Length; sequenceIndex++)
+            {
+                var sequence = currentWave.SpawnSequences[sequenceIndex];
+                if (sequence == null)
+                {
+                    continue;
+                }
+
+                for (var i = 0; i < sequence.Count; i++)
+                {
+                    SpawnEnemy(sequence);
+                    yield return WaitForSecondsOrPaused(sequence.IntervalSeconds);
+                }
+            }
+        }
+
+        private void SpawnEnemy(SpawnSequence sequence)
+        {
+            if (enemyPrefab == null || enemyPaths == null || enemyPaths.Length == 0 || shrine == null)
+            {
+                Debug.LogError("WaveController is missing enemy, path, or shrine references.");
+                return;
+            }
+
+            EnsurePool();
+            var path = enemyPaths[Mathf.Clamp(sequence.PathIndex, 0, enemyPaths.Length - 1)];
+            var config = sequence.EnemyConfig != null ? sequence.EnemyConfig : defaultEnemyConfig;
+            if (config == null)
+            {
+                Debug.LogError("WaveController is missing an enemy config.");
+                return;
+            }
+
+            var enemy = enemyPool.Get();
+            activeEnemies.Add(enemy);
+            enemy.ReachedShrine += HandleEnemyReachedShrine;
+            enemy.Spawn(config, path, shrine, enemyPool);
+            spawnedInCurrentWave++;
+            SpawnedEnemyCount++;
+            UpdateHud();
+        }
+
+        private void ResolveCurrentWave()
+        {
+            if (stateMachine != null && stateMachine.Current == BattleState.WaveResolved)
+            {
+                return;
+            }
+
+            WaveResolvedCount++;
+            EnterState(BattleState.WaveResolved, false, false);
+        }
+
+        private void HandleEnemyReachedShrine(EnemyController enemy)
+        {
+            activeEnemies.Remove(enemy);
+            ReturnedEnemyCount++;
+            UpdateHud();
+        }
+
+        private void EnterState(BattleState state, bool drawingEnabled, bool spawningEnabled)
+        {
+            DrawingEnabled = drawingEnabled;
+            SpawningEnabled = spawningEnabled;
+            stateMachine?.TryEnter(state);
+            UpdateHud();
+        }
+
+        private IEnumerator WaitForSecondsOrPaused(float seconds)
+        {
+            var elapsed = 0f;
+            while (elapsed < seconds)
+            {
+                if (!IsPaused)
+                {
+                    elapsed += Time.deltaTime;
+                }
+
+                yield return null;
+            }
+        }
+
+        private void StopRunningWave()
+        {
+            if (runCoroutine != null)
+            {
+                StopCoroutine(runCoroutine);
+                runCoroutine = null;
+            }
+        }
+
+        private void DespawnActiveEnemies()
+        {
+            for (var i = activeEnemies.Count - 1; i >= 0; i--)
+            {
+                if (activeEnemies[i] != null)
+                {
+                    activeEnemies[i].Despawn();
+                }
+            }
+
+            activeEnemies.Clear();
+            UpdateHud();
+        }
+
+        private void EnsurePool()
+        {
+            if (enemyPool != null)
+            {
+                return;
+            }
+
+            if (poolRoot == null)
+            {
+                var poolObject = new GameObject("EnemyPool");
+                poolObject.transform.SetParent(transform, false);
+                poolRoot = poolObject.transform;
+            }
+
+            enemyPool = new ObjectPool<EnemyController>(enemyPrefab, poolRoot);
+        }
+
+        private void BindHud()
+        {
+            if (hud == null)
+            {
+                return;
+            }
+
+            hud.Bind(shrine);
+            hud.SetPlaceholders(cinnabarLength, 0);
+            UpdateHud();
+        }
+
+        private void UpdateHud()
+        {
+            if (hud == null)
+            {
+                return;
+            }
+
+            hud.SetWave(CurrentWaveNumber, TotalWaves, currentWave == null ? string.Empty : currentWave.DisplayName);
+            hud.SetEnemyCount(activeEnemies.Count, spawnedInCurrentWave, currentWaveTotalEnemies);
+        }
+
+        private void OnDestroy()
+        {
+            StopRunningWave();
+            if (hud != null)
+            {
+                hud.Unbind();
+            }
+        }
+    }
+}
