@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Game/Tests/PlatformSpike/TASK020_WebGLSmoke.unity
-    guid: b46abe8c0d4ae9449a83fceeb060d587
+    path: Assets/_Game/Scenes/Boot.unity
+    guid: ec126b169c5e842419f10e24e1aa4e5e
+  - enabled: 1
+    path: Assets/_Game/Scenes/MainMenu.unity
+    guid: 75efed403c1627442ad6eb770502acfe
+  - enabled: 1
+    path: Assets/_Game/Scenes/Battle_MVP.unity
+    guid: ab62ea98944c90f4d8e55afe3a74ff4d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

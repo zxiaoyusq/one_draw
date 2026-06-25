@@ -2,8 +2,13 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
-  tags: []
+  serializedVersion: 3
+  tags:
+  - DemonGate
+  - Shrine
+  - Path
+  - ElementNode
+  - Battlefield
   layers:
   - Default
   - TransparentFX
@@ -13,10 +18,10 @@ TagManager:
   - UI
   - 
   - 
-  - 
-  - 
-  - 
-  - 
+  - Gameplay
+  - Path
+  - Rune
+  - Enemy
   - 
   - 
   - 
@@ -41,6 +46,24 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 110001
+    locked: 0
+  - name: Road
+    uniqueID: 110002
+    locked: 0
+  - name: Gameplay
+    uniqueID: 110003
+    locked: 0
+  - name: Rune
+    uniqueID: 110004
+    locked: 0
+  - name: VFX
+    uniqueID: 110005
+    locked: 0
+  - name: UI
+    uniqueID: 110006
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1
@@ -50,27 +73,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  m_MigratedRenderPipelines: []

@@ -1,0 +1,14 @@
+TASK-100 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+Roots: Main Camera, Directional Light, Systems, Battlefield, BattleCanvas, BattleBootstrap
+BuildSettings: Assets/_Game/Scenes/Boot.unity:True, Assets/_Game/Scenes/MainMenu.unity:True, Assets/_Game/Scenes/Battle_MVP.unity:True
+BattlefieldChildren: 10
+LeftDemonGate:tag=DemonGate, layer=Gameplay
+RightDemonGate:tag=DemonGate, layer=Gameplay
+LeftRoad:tag=Path, layer=Path
+RightRoad:tag=Path, layer=Path
+MergeRoad:tag=Path, layer=Path
+MergePoint:tag=Path, layer=Path
+Shrine:tag=Shrine, layer=Gameplay
+FireElementNode:tag=ElementNode, layer=Rune
+WindElementNode:tag=ElementNode, layer=Rune

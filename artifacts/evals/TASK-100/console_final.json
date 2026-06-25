@@ -1,0 +1,9 @@
+{
+  "task": "TASK-100",
+  "afterClear": true,
+  "errors": [],
+  "knownNonProjectWarnings": [
+    "MCP-FOR-UNITY WebSocket warning may be emitted by the MCP package while reading the console; it is not a project compile/runtime error."
+  ],
+  "message": "Unity Console contained 0 error entries during final verification."
+}

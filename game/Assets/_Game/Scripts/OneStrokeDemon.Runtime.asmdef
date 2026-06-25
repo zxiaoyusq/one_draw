@@ -1,0 +1,17 @@
+{
+    "name": "OneStrokeDemon.Runtime",
+    "rootNamespace": "OneStrokeDemon",
+    "references": [
+        "Unity.UGUI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

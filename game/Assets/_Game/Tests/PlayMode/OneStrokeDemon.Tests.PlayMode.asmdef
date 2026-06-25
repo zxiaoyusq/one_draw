@@ -1,0 +1,21 @@
+{
+    "name": "OneStrokeDemon.Tests.PlayMode",
+    "rootNamespace": "OneStrokeDemon.Tests",
+    "references": [
+        "OneStrokeDemon.Runtime",
+        "Unity.UGUI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

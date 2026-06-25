@@ -1,0 +1,43 @@
+{
+  "task": "TASK-100",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "buildSettings": [
+    "Assets/_Game/Scenes/Boot.unity",
+    "Assets/_Game/Scenes/MainMenu.unity",
+    "Assets/_Game/Scenes/Battle_MVP.unity"
+  ],
+  "scriptValidation": {
+    "MvpSceneNames.cs": { "errors": 0, "warnings": 0 },
+    "BattleState.cs": { "errors": 0, "warnings": 0 },
+    "BattleStateMachine.cs": { "errors": 0, "warnings": 0 },
+    "BattleBootstrap.cs": { "errors": 0, "warnings": 0 },
+    "BootBootstrap.cs": { "errors": 0, "warnings": 0 },
+    "MainMenuController.cs": { "errors": 0, "warnings": 0 },
+    "SafeAreaFitter.cs": { "errors": 0, "warnings": 0 },
+    "Task100StructureTests.cs": { "errors": 0, "warnings": 0 },
+    "MainMenuNavigationTests.cs": { "errors": 0, "warnings": 0 }
+  },
+  "sceneValidation": {
+    "Boot": { "totalIssues": 0, "missingScripts": 0, "brokenPrefabs": 0 },
+    "MainMenu": { "totalIssues": 0, "missingScripts": 0, "brokenPrefabs": 0 },
+    "Battle_MVP": { "totalIssues": 0, "missingScripts": 0, "brokenPrefabs": 0 }
+  },
+  "editMode": {
+    "jobId": "a74fbc6171354bd5a5310a6a2c0cc0f6",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "a22eec3eeda54f6e8af2f14d7aa51b9f",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "acceptedPath": "MainMenu Start button loads Battle_MVP"
+  }
+}
