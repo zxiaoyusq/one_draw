@@ -7,26 +7,27 @@
 ## 最近通过的任务
 
 - TASK-000 — 仓库与 Harness 初始化
+- TASK-010 — Unity 6.5 项目与 MCP 冒烟
 
 ## 当前风险
 
-- TASK-010 前置待验证：Unity MCP 已连接且项目版本为 `6000.5.1f1`；文档基线已改为 2D URP / URP 2D Renderer，需在 TASK-010 中通过 MCP 确认 RendererData 类型。
 - Unity 6.5 与微信小游戏转换插件的兼容性尚未验证。
 - 核心画线触发是否在触屏上足够稳定尚未验证。
 
 ## 下一步
 
-- 继续 TASK-010：通过 MCP 确认当前工程 RendererData 是否为 URP 2D Renderer，并完成 MCP 冒烟验证；确认前 TASK-010 保持 BLOCKED。
+- 按 `prompts/01_NEXT_TASK.md`，下一个表内最靠前的 READY 任务是 TASK-020 — 微信小游戏 Unity 6.5 兼容性 Spike。
+- TASK-100 也已因依赖 TASK-010 完成而变为 READY；不要在同一轮顺手执行。
 
 ## 会话交接模板
 
 ```text
 日期：2026-06-25
-完成：TASK-000；读取 AGENTS.md 与 docs/ 全部 Markdown；初始化根 Git；按人工确认删除 game/.git；根仓库可直接追踪 game/Assets、game/Packages、game/ProjectSettings；创建 TASK-000 证据目录。
-验证：game/.git 不存在且根 .git 存在；git add dry-run 显示 Unity 工程文件会被根仓库追踪；game/Library、game/Temp、game/Logs、game/UserSettings 被忽略；Unity MCP active instance 为 game@8f449be4f6764976；read_console 返回 MCP 连接日志。
-未完成：未运行 Unity Play Mode/测试，TASK-000 未创建玩法代码且验证范围为仓库 Harness。
-已知问题：BUG-0002 需要确认 RendererData 是否为 URP 2D Renderer。
-下一任务：继续 TASK-010，通过 MCP 确认当前工程 RendererData 是否为 URP 2D Renderer，并完成 MCP 冒烟验证。
-关键文件：docs/TASKS.md；docs/PROGRESS.md；docs/BUGS.md；artifacts/evals/TASK-000/verification.md。
-Git commit：提交后填写。
+完成：TASK-000；TASK-010；删除 game/.git 并只使用根 Git；文档基线已对齐 Unity 6000.5.1f1 与 2D URP / URP 2D Renderer；通过 MCP 创建并保存 MCP_Smoke 场景；通过 MCP 创建 OneDraw_2DRenderer 并接入默认/Quality Render Pipeline；创建最小 EditMode 冒烟测试。
+验证：Unity MCP active instance 为 game@8f449be4f6764976；Unity 版本为 6000.5.1f1；RendererData 为 UnityEngine.Rendering.Universal.Renderer2DData；EditMode 测试 2/2 通过；PlayMode runner 0 failed；真实 Play Mode Console 最终为 0 条；截图保存于 artifacts/evals/TASK-010/mcp_smoke_gameview.png 和 artifacts/evals/TASK-010/mcp_smoke_playmode.png。
+未完成：未安装或验证微信小游戏转换 SDK；未创建玩法代码；TASK-010 不包含正式 PlayMode 测试用例。
+已知问题：无 TASK-010 阻断问题；平台兼容性仍待 TASK-020 验证。
+下一任务：TASK-020 — 微信小游戏 Unity 6.5 兼容性 Spike。
+关键文件：docs/TASKS.md；docs/PROGRESS.md；docs/BUGS.md；artifacts/evals/TASK-010/verification.md；game/Assets/_Game/Tests/EditMode/McpSmokeTests.cs；game/Assets/_Game/Tests/Fixtures/MCP_Smoke.unity；game/Assets/Settings/OneDraw_2DRenderer.asset。
+Git commit：见本次 TASK-010 原子提交。
 ```

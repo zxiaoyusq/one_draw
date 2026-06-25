@@ -1,0 +1,39 @@
+{
+  "task": "TASK-010",
+  "date": "2026-06-25",
+  "script_validation": {
+    "uri": "Assets/_Game/Tests/EditMode/McpSmokeTests.cs",
+    "errors": 0,
+    "warnings": 0
+  },
+  "editmode": {
+    "job_id": "451bb9bbbd194a229ca43ea3c97690e5",
+    "status": "succeeded",
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "result_state": "Passed"
+    },
+    "tests": [
+      {
+        "full_name": "OneStrokeDemon.Tests.McpSmokeTests.DefaultPipelineUsesRenderer2D",
+        "state": "Passed"
+      },
+      {
+        "full_name": "OneStrokeDemon.Tests.McpSmokeTests.ProjectUsesExpectedUnityVersion",
+        "state": "Passed"
+      }
+    ]
+  },
+  "playmode": {
+    "job_id": "89287e730b744208af08ec7e5fd320c1",
+    "status": "succeeded",
+    "summary": {
+      "authored_test_cases": 0,
+      "failed": 0,
+      "result_state": "Passed"
+    }
+  }
+}
