@@ -1,0 +1,42 @@
+D:\dev\game\one_draw
+|-- .codex/
+|   `-- config.toml
+|-- .git/                         (TASK-000 执行中创建的根 Git 仓库)
+|-- .gitignore
+|-- AGENTS.md
+|-- README.md
+|-- ArtSource/
+|   |-- Generated/
+|   |-- PromptLogs/
+|   |-- References/
+|   `-- Selected/
+|-- artifacts/
+|   `-- evals/
+|       |-- .gitkeep
+|       `-- TASK-000/
+|-- docs/
+|   |-- ART_BIBLE.md
+|   |-- ART_PROMPTS.md
+|   |-- BUGS.md
+|   |-- DECISIONS.md
+|   |-- GAME_DESIGN_MVP.md
+|   |-- MVP_SCOPE.md
+|   |-- PROGRESS.md
+|   |-- TASKS.md
+|   |-- TECH_SPEC.md
+|   |-- TEST_PLAN.md
+|   `-- UNITY_MCP_SETUP.md
+|-- game/
+|   |-- Assets/
+|   |-- Library/                  (ignored)
+|   |-- Logs/                     (ignored)
+|   |-- Packages/
+|   |-- ProjectSettings/
+|   |-- Temp/                     (ignored)
+|   `-- UserSettings/             (ignored)
+`-- prompts/
+    |-- 00_BOOTSTRAP.md
+    |-- 01_NEXT_TASK.md
+    |-- 02_EVALUATE.md
+    |-- 03_IMPORT_ART.md
+    `-- 04_WECHAT_SPIKE.md

@@ -1,0 +1,11 @@
+# 仅在信任该仓库后使用。CLI、IDE 扩展与 Codex App 可共享该配置。
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[mcp_servers.unityMCP]
+url = "http://localhost:8080/mcp"
+enabled = true
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+default_tools_approval_mode = "auto"

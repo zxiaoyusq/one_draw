@@ -1,0 +1,13 @@
+id,file_name,type,status,source_prompt,notes
+BG-001,,background,pending,ART_PROMPTS.md#背景,Use greybox screenshot as composition reference
+PROP-001,,sprite,pending,ART_PROMPTS.md#神龛,transparent PNG
+NODE-001-OFF,,sprite,pending,ART_PROMPTS.md#火阵眼,transparent PNG
+NODE-001-ON,,sprite,pending,ART_PROMPTS.md#火阵眼,transparent PNG
+NODE-002-OFF,,sprite,pending,ART_PROMPTS.md#风阵眼,transparent PNG
+NODE-002-ON,,sprite,pending,ART_PROMPTS.md#风阵眼,transparent PNG
+EN-001,,sprite,pending,ART_PROMPTS.md#纸傀妖,transparent PNG
+EN-002,,sprite,pending,ART_PROMPTS.md#疾行鬼火,transparent PNG
+EN-003,,sprite,pending,ART_PROMPTS.md#铁甲妖,transparent PNG
+BOSS-001-P1,,sprite,pending,ART_PROMPTS.md#吞墨年兽,transparent PNG
+BOSS-001-P2,,sprite,pending,ART_PROMPTS.md#吞墨年兽,transparent PNG
+BOSS-001-P3,,sprite,pending,ART_PROMPTS.md#吞墨年兽,transparent PNG

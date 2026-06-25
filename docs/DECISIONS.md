@@ -1,0 +1,40 @@
+# 设计与工程决策记录
+
+## D-001 — 使用 Unity 6000.5.0f1
+
+- 状态：ACCEPTED
+- 原因：项目明确指定 Unity 6.5。
+- 影响：微信转换插件兼容性必须在 M0 单独冒烟，不假设天然兼容。
+
+## D-002 — 2D Core / Built-in Render Pipeline
+
+- 状态：ACCEPTED
+- 原因：MVP 以 Sprite、LineRenderer、简单粒子为主，优先降低 WebGL/小游戏渲染与包体复杂度。
+- 后果：不使用依赖 URP 2D Light 的核心视觉效果。
+
+## D-003 — 运行时 UI 使用 uGUI
+
+- 状态：ACCEPTED
+- 原因：保守控制微信转换风险，并利于 MCP 直接创建 Canvas、Button 和 Image。
+
+## D-004 — 敌人沿预设路径移动
+
+- 状态：ACCEPTED
+- 原因：核心创新是画符，不是动态寻路；预设路径更可控、可测试。
+
+## D-005 — 正式美术在灰盒玩法门后生产
+
+- 状态：ACCEPTED
+- 原因：避免为可能被推翻的地图和机制提前生产大批素材。
+
+## 新决策模板
+
+```text
+## D-XXX — 标题
+- 状态：PROPOSED / ACCEPTED / REJECTED
+- 背景：
+- 选择：
+- 替代方案：
+- 影响：
+- 日期：
+```
