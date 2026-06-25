@@ -191,6 +191,11 @@ namespace OneStrokeDemon.Tests
                 0.35f,
                 0.8f,
                 0.8f,
+                RuneElementFlags.None,
+                3f,
+                2f,
+                0.5f,
+                1f,
                 null);
             return segment;
         }

@@ -15,11 +15,13 @@ namespace OneStrokeDemon
         private Damageable damageable;
         private DemonMarkController marks;
         private DemonHitFeedback feedback;
+        private BurningStatus burning;
         private EnemyConfig config;
         private ShrineController targetShrine;
         private ObjectPool<EnemyController> ownerPool;
         private bool reachedShrine;
         private bool subscribedToDamageable;
+        private float lastWindKnockbackTime = float.NegativeInfinity;
 
         public event Action<EnemyController> ReachedShrine;
         public event Action<EnemyController> Died;
@@ -29,6 +31,7 @@ namespace OneStrokeDemon
         public Damageable Damageable => damageable;
         public DemonMarkController Marks => marks;
         public EnemyMover Mover => mover;
+        public BurningStatus Burning => burning;
 
         public void Spawn(EnemyConfig enemyConfig, WaypointPath path, ShrineController shrine, ObjectPool<EnemyController> pool)
         {
@@ -37,9 +40,11 @@ namespace OneStrokeDemon
             targetShrine = shrine != null ? shrine : throw new ArgumentNullException(nameof(shrine));
             ownerPool = pool;
             reachedShrine = false;
+            lastWindKnockbackTime = float.NegativeInfinity;
             segmentHitTimes.Clear();
             damageable.ResetHealth(config.MaxHealth);
             marks.ClearMarks();
+            burning.Clear();
 
             mover.Begin(path, config.MoveSpeed);
         }
@@ -96,6 +101,29 @@ namespace OneStrokeDemon
         {
             EnsureComponents();
             return mover != null && mover.ApplyImmobilize(seconds);
+        }
+
+        public void ApplyBurn(float damagePerSecond, float seconds)
+        {
+            EnsureComponents();
+            burning.ApplyBurn(damagePerSecond, seconds);
+        }
+
+        public bool TryApplyWindKnockback(float distance, float now, float cooldownSeconds)
+        {
+            EnsureComponents();
+            if (now - lastWindKnockbackTime < cooldownSeconds)
+            {
+                return false;
+            }
+
+            if (!mover.KnockbackAlongPath(distance))
+            {
+                return false;
+            }
+
+            lastWindKnockbackTime = now;
+            return true;
         }
 
         public void PlayHitFeedback()
@@ -188,6 +216,15 @@ namespace OneStrokeDemon
                 if (feedback == null)
                 {
                     feedback = gameObject.AddComponent<DemonHitFeedback>();
+                }
+            }
+
+            if (burning == null)
+            {
+                burning = GetComponent<BurningStatus>();
+                if (burning == null)
+                {
+                    burning = gameObject.AddComponent<BurningStatus>();
                 }
             }
         }

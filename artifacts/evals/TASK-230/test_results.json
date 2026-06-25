@@ -1,0 +1,41 @@
+{
+  "task": "TASK-230",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "scriptValidation": {
+    "files": [
+      "Assets/_Game/Scripts/Combat/ElementNode.cs",
+      "Assets/_Game/Scripts/Combat/BurningStatus.cs",
+      "Assets/_Game/Scripts/Drawing/OpenRuneRuntime.cs",
+      "Assets/_Game/Scripts/Drawing/RuneSegmentTrigger.cs",
+      "Assets/_Game/Scripts/Enemies/EnemyController.cs",
+      "Assets/_Game/Scripts/Enemies/EnemyMover.cs",
+      "Assets/_Game/Tests/EditMode/Task230ElementNodeTests.cs",
+      "Assets/_Game/Tests/PlayMode/Task230ElementNodePlayModeTests.cs"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "editMode": {
+    "jobId": "66dd2b583d0048799156b0dec1b0fb77",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "c0144629de5949b1a767a9905196be06",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sceneValidation": {
+    "scene": "Assets/_Game/Scenes/Battle_MVP.unity",
+    "totalIssues": 0,
+    "missingScripts": 0,
+    "brokenPrefabs": 0
+  }
+}

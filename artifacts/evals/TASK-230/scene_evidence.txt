@@ -1,0 +1,12 @@
+TASK-230 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+OpenRuneRuntime: True
+FireElementNodeComponent: True
+WindElementNodeComponent: True
+PaperDemonBurningStatus: True
+MaxActivatedElementNodes: 2
+FireDamagePerSecond: 3
+FireBurnSeconds: 2
+WindKnockbackDistance: 0.5
+WindCooldownSeconds: 1
+EvidencePlayMode: elements=Fire,Wind; combo=True; hit=True; burn=True; windDistanceDelta=0.5

@@ -12,6 +12,8 @@ namespace OneStrokeDemon
         [SerializeField] private StrokeInputController strokeInput;
         [SerializeField] private Transform segmentRoot;
         [SerializeField] private SealFieldRuntime sealField;
+        [SerializeField] private ElementNode[] elementNodes = System.Array.Empty<ElementNode>();
+        [SerializeField] private int maxActivatedElementNodes = 2;
         [SerializeField] private float segmentWidth = 0.24f;
         [SerializeField] private int baseDamage = 10;
         [SerializeField] private float segmentCooldownSeconds = 0.35f;
@@ -25,6 +27,10 @@ namespace OneStrokeDemon
         [SerializeField] private float sealSlowSpeedMultiplier = 0.75f;
         [SerializeField] private int sealImmobilizeMarkThreshold = 3;
         [SerializeField] private float sealImmobilizeSeconds = 0.5f;
+        [SerializeField] private float fireDamagePerSecond = 3f;
+        [SerializeField] private float fireBurnSeconds = 2f;
+        [SerializeField] private float windKnockbackDistance = 0.5f;
+        [SerializeField] private float windCooldownSeconds = 1f;
         [SerializeField] private bool playTemporaryAudio = true;
         [SerializeField] private AudioSource audioSource;
 
@@ -37,6 +43,15 @@ namespace OneStrokeDemon
         public SealFieldRuntime ActiveSealField => sealField != null && sealField.IsConfigured ? sealField : null;
         public SealValidationResult LastSealValidation { get; private set; }
         public SealValidationReason LastRejectedSealReason { get; private set; }
+        public RuneElementFlags ActiveElements { get; private set; }
+        public int ActiveElementNodeCount { get; private set; }
+        public bool HasFireWindCombo => (ActiveElements & RuneElementFlags.Fire) != 0 && (ActiveElements & RuneElementFlags.Wind) != 0;
+
+        public void SetElementNodes(ElementNode[] nodes)
+        {
+            elementNodes = nodes ?? System.Array.Empty<ElementNode>();
+            ResetElementNodes();
+        }
 
         public void ApplyStroke(RuneStroke stroke)
         {
@@ -49,6 +64,7 @@ namespace OneStrokeDemon
                 return;
             }
 
+            ActivateElementNodes(stroke.Points);
             LastSealValidation = StrokeValidator.ValidateSeal(stroke, sealCloseDistance, sealMinimumArea, sealMinimumPointCount);
             if (LastSealValidation.IsValid)
             {
@@ -89,6 +105,11 @@ namespace OneStrokeDemon
                     segmentCooldownSeconds,
                     slowSpeedMultiplier,
                     slowSeconds,
+                    ActiveElements,
+                    fireDamagePerSecond,
+                    fireBurnSeconds,
+                    windKnockbackDistance,
+                    windCooldownSeconds,
                     this);
                 activeSegments.Add(segment);
             }
@@ -109,6 +130,9 @@ namespace OneStrokeDemon
             activeSegments.Clear();
             ActiveStroke = null;
             LastRejectedSealReason = SealValidationReason.None;
+            ActiveElements = RuneElementFlags.None;
+            ActiveElementNodeCount = 0;
+            ResetElementNodes();
             if (sealField != null)
             {
                 sealField.Clear();
@@ -193,6 +217,7 @@ namespace OneStrokeDemon
             EnsureAudioSource();
             EnsureSegmentRoot();
             EnsureSealField();
+            EnsureElementNodes();
         }
 
         private void OnEnable()
@@ -239,6 +264,56 @@ namespace OneStrokeDemon
             var segmentObject = new GameObject("RuneSegmentTrigger");
             segmentObject.transform.SetParent(segmentRoot, false);
             return segmentObject.AddComponent<RuneSegmentTrigger>();
+        }
+
+        private void EnsureElementNodes()
+        {
+            if (elementNodes != null && elementNodes.Length > 0)
+            {
+                return;
+            }
+
+            elementNodes = FindObjectsByType<ElementNode>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        }
+
+        private void ActivateElementNodes(Vector3[] points)
+        {
+            EnsureElementNodes();
+            ResetElementNodes();
+
+            if (elementNodes == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < elementNodes.Length && ActiveElementNodeCount < maxActivatedElementNodes; i++)
+            {
+                var node = elementNodes[i];
+                if (node == null || !node.IntersectsStroke(points))
+                {
+                    continue;
+                }
+
+                node.SetActiveState(true);
+                ActiveElements |= node.Element;
+                ActiveElementNodeCount++;
+            }
+        }
+
+        private void ResetElementNodes()
+        {
+            if (elementNodes == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < elementNodes.Length; i++)
+            {
+                if (elementNodes[i] != null)
+                {
+                    elementNodes[i].SetActiveState(false);
+                }
+            }
         }
 
         private void EnsureSealField()

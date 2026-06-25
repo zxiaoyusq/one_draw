@@ -13,6 +13,11 @@ namespace OneStrokeDemon
         private float cooldownSeconds;
         private float slowSpeedMultiplier;
         private float slowSeconds;
+        private RuneElementFlags elementFlags;
+        private float fireDamagePerSecond;
+        private float fireSeconds;
+        private float windKnockbackDistance;
+        private float windCooldownSeconds;
 
         public int SegmentId { get; private set; }
         public Vector3 StartPoint { get; private set; }
@@ -28,6 +33,11 @@ namespace OneStrokeDemon
             float segmentCooldownSeconds,
             float speedMultiplier,
             float slowDurationSeconds,
+            RuneElementFlags elements,
+            float fireDps,
+            float burnSeconds,
+            float windDistance,
+            float windCooldown,
             OpenRuneRuntime runtimeOwner)
         {
             EnsureComponents();
@@ -40,6 +50,11 @@ namespace OneStrokeDemon
             cooldownSeconds = Mathf.Max(0f, segmentCooldownSeconds);
             slowSpeedMultiplier = Mathf.Clamp(speedMultiplier, 0.05f, 1f);
             slowSeconds = Mathf.Max(0f, slowDurationSeconds);
+            elementFlags = elements;
+            fireDamagePerSecond = Mathf.Max(0f, fireDps);
+            fireSeconds = Mathf.Max(0f, burnSeconds);
+            windKnockbackDistance = Mathf.Max(0f, windDistance);
+            windCooldownSeconds = Mathf.Max(0f, windCooldown);
             owner = runtimeOwner;
 
             var midpoint = (startPoint + endPoint) * 0.5f;
@@ -76,6 +91,16 @@ namespace OneStrokeDemon
             owner?.PlayTemporaryHitAudio();
 
             var damaged = enemy.Damageable != null && enemy.Damageable.TakeDamage(damage);
+            if ((elementFlags & RuneElementFlags.Fire) != 0)
+            {
+                enemy.ApplyBurn(fireDamagePerSecond, fireSeconds);
+            }
+
+            if ((elementFlags & RuneElementFlags.Wind) != 0)
+            {
+                enemy.TryApplyWindKnockback(windKnockbackDistance, now, windCooldownSeconds);
+            }
+
             return marked || slowed || damaged;
         }
 

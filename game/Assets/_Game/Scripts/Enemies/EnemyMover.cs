@@ -59,6 +59,18 @@ namespace OneStrokeDemon
             return true;
         }
 
+        public bool KnockbackAlongPath(float distance)
+        {
+            if (path == null || distance <= 0f)
+            {
+                return false;
+            }
+
+            DistanceTravelled = Mathf.Max(0f, DistanceTravelled - distance);
+            transform.position = path.EvaluatePosition(DistanceTravelled);
+            return true;
+        }
+
         public void Tick(float deltaTime)
         {
             if (!IsMoving || path == null)

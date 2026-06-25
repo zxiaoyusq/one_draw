@@ -1229,6 +1229,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1032718293}
   - component: {fileID: 1032718294}
+  - component: {fileID: 1032718295}
   m_Layer: 10
   m_Name: WindElementNode
   m_TagString: ElementNode
@@ -1311,6 +1312,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1032718295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032718292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0091b8f57866b5640828f405b1f9a366, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.ElementNode
+  element: 2
+  activationRadius: 0.55
+  spriteRenderer: {fileID: 1032718294}
+  inactiveColor: {r: 0.18, g: 0.65, b: 0.95, a: 1}
+  activeColor: {r: 0.25, g: 0.8, b: 1, a: 1}
 --- !u!1 &1046947424
 GameObject:
   m_ObjectHideFlags: 0
@@ -1967,6 +1985,10 @@ MonoBehaviour:
   strokeInput: {fileID: 1165482716}
   segmentRoot: {fileID: 1262195656}
   sealField: {fileID: 1535897253}
+  elementNodes:
+  - {fileID: 1918047630}
+  - {fileID: 1032718295}
+  maxActivatedElementNodes: 2
   segmentWidth: 0.24
   baseDamage: 10
   segmentCooldownSeconds: 0.35
@@ -1980,6 +2002,10 @@ MonoBehaviour:
   sealSlowSpeedMultiplier: 0.75
   sealImmobilizeMarkThreshold: 3
   sealImmobilizeSeconds: 0.5
+  fireDamagePerSecond: 3
+  fireBurnSeconds: 2
+  windKnockbackDistance: 0.5
+  windCooldownSeconds: 1
   playTemporaryAudio: 1
   audioSource: {fileID: 1165482720}
 --- !u!82 &1165482720
@@ -3455,6 +3481,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1918047628}
   - component: {fileID: 1918047629}
+  - component: {fileID: 1918047630}
   m_Layer: 10
   m_Name: FireElementNode
   m_TagString: ElementNode
@@ -3537,6 +3564,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1918047630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918047627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0091b8f57866b5640828f405b1f9a366, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.ElementNode
+  element: 1
+  activationRadius: 0.55
+  spriteRenderer: {fileID: 1918047629}
+  inactiveColor: {r: 0.92, g: 0.31, b: 0.08, a: 1}
+  activeColor: {r: 1, g: 0.35, b: 0.05, a: 1}
 --- !u!1 &1942172955
 GameObject:
   m_ObjectHideFlags: 0
