@@ -14,6 +14,7 @@ namespace OneStrokeDemon
         [SerializeField] private SealFieldRuntime sealField;
         [SerializeField] private ElementNode[] elementNodes = System.Array.Empty<ElementNode>();
         [SerializeField] private RuneForceController runeForce;
+        [SerializeField] private BlessingRuntime blessingRuntime;
         [SerializeField] private int maxActivatedElementNodes = 2;
         [SerializeField] private float segmentWidth = 0.24f;
         [SerializeField] private int baseDamage = 10;
@@ -58,6 +59,11 @@ namespace OneStrokeDemon
             }
         }
 
+        public void SetBlessingRuntime(BlessingRuntime runtime)
+        {
+            blessingRuntime = runtime;
+        }
+
         public void SetElementNodes(ElementNode[] nodes)
         {
             elementNodes = nodes ?? System.Array.Empty<ElementNode>();
@@ -81,12 +87,14 @@ namespace OneStrokeDemon
             {
                 LastRejectedSealReason = SealValidationReason.None;
                 EnsureSealField();
+                var sealArea = LastSealValidation.Area;
                 sealField.Configure(
                     LastSealValidation.PolygonPoints,
-                    sealMarkTickSeconds,
+                    blessingRuntime == null ? sealMarkTickSeconds : blessingRuntime.ModifySealMarkTickSeconds(sealMarkTickSeconds, sealArea),
                     sealSlowSpeedMultiplier,
                     sealImmobilizeMarkThreshold,
-                    sealImmobilizeSeconds);
+                    sealImmobilizeSeconds,
+                    blessingRuntime == null ? 1f : blessingRuntime.GetSealEdictDamageMultiplier(sealArea));
                 return;
             }
 
@@ -96,6 +104,7 @@ namespace OneStrokeDemon
                 ShowInvalidSealHint();
             }
 
+            var lineDamage = blessingRuntime == null ? baseDamage : blessingRuntime.ModifyOpenRuneDamage(baseDamage);
             var strokeSerial = nextStrokeSerial++;
             for (var i = 1; i < stroke.Points.Length; i++)
             {
@@ -112,7 +121,7 @@ namespace OneStrokeDemon
                     start,
                     end,
                     segmentWidth,
-                    baseDamage,
+                    lineDamage,
                     segmentCooldownSeconds,
                     slowSpeedMultiplier,
                     slowSeconds,
@@ -240,6 +249,11 @@ namespace OneStrokeDemon
             if (runeForce == null)
             {
                 runeForce = FindAnyObjectByType<RuneForceController>();
+            }
+
+            if (blessingRuntime == null)
+            {
+                blessingRuntime = FindAnyObjectByType<BlessingRuntime>();
             }
 
             if (sealField != null)

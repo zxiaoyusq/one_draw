@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a22a21de412f854582ef67a157995dc, type: 3}
   m_Name: PaperDemonConfig
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.EnemyConfig
+  archetype: 0
   displayName: Paper Demon
   maxHealth: 20
-  moveSpeed: 7.5
-  shrineDamage: 3
+  moveSpeed: 4.5
+  shrineDamage: 4
+  openRuneDamageMultiplier: 1
+  bodyColor: {r: 0.95, g: 0.86, b: 0.66, a: 1}

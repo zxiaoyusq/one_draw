@@ -12,6 +12,8 @@ namespace OneStrokeDemon
         [SerializeField] private EnemyConfig paperDemonConfig;
         [SerializeField] private WaveController waveController;
         [SerializeField] private BattleHud battleHud;
+        [SerializeField] private BlessingRuntime blessingRuntime;
+        [SerializeField] private BlessingPanel blessingPanel;
 
         public BattleStateMachine StateMachine { get; } = new BattleStateMachine();
         public ShrineController Shrine => shrine;
@@ -20,6 +22,8 @@ namespace OneStrokeDemon
         public EnemyConfig PaperDemonConfig => paperDemonConfig;
         public WaveController WaveController => waveController;
         public BattleHud BattleHud => battleHud;
+        public BlessingRuntime BlessingRuntime => blessingRuntime;
+        public BlessingPanel BlessingPanel => blessingPanel;
 
         private void Awake()
         {

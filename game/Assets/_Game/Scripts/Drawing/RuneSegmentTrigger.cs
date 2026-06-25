@@ -90,7 +90,7 @@ namespace OneStrokeDemon
             enemy.PlayHitFeedback();
             owner?.PlayTemporaryHitAudio();
 
-            var damaged = enemy.Damageable != null && enemy.Damageable.TakeDamage(damage);
+            var damaged = enemy.TakeOpenRuneDamage(damage);
             if ((elementFlags & RuneElementFlags.Fire) != 0)
             {
                 enemy.ApplyBurn(fireDamagePerSecond, fireSeconds);

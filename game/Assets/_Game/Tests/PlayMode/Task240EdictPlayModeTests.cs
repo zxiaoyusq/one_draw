@@ -12,6 +12,7 @@ namespace OneStrokeDemon.Tests
         [UnityTest]
         public IEnumerator BattleSceneSupportsRuneForceEdictAndShrineAutoAttack()
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(MvpSceneNames.Battle);
             yield return null;
             yield return null;
@@ -27,6 +28,8 @@ namespace OneStrokeDemon.Tests
                 bootstrap.WaveController.SetPaused(true);
                 yield return null;
             }
+
+            bootstrap.BlessingRuntime?.ResetSelection();
 
             var runtime = Object.FindAnyObjectByType<OpenRuneRuntime>();
             var force = Object.FindAnyObjectByType<RuneForceController>();

@@ -12,6 +12,9 @@ namespace OneStrokeDemon
         [SerializeField] private WaypointPath[] enemyPaths = new WaypointPath[0];
         [SerializeField] private ShrineController shrine;
         [SerializeField] private BattleHud hud;
+        [SerializeField] private BlessingRuntime blessingRuntime;
+        [SerializeField] private BlessingPanel blessingPanel;
+        [SerializeField] private int blessingAfterWaveNumber = 3;
         [SerializeField] private float previewSeconds = 0.25f;
         [SerializeField] private float drawingSeconds = 0.15f;
         [SerializeField] private float resolvedSeconds = 0.2f;
@@ -25,6 +28,7 @@ namespace OneStrokeDemon
         private WaveConfig currentWave;
         private int currentWaveTotalEnemies;
         private int spawnedInCurrentWave;
+        private bool blessingOffered;
 
         public int RunId { get; private set; }
         public bool IsPaused { get; private set; }
@@ -40,6 +44,31 @@ namespace OneStrokeDemon
         public int ReturnedEnemyCount { get; private set; }
         public int WaveStartedCount { get; private set; }
         public int WaveResolvedCount { get; private set; }
+        public bool BlessingChoicePending => stateMachine != null
+            && stateMachine.Current == BattleState.BlessingChoice
+            && blessingRuntime != null
+            && !blessingRuntime.HasSelected;
+        public int ConfiguredEnemyCount
+        {
+            get
+            {
+                var total = 0;
+                if (waves == null)
+                {
+                    return total;
+                }
+
+                for (var i = 0; i < waves.Length; i++)
+                {
+                    if (waves[i] != null)
+                    {
+                        total += waves[i].TotalEnemyCount;
+                    }
+                }
+
+                return total;
+            }
+        }
 
         public void Initialize(BattleBootstrap bootstrap)
         {
@@ -69,6 +98,16 @@ namespace OneStrokeDemon
             {
                 hud = bootstrap.BattleHud;
             }
+
+            if (blessingRuntime == null)
+            {
+                blessingRuntime = bootstrap.BlessingRuntime != null ? bootstrap.BlessingRuntime : FindAnyObjectByType<BlessingRuntime>();
+            }
+
+            if (blessingPanel == null)
+            {
+                blessingPanel = bootstrap.BlessingPanel != null ? bootstrap.BlessingPanel : FindAnyObjectByType<BlessingPanel>(FindObjectsInactive.Include);
+            }
         }
 
         public void BeginRun()
@@ -86,6 +125,17 @@ namespace OneStrokeDemon
             WaveResolvedCount = 0;
             currentWaveTotalEnemies = 0;
             spawnedInCurrentWave = 0;
+            blessingOffered = false;
+            if (blessingRuntime != null)
+            {
+                blessingRuntime.ResetSelection();
+            }
+
+            if (blessingPanel != null)
+            {
+                blessingPanel.Hide();
+            }
+
             DespawnActiveEnemies();
 
             if (shrine != null)
@@ -127,6 +177,11 @@ namespace OneStrokeDemon
             return buffer.Count;
         }
 
+        public bool SelectBlessing(BlessingType blessingType)
+        {
+            return blessingRuntime != null && blessingRuntime.SelectBlessing(blessingType);
+        }
+
         private IEnumerator RunWaves()
         {
             if (waves == null || waves.Length == 0)
@@ -161,6 +216,11 @@ namespace OneStrokeDemon
                 }
 
                 ResolveCurrentWave();
+                if (ShouldOfferBlessingChoice())
+                {
+                    yield return OfferBlessingChoice();
+                }
+
                 yield return WaitForSecondsOrPaused(resolvedSeconds);
             }
 
@@ -327,6 +387,28 @@ namespace OneStrokeDemon
 
             hud.SetWave(CurrentWaveNumber, TotalWaves, currentWave == null ? string.Empty : currentWave.DisplayName);
             hud.SetEnemyCount(activeEnemies.Count, spawnedInCurrentWave, currentWaveTotalEnemies);
+        }
+
+        private bool ShouldOfferBlessingChoice()
+        {
+            return !blessingOffered
+                && blessingRuntime != null
+                && CurrentWaveNumber == Mathf.Max(1, blessingAfterWaveNumber)
+                && TotalWaves > CurrentWaveNumber;
+        }
+
+        private IEnumerator OfferBlessingChoice()
+        {
+            blessingOffered = true;
+            EnterState(BattleState.BlessingChoice, false, false);
+            blessingPanel?.Show(blessingRuntime);
+
+            while (blessingRuntime != null && !blessingRuntime.HasSelected)
+            {
+                yield return null;
+            }
+
+            blessingPanel?.Hide();
         }
 
         private void OnDestroy()

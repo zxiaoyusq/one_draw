@@ -47,6 +47,7 @@ namespace OneStrokeDemon
             burning.Clear();
 
             mover.Begin(path, config.MoveSpeed);
+            ApplyConfigVisuals();
         }
 
         public void Despawn()
@@ -89,6 +90,18 @@ namespace OneStrokeDemon
 
             segmentHitTimes[segmentId] = now;
             return true;
+        }
+
+        public int CalculateOpenRuneDamage(int baseDamage)
+        {
+            var multiplier = config == null ? 1f : config.OpenRuneDamageMultiplier;
+            return Mathf.Max(0, Mathf.RoundToInt(Mathf.Max(0, baseDamage) * multiplier));
+        }
+
+        public bool TakeOpenRuneDamage(int baseDamage)
+        {
+            EnsureComponents();
+            return damageable != null && damageable.TakeDamage(CalculateOpenRuneDamage(baseDamage));
         }
 
         public bool ApplySlow(float speedMultiplier, float seconds)
@@ -225,6 +238,23 @@ namespace OneStrokeDemon
                 if (burning == null)
                 {
                     burning = gameObject.AddComponent<BurningStatus>();
+                }
+            }
+        }
+
+        private void ApplyConfigVisuals()
+        {
+            if (config == null)
+            {
+                return;
+            }
+
+            var renderers = GetComponentsInChildren<SpriteRenderer>(true);
+            for (var i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null && renderers[i].name != "MarkIcon")
+                {
+                    renderers[i].color = config.BodyColor;
                 }
             }
         }

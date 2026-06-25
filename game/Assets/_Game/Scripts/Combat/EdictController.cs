@@ -8,10 +8,12 @@ namespace OneStrokeDemon
     {
         private readonly List<EnemyController> enemyBuffer = new List<EnemyController>(64);
         private readonly List<EnemyController> affectedBuffer = new List<EnemyController>(32);
+        private readonly List<int> firstPassDamageBuffer = new List<int>(32);
 
         [SerializeField] private RuneForceController runeForce;
         [SerializeField] private OpenRuneRuntime runeRuntime;
         [SerializeField] private WaveController waveController;
+        [SerializeField] private BlessingRuntime blessingRuntime;
         [SerializeField] private Button edictButton;
         [SerializeField] private int baseDamage = 15;
         [SerializeField] private int damagePerMark = 8;
@@ -22,6 +24,8 @@ namespace OneStrokeDemon
         public int CastCount { get; private set; }
         public int LastAffectedEnemyCount { get; private set; }
         public int LastTotalDamage { get; private set; }
+        public int LastReturnHitCount { get; private set; }
+        public int LastReturnDamage { get; private set; }
         public bool LastCastUsedFireWindCombo { get; private set; }
         public Vector3 LastFireWindComboCenter { get; private set; }
 
@@ -31,6 +35,11 @@ namespace OneStrokeDemon
             runeRuntime = runtime;
             waveController = waves;
             UpdateButtonState();
+        }
+
+        public void SetBlessingRuntime(BlessingRuntime runtime)
+        {
+            blessingRuntime = runtime;
         }
 
         public void SetEdictButton(Button button)
@@ -90,8 +99,11 @@ namespace OneStrokeDemon
         public int ApplyCurrentRune(IReadOnlyList<EnemyController> enemies)
         {
             affectedBuffer.Clear();
+            firstPassDamageBuffer.Clear();
             LastAffectedEnemyCount = 0;
             LastTotalDamage = 0;
+            LastReturnHitCount = 0;
+            LastReturnDamage = 0;
             LastCastUsedFireWindCombo = runeRuntime != null && runeRuntime.HasFireWindCombo;
             LastFireWindComboCenter = Vector3.zero;
 
@@ -113,9 +125,12 @@ namespace OneStrokeDemon
 
             for (var i = 0; i < affectedBuffer.Count; i++)
             {
-                LastTotalDamage += DetonateMarks(affectedBuffer[i]);
+                var damage = DetonateMarks(affectedBuffer[i]);
+                firstPassDamageBuffer.Add(damage);
+                LastTotalDamage += damage;
             }
 
+            ApplyReturningEdictIfNeeded();
             LastAffectedEnemyCount = affectedBuffer.Count;
             if (LastCastUsedFireWindCombo && affectedBuffer.Count > 0)
             {
@@ -134,6 +149,7 @@ namespace OneStrokeDemon
 
             var marks = enemy.Marks == null ? 0 : enemy.Marks.MarkCount;
             var damage = Mathf.Max(0, baseDamage) + marks * Mathf.Max(0, damagePerMark);
+            damage = Mathf.RoundToInt(damage * GetCurrentRuneDamageMultiplier());
             if (enemy.Marks != null)
             {
                 enemy.Marks.ClearMarks();
@@ -197,6 +213,11 @@ namespace OneStrokeDemon
             if (waveController == null)
             {
                 waveController = FindAnyObjectByType<WaveController>();
+            }
+
+            if (blessingRuntime == null)
+            {
+                blessingRuntime = FindAnyObjectByType<BlessingRuntime>();
             }
         }
 
@@ -263,6 +284,47 @@ namespace OneStrokeDemon
             }
 
             return false;
+        }
+
+        private float GetCurrentRuneDamageMultiplier()
+        {
+            if (runeRuntime == null || runeRuntime.ActiveSealField == null)
+            {
+                return 1f;
+            }
+
+            return runeRuntime.ActiveSealField.EdictDamageMultiplier;
+        }
+
+        private void ApplyReturningEdictIfNeeded()
+        {
+            if (blessingRuntime == null
+                || !blessingRuntime.ShouldReturnOpenEdict()
+                || runeRuntime == null
+                || runeRuntime.ActiveSealField != null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < affectedBuffer.Count && i < firstPassDamageBuffer.Count; i++)
+            {
+                var enemy = affectedBuffer[i];
+                if (!CanAffect(enemy))
+                {
+                    continue;
+                }
+
+                var returnDamage = blessingRuntime.CalculateReturningEdictDamage(firstPassDamageBuffer[i]);
+                if (returnDamage <= 0)
+                {
+                    continue;
+                }
+
+                enemy.PlayHitFeedback();
+                enemy.Damageable.TakeDamage(returnDamage);
+                LastReturnDamage += returnDamage;
+                LastReturnHitCount++;
+            }
         }
 
         private static bool CanAffect(EnemyController enemy)

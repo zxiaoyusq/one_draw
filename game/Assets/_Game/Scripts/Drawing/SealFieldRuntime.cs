@@ -24,6 +24,8 @@ namespace OneStrokeDemon
         public int TrackedEnemyCount => trackedEnemies.Count;
         public int PolygonPointCount => polygonPoints.Length;
         public bool IsConfigured { get; private set; }
+        public float Area { get; private set; }
+        public float EdictDamageMultiplier { get; private set; } = 1f;
 
         public void SetRuneForceController(RuneForceController controller)
         {
@@ -35,14 +37,17 @@ namespace OneStrokeDemon
             float tickSeconds,
             float speedMultiplier,
             int stunMarkThreshold,
-            float stunSeconds)
+            float stunSeconds,
+            float edictDamageMultiplier = 1f)
         {
             EnsureComponents();
             polygonPoints = points == null ? System.Array.Empty<Vector3>() : (Vector3[])points.Clone();
+            Area = Mathf.Abs(StrokeValidator.CalculateSignedArea(polygonPoints));
             markTickSeconds = Mathf.Max(0.1f, tickSeconds);
             slowSpeedMultiplier = Mathf.Clamp(speedMultiplier, 0.05f, 1f);
             immobilizeMarkThreshold = Mathf.Max(1, stunMarkThreshold);
             immobilizeSeconds = Mathf.Max(0f, stunSeconds);
+            EdictDamageMultiplier = Mathf.Max(0.01f, edictDamageMultiplier);
 
             var path = new Vector2[polygonPoints.Length];
             for (var i = 0; i < polygonPoints.Length; i++)
@@ -67,6 +72,8 @@ namespace OneStrokeDemon
             trackedEnemies.Clear();
             nextMarkTimes.Clear();
             polygonPoints = System.Array.Empty<Vector3>();
+            Area = 0f;
+            EdictDamageMultiplier = 1f;
             IsConfigured = false;
             gameObject.SetActive(false);
         }
