@@ -1,0 +1,14 @@
+TASK-200 Scene Evidence
+Scene: Assets/_Game/Scenes/Battle_MVP.unity
+StrokeInputRef: True
+CameraRef: True
+EventSystemRef: True
+LineRendererRef: True
+WaveControllerRef: True
+RequireWaveGate: False
+MaxLength: 14
+MinSampleDistance: 0.1
+MaxSimplifiedPoints: 64
+RedrawButton: True
+ConfirmButton: True
+RuneLineMaterial: True

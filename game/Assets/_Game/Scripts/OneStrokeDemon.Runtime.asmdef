@@ -2,6 +2,7 @@
     "name": "OneStrokeDemon.Runtime",
     "rootNamespace": "OneStrokeDemon",
     "references": [
+        "Unity.InputSystem",
         "Unity.UGUI",
         "Unity.TextMeshPro"
     ],

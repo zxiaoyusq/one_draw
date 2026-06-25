@@ -1,0 +1,33 @@
+{
+  "task": "TASK-200",
+  "unityInstance": "game@8f449be4f6764976",
+  "unityVersion": "6000.5.1f1",
+  "scriptValidation": {
+    "RuneStroke.cs": { "errors": 0, "warnings": 0 },
+    "StrokeSampler.cs": { "errors": 0, "warnings": 0 },
+    "StrokeSimplifier.cs": { "errors": 0, "warnings": 0 },
+    "StrokeInputController.cs": { "errors": 0, "warnings": 0 },
+    "Task200StrokeGeometryTests.cs": { "errors": 0, "warnings": 0 },
+    "Task200StrokeInputPlayModeTests.cs": { "errors": 0, "warnings": 0 }
+  },
+  "sceneValidation": {
+    "Battle_MVP": { "totalIssues": 0, "missingScripts": 0, "brokenPrefabs": 0 }
+  },
+  "editMode": {
+    "jobId": "80764549b090471dbb9ee554049c0f49",
+    "assembly": "OneStrokeDemon.Tests.EditMode",
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playMode": {
+    "jobId": "cebe1f2d3cf54d7586273c2a4075f84c",
+    "assembly": "OneStrokeDemon.Tests.PlayMode",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "acceptedPath": "Simulated slow draw, fast draw to max length, off-screen movement, UI blocking, button wiring, and 30 redraw cycles without residual preview."
+  }
+}
