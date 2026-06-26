@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 轻量对象池，用于复用敌人、弹道和频繁生成的表现对象。
     public sealed class ObjectPool<T> where T : Component
     {
         private readonly T prefab;
@@ -25,6 +26,7 @@ namespace OneStrokeDemon
             T instance;
             if (inactive.Count > 0)
             {
+                // 优先复用缓存实例，减少战斗热路径上的 Instantiate 开销。
                 instance = inactive.Pop();
                 inactiveSet.Remove(instance);
             }
@@ -40,6 +42,7 @@ namespace OneStrokeDemon
 
         public void Release(T instance)
         {
+            // inactiveSet 防止同一对象被重复归还导致池计数失真。
             if (instance == null || inactiveSet.Contains(instance))
             {
                 return;

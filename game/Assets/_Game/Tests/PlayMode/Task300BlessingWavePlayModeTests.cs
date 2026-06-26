@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-300 PlayMode 测试，验证第三波后弹出祝福并能继续进入后续波次。
     public sealed class Task300BlessingWavePlayModeTests
     {
         [TearDown]
@@ -27,6 +28,7 @@ namespace OneStrokeDemon.Tests
             var flowController = Object.FindAnyObjectByType<BattleFlowController>();
             if (flowController != null)
             {
+                // 本测试只验证波次和祝福，不让总流程提前进入 Boss 或结算。
                 Object.Destroy(flowController);
                 yield return null;
                 Time.timeScale = 8f;
@@ -45,6 +47,7 @@ namespace OneStrokeDemon.Tests
                 var deadline = Time.realtimeSinceStartup + 80f / Mathf.Max(1f, Time.timeScale);
                 while (!bootstrap.WaveController.BlessingChoicePending && Time.realtimeSinceStartup < deadline)
                 {
+                    // 等待波次控制器进入祝福选择状态。
                     yield return null;
                 }
 
@@ -55,6 +58,7 @@ namespace OneStrokeDemon.Tests
                 var buttonObject = GameObject.Find("BlessingOption1");
                 Assert.That(buttonObject, Is.Not.Null);
                 Assert.That(buttonObject.TryGetComponent(out Button button), Is.True, "BlessingOption1 did not have a Button component.");
+                // 通过真实按钮点击选择祝福，验证 UI 与运行时接线。
                 button.onClick.Invoke();
                 yield return null;
 

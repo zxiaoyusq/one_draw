@@ -1,5 +1,6 @@
 namespace OneStrokeDemon
 {
+    // MVP 战斗状态机的全部可见状态，按流程顺序分配枚举值便于调试日志阅读。
     public enum BattleState
     {
         Boot = 0,

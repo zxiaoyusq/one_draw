@@ -3,11 +3,13 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-200 笔迹几何测试，覆盖采样长度限制和简化结果边界。
     public sealed class Task200StrokeGeometryTests
     {
         [Test]
         public void SamplerClipsSegmentAtMaxLength()
         {
+            // 单段超过最大长度时，采样器应把末点截断到长度上限。
             var sampler = new StrokeSampler(0.1f, 2f);
             sampler.Begin(Vector3.zero);
 
@@ -48,6 +50,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void SimplifierCapsPointCount()
         {
+            // 高密度曲线简化后仍超过上限时，应被重采样到最大点数以内。
             var points = new Vector3[80];
             for (var i = 0; i < points.Length; i++)
             {

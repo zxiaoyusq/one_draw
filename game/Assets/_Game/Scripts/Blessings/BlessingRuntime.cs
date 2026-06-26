@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 记录本局已选择的法诀，并集中提供各玩法模块查询法诀改动后的数值。
     public sealed class BlessingRuntime : MonoBehaviour
     {
         [SerializeField] private BlessingDefinition[] definitions = Array.Empty<BlessingDefinition>();
@@ -27,6 +28,7 @@ namespace OneStrokeDemon
 
         public bool SelectBlessing(BlessingType blessingType)
         {
+            // MVP 只允许第 3 波后选择一次法诀，后续重复点击不会覆盖已有选择。
             if (blessingType == BlessingType.None || HasSelected)
             {
                 return false;
@@ -44,6 +46,7 @@ namespace OneStrokeDemon
 
         public int ModifyOpenRuneDamage(int baseDamage)
         {
+            // “朱砂烈”只影响开放符线基础伤害，不影响印记引爆或封阵规则。
             var damage = Mathf.Max(0, baseDamage);
             if (SelectedType != BlessingType.CinnabarFierce)
             {
@@ -55,6 +58,7 @@ namespace OneStrokeDemon
 
         public float ModifySealMarkTickSeconds(float baseTickSeconds, float sealArea)
         {
+            // “小阵真诀”用更快 tick 表达小封阵的高风险高收益。
             var tick = Mathf.Max(0.05f, baseTickSeconds);
             if (SelectedType != BlessingType.SmallSealArt || !IsSmallSeal(sealArea))
             {
@@ -81,6 +85,7 @@ namespace OneStrokeDemon
 
         public int CalculateReturningEdictDamage(int firstPassDamage)
         {
+            // “回锋敕”的返回伤害由第一次命中伤害折算，避免重新计算目标状态导致双重引爆。
             if (!ShouldReturnOpenEdict())
             {
                 return 0;

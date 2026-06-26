@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 敌人移动路径，使用局部路点和累计距离缓存进行路径采样。
     public sealed class WaypointPath : MonoBehaviour
     {
         [SerializeField] private Vector3[] localPoints = Array.Empty<Vector3>();
@@ -24,6 +25,7 @@ namespace OneStrokeDemon
 
         public void SetLocalPoints(Vector3[] points)
         {
+            // 路径至少需要两个点，测试和运行时都遵守同一约束。
             if (points == null || points.Length < 2)
             {
                 throw new ArgumentException("A waypoint path requires at least two points.", nameof(points));
@@ -46,6 +48,7 @@ namespace OneStrokeDemon
 
         public Vector3 EvaluatePosition(float distance)
         {
+            // 传入沿路径的距离，返回对应的世界坐标。
             EnsureCache();
 
             if (PointCount == 0)
@@ -96,6 +99,7 @@ namespace OneStrokeDemon
 
         private void EnsureCache()
         {
+            // 路点变化后懒加载累计长度，避免每帧重复计算整条路径。
             if (!cacheDirty)
             {
                 return;

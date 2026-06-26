@@ -4,6 +4,7 @@ namespace OneStrokeDemon
 {
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
+    // 开放符线的物理触发段，负责对穿过线段的敌人施加印记、减速和元素效果。
     public sealed class RuneSegmentTrigger : MonoBehaviour
     {
         private BoxCollider2D boxCollider;
@@ -46,6 +47,7 @@ namespace OneStrokeDemon
         {
             EnsureComponents();
 
+            // 每次配置都会重置触发统计和临时禁用状态，保证对象池复用后状态干净。
             SegmentId = segmentId;
             StartPoint = startPoint;
             EndPoint = endPoint;
@@ -103,6 +105,7 @@ namespace OneStrokeDemon
 
         public bool TryApply(EnemyController enemy, float now)
         {
+            // 同一敌人在冷却内不会重复吃同一线段，避免停在线上时过度触发。
             if (IsTemporarilyDisabled(now) || enemy == null || !enemy.TryRecordRuneSegmentHit(SegmentId, now, cooldownSeconds))
             {
                 return false;
@@ -116,11 +119,13 @@ namespace OneStrokeDemon
             var damaged = enemy.TakeOpenRuneDamage(damage);
             if ((elementFlags & RuneElementFlags.Fire) != 0)
             {
+                // 火阵眼附加持续燃烧，具体数值由 OpenRuneRuntime 配置传入。
                 enemy.ApplyBurn(fireDamagePerSecond, fireSeconds);
             }
 
             if ((elementFlags & RuneElementFlags.Wind) != 0)
             {
+                // 风阵眼附加击退，并使用敌人侧冷却避免连续击退抖动。
                 enemy.TryApplyWindKnockback(windKnockbackDistance, now, windCooldownSeconds);
             }
 

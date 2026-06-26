@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-310 PlayMode 测试，验证真实战斗场景 Boss 三阶段、吞线和召唤逻辑。
     public sealed class Task310BossPlayModeTests
     {
         [TearDown]
@@ -27,6 +28,7 @@ namespace OneStrokeDemon.Tests
             var flowController = UnityEngine.Object.FindAnyObjectByType<BattleFlowController>();
             if (flowController != null)
             {
+                // 手动驱动 Boss 流程，避免完整战斗循环带来的等待和不稳定因素。
                 UnityEngine.Object.Destroy(flowController);
                 yield return null;
                 Time.timeScale = 8f;
@@ -79,6 +81,7 @@ namespace OneStrokeDemon.Tests
                     new[] { new Vector3(-1f, 0f, 0f), new Vector3(1f, 0f, 0f) },
                     new[] { new Vector3(-1f, 0f, 0f), new Vector3(1f, 0f, 0f) },
                     2f));
+                // 先让 Boss 命中线段，再等待二阶段吞掉触发最多的线段。
                 var segment = runtime.GetActiveSegment(0);
                 Assert.That(segment.TryApply(bossController.Boss.Enemy, Time.time + 10f), Is.True);
 
@@ -109,6 +112,7 @@ namespace OneStrokeDemon.Tests
 
         private static WaypointPath FindPath(string name)
         {
+            // 场景路径可能处于非激活对象下，因此包含 inactive 查找。
             var paths = UnityEngine.Object.FindObjectsByType<WaypointPath>(FindObjectsInactive.Include);
             for (var i = 0; i < paths.Length; i++)
             {
@@ -123,6 +127,7 @@ namespace OneStrokeDemon.Tests
 
         private static IEnumerator WaitFor(Func<bool> condition, float timeoutSeconds)
         {
+            // PlayMode 条件等待工具，超时后用断言暴露具体失败。
             var deadline = Time.realtimeSinceStartup + timeoutSeconds;
             while (!condition() && Time.realtimeSinceStartup < deadline)
             {

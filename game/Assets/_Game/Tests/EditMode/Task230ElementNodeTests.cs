@@ -4,6 +4,7 @@ using UnityEngine.TestTools.Utils;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-230 元素阵眼测试，覆盖阵眼激活、火风组合、燃烧和风击退。
     public sealed class Task230ElementNodeTests
     {
         [Test]
@@ -36,6 +37,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void OpenRuneActivatesAtMostTwoElementNodesAndMarksFireWindCombo()
         {
+            // 同一笔最多激活两个阵眼，并通过元素标记识别火+风组合。
             var runtimeObject = new GameObject("Runtime");
             var fireObject = new GameObject("Fire");
             var windObject = new GameObject("Wind");
@@ -111,6 +113,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void WindKnockbackMovesEnemyBackwardAlongWaypointPathWithCooldown()
         {
+            // 风击退沿路径回退，并受敌人侧冷却限制。
             var context = CreateEnemyContext();
             try
             {
@@ -135,6 +138,7 @@ namespace OneStrokeDemon.Tests
 
         private static EnemyTestContext CreateEnemyContext()
         {
+            // 创建带路径、神龛和敌人组件的最小击退测试环境。
             var pathObject = new GameObject("Path");
             var shrineObject = new GameObject("Shrine");
             var enemyObject = new GameObject("Enemy");
@@ -160,6 +164,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class EnemyTestContext
         {
+            // 封装临时对象清理，确保每个测试结束后场景干净。
             private readonly GameObject pathObject;
             private readonly GameObject shrineObject;
             private readonly GameObject enemyObject;

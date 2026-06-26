@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-200 PlayMode 测试，覆盖真实场景中的绘符输入、按钮接线和重绘清理。
     public sealed class Task200StrokeInputPlayModeTests
     {
         [UnityTest]
@@ -36,6 +37,7 @@ namespace OneStrokeDemon.Tests
 
         private static void AssertSlowDrawCanConfirm(StrokeInputController controller)
         {
+            // 慢速绘制应形成可确认笔迹，并保留简化后的预览点。
             controller.Redraw();
             Assert.That(controller.BeginStrokeAtScreen(WorldToScreen(new Vector3(-2f, -1f, 0f))), Is.True);
             for (var i = 1; i <= 20; i++)
@@ -56,6 +58,7 @@ namespace OneStrokeDemon.Tests
 
         private static void AssertFastDrawClipsAtLimit(StrokeInputController controller)
         {
+            // 快速跨屏绘制会触发最大长度截断。
             controller.Redraw();
             var start = new Vector2(Screen.width * 0.05f, Screen.height * 0.09f);
             var points = new[]
@@ -82,6 +85,7 @@ namespace OneStrokeDemon.Tests
 
         private static void AssertUiAndScreenBoundsBlockDrawing(StrokeInputController controller)
         {
+            // UI 遮挡和屏幕外点都不能追加到当前笔迹。
             controller.Redraw();
             var center = new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
             Assert.That(controller.BeginStrokeAtScreen(center, true), Is.False);
@@ -111,6 +115,7 @@ namespace OneStrokeDemon.Tests
 
         private static void AssertButtonsAreConnected()
         {
+            // 场景按钮必须有持久化事件，确保玩家可重绘和确认。
             var redraw = GameObject.Find("StrokeRedrawButton");
             var confirm = GameObject.Find("StrokeConfirmButton");
             Assert.That(redraw, Is.Not.Null);

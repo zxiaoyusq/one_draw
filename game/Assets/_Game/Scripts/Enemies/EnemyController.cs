@@ -7,6 +7,7 @@ namespace OneStrokeDemon
     [RequireComponent(typeof(EnemyMover))]
     [RequireComponent(typeof(Damageable))]
     [RequireComponent(typeof(DemonMarkController))]
+    // 敌人总控，串联移动、生命、印记、燃烧反馈和对象池生命周期。
     public sealed class EnemyController : MonoBehaviour
     {
         private readonly Dictionary<int, float> segmentHitTimes = new Dictionary<int, float>();
@@ -36,6 +37,7 @@ namespace OneStrokeDemon
 
         public void Spawn(EnemyConfig enemyConfig, WaypointPath path, ShrineController shrine, ObjectPool<EnemyController> pool)
         {
+            // 从对象池取出时完整重置运行时状态，避免上一轮敌人的效果残留。
             EnsureComponents();
             config = enemyConfig != null ? enemyConfig : throw new ArgumentNullException(nameof(enemyConfig));
             targetShrine = shrine != null ? shrine : throw new ArgumentNullException(nameof(shrine));
@@ -53,6 +55,7 @@ namespace OneStrokeDemon
 
         public void Despawn()
         {
+            // 回收前断开目标、事件和命中记录，保证池内对象不再引用旧战斗上下文。
             if (mover != null)
             {
                 mover.Stop();
@@ -78,6 +81,7 @@ namespace OneStrokeDemon
 
         public bool TryRecordRuneSegmentHit(int segmentId, float now, float cooldownSeconds)
         {
+            // 每个符线段独立记录命中时间，限制同一敌人短时间重复触发。
             EnsureComponents();
             if (reachedShrine || damageable == null || !damageable.IsAlive)
             {
@@ -125,6 +129,7 @@ namespace OneStrokeDemon
 
         public bool TryApplyWindKnockback(float distance, float now, float cooldownSeconds)
         {
+            // 风击退使用敌人级冷却，防止多个线段连续击退导致路径抖动。
             EnsureComponents();
             if (now - lastWindKnockbackTime < cooldownSeconds)
             {
@@ -171,6 +176,7 @@ namespace OneStrokeDemon
 
         private void HandleReachedEnd(EnemyMover reachedMover)
         {
+            // 抵达神龛只结算一次，避免移动事件重复触发扣血。
             if (reachedShrine)
             {
                 return;
@@ -202,6 +208,7 @@ namespace OneStrokeDemon
 
         private void EnsureComponents()
         {
+            // 测试场景中可能只挂核心组件，这里按需补齐运行时依赖。
             if (mover == null)
             {
                 mover = GetComponent<EnemyMover>();
@@ -252,6 +259,7 @@ namespace OneStrokeDemon
 
         private void ApplyConfigVisuals()
         {
+            // 仅刷新敌人本体颜色，保留印记图标的独立显示颜色。
             if (config == null)
             {
                 return;

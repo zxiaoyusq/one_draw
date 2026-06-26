@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon
 {
+    // Boss 血条面板，显示墨年血量和当前阶段提示。
     public sealed class BossHealthBar : MonoBehaviour
     {
         [SerializeField] private GameObject panelRoot;
@@ -17,6 +18,7 @@ namespace OneStrokeDemon
 
         public void Bind(InkNianBoss targetBoss)
         {
+            // 绑定 Boss 后立即刷新一次，避免等到下一帧才显示血量。
             boss = targetBoss;
             Show();
             Refresh();
@@ -55,6 +57,7 @@ namespace OneStrokeDemon
 
         private void Refresh()
         {
+            // Boss 或生命组件尚未就绪时保持当前 UI，不强行清空。
             if (boss == null || boss.Enemy == null || boss.Enemy.Damageable == null)
             {
                 return;

@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-310 Boss EditMode 测试，覆盖 Boss 配置、阶段规则和封阵交互。
     public sealed class Task310BossTests
     {
         [Test]
@@ -20,6 +21,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void MostTriggeredOpenRuneSegmentCanBeDisabledAndRecovers()
         {
+            // Boss 二阶段可临时吞掉触发最多的开放符线段，时间结束后恢复。
             var runtimeObject = new GameObject("Task310OpenRuneRuntime");
             var context = CreateEnemyContext(LoadBossConfig(), new Vector3(0f, 0.1f, 0f));
             try
@@ -88,6 +90,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void BossPhaseThresholdsRouteThroughThreePhases()
         {
+            // Boss 血量阈值应依次进入三阶段，死亡后进入 Defeated。
             var context = CreateBossContext();
             try
             {
@@ -119,6 +122,7 @@ namespace OneStrokeDemon.Tests
 
         private static EnemyConfig LoadBossConfig()
         {
+            // Boss 配置资源是多项阶段测试的共同前置。
             var config = AssetDatabase.LoadAssetAtPath<EnemyConfig>("Assets/_Game/Data/Enemies/InkNianBossConfig.asset");
             Assert.That(config, Is.Not.Null);
             return config;
@@ -153,6 +157,7 @@ namespace OneStrokeDemon.Tests
 
         private static BossTestContext CreateBossContext()
         {
+            // 构造包含左右入口和环绕路径的最小 Boss 遭遇环境。
             var leftPathObject = new GameObject("Task310LeftBossPath");
             var rightPathObject = new GameObject("Task310RightBossPath");
             var ringPathObject = new GameObject("Task310RingBossPath");
@@ -188,6 +193,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class EnemyTestContext
         {
+            // 普通 Boss 敌人交互测试夹具。
             private readonly GameObject pathObject;
             private readonly GameObject shrineObject;
             private readonly GameObject enemyObject;
@@ -214,6 +220,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class BossTestContext
         {
+            // Boss 阶段测试夹具，统一清理路径、神龛和 Boss 对象。
             private readonly GameObject leftPathObject;
             private readonly GameObject rightPathObject;
             private readonly GameObject ringPathObject;

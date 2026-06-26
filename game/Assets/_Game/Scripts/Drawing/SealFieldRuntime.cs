@@ -5,6 +5,7 @@ namespace OneStrokeDemon
 {
     [RequireComponent(typeof(PolygonCollider2D))]
     [RequireComponent(typeof(Rigidbody2D))]
+    // 封阵运行体，负责闭合符阵内的敌人追踪、周期印记、减速和禁锢。
     public sealed class SealFieldRuntime : MonoBehaviour
     {
         private readonly List<EnemyController> trackedEnemies = new List<EnemyController>();
@@ -41,6 +42,7 @@ namespace OneStrokeDemon
             float edictDamageMultiplier = 1f)
         {
             EnsureComponents();
+            // 保存多边形副本，防止外部复用点数组时影响当前封阵。
             polygonPoints = points == null ? System.Array.Empty<Vector3>() : (Vector3[])points.Clone();
             Area = Mathf.Abs(StrokeValidator.CalculateSignedArea(polygonPoints));
             markTickSeconds = Mathf.Max(0.1f, tickSeconds);
@@ -52,6 +54,7 @@ namespace OneStrokeDemon
             var path = new Vector2[polygonPoints.Length];
             for (var i = 0; i < polygonPoints.Length; i++)
             {
+                // PolygonCollider2D 只需要二维路径，运行时规则统一投影到 XY 平面。
                 path[i] = polygonPoints[i];
             }
 
@@ -85,6 +88,7 @@ namespace OneStrokeDemon
 
         public bool TryTrackEnemy(EnemyController enemy, float now)
         {
+            // 只追踪当前位于封阵内且尚未登记的敌人，避免重复写入计时字典。
             if (!IsConfigured || enemy == null || trackedEnemies.Contains(enemy) || !ContainsPoint(enemy.transform.position))
             {
                 return false;
@@ -98,6 +102,7 @@ namespace OneStrokeDemon
 
         public void TickTrackedEnemies(float now)
         {
+            // 倒序遍历便于移除离开封阵或失效的敌人。
             for (var i = trackedEnemies.Count - 1; i >= 0; i--)
             {
                 var enemy = trackedEnemies[i];
@@ -119,6 +124,7 @@ namespace OneStrokeDemon
 
                 if (enemy.Marks != null)
                 {
+                    // 每次成功追加印记都会给符势充能，形成封阵控场收益。
                     if (enemy.Marks.AddMark(1))
                     {
                         runeForce?.Gain(markForceGain);

@@ -4,11 +4,13 @@ using UnityEngine.TestTools.Utils;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-110 移动与基础战斗对象测试，覆盖路径采样、到达事件和对象池复用。
     public sealed class Task110MovementTests
     {
         [Test]
         public void WaypointPathEvaluatesClampedPositions()
         {
+            // 路径采样在起点前和终点后都应被夹紧到合法位置。
             var pathObject = new GameObject("Path");
             try
             {
@@ -34,6 +36,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void EnemyMoverReachesPathEndOnce()
         {
+            // 敌人到达终点事件只能触发一次，后续 Tick 不应重复广播。
             var pathObject = new GameObject("Path");
             var enemyObject = new GameObject("Enemy");
             try
@@ -90,6 +93,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void ObjectPoolReusesReleasedEnemy()
         {
+            // 重复 Release 同一实例不会让池内出现重复对象。
             var prefabObject = new GameObject("PaperDemonPrefab");
             var poolRoot = new GameObject("PoolRoot");
             try

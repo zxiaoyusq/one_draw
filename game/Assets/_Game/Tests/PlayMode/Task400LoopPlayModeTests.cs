@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-400 完整循环 PlayMode 测试，覆盖菜单、暂停、静音、胜负结算和多次重开。
     public sealed class Task400LoopPlayModeTests
     {
         [TearDown]
@@ -19,6 +20,7 @@ namespace OneStrokeDemon.Tests
         [UnityTest]
         public IEnumerator MainMenuStartAndMuteAreConnected()
         {
+            // 主菜单静音和开始按钮通过真实 UI 点击验证接线。
             SceneManager.LoadScene(MvpSceneNames.MainMenu);
             yield return null;
 
@@ -40,6 +42,7 @@ namespace OneStrokeDemon.Tests
         [UnityTest]
         public IEnumerator BattleSceneShowsTutorialSupportsPauseMuteVictoryAndRestart()
         {
+            // 战斗场景验证教程、暂停、静音、胜利结算和结果面板重开。
             SceneManager.LoadScene(MvpSceneNames.Battle);
             yield return null;
             yield return null;
@@ -81,6 +84,7 @@ namespace OneStrokeDemon.Tests
             bootstrap.WaveController.SetPaused(true);
             yield return null;
 
+            // 直接启动并击杀 Boss，用最短路径触发胜利结算。
             var bossController = Object.FindAnyObjectByType<BossPhaseController>();
             Assert.That(bossController, Is.Not.Null);
             bossController.BeginEncounter();
@@ -115,6 +119,7 @@ namespace OneStrokeDemon.Tests
         [UnityTest]
         public IEnumerator BattleSceneDefeatResultAndThreeRestartsDoNotLeakState()
         {
+            // 连续三次失败和重开，验证结算状态、神龛血量和敌人列表不会泄漏。
             SceneManager.LoadScene(MvpSceneNames.Battle);
             yield return null;
             yield return null;

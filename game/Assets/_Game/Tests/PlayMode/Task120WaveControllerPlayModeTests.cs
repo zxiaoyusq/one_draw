@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-120 PlayMode 测试，验证配置波次能完整跑完并可干净重开。
     public sealed class Task120WaveControllerPlayModeTests
     {
         [TearDown]
@@ -18,6 +19,7 @@ namespace OneStrokeDemon.Tests
         [UnityTest]
         public IEnumerator ConfiguredWavesResolveOnceAndRestartCleanly()
         {
+            // 提升时间缩放以缩短测试耗时，结束时在 finally 中恢复。
             var previousTimeScale = Time.timeScale;
             Time.timeScale = 8f;
             SceneManager.LoadScene(MvpSceneNames.Battle);
@@ -27,6 +29,7 @@ namespace OneStrokeDemon.Tests
             var flowController = Object.FindAnyObjectByType<BattleFlowController>();
             if (flowController != null)
             {
+                // 该测试只关注波次控制器，移除总流程避免 Boss 阶段干扰断言。
                 Object.Destroy(flowController);
                 yield return null;
                 Time.timeScale = 8f;
@@ -75,6 +78,7 @@ namespace OneStrokeDemon.Tests
 
         private static IEnumerator WaitForRunComplete(WaveController controller, float timeoutSeconds)
         {
+            // 等待期间自动选择祝福，保证波次流程能够继续向后推进。
             var timeout = timeoutSeconds / Mathf.Max(1f, Time.timeScale);
             var deadline = Time.realtimeSinceStartup + timeout;
             while (!controller.IsRunComplete && Time.realtimeSinceStartup < deadline)
@@ -100,6 +104,7 @@ namespace OneStrokeDemon.Tests
 
         private static void AssertCompletedConfiguredRun(BattleBootstrap bootstrap)
         {
+            // 完整波次跑完后，刷怪、回收和状态开关都应回到稳定状态。
             var controller = bootstrap.WaveController;
             Assert.That(controller.TotalWaves, Is.EqualTo(6));
             Assert.That(controller.WaveStartedCount, Is.EqualTo(controller.TotalWaves));

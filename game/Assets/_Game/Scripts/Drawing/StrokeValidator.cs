@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 封阵校验失败原因，用于提示和测试定位。
     public enum SealValidationReason
     {
         None,
@@ -12,6 +13,7 @@ namespace OneStrokeDemon
         SelfIntersecting
     }
 
+    // 封阵校验结果，携带是否有效、失败原因、多边形点和面积。
     public readonly struct SealValidationResult
     {
         public SealValidationResult(bool isValid, SealValidationReason reason, Vector3[] polygonPoints, float area, float closureDistance)
@@ -31,6 +33,7 @@ namespace OneStrokeDemon
         public bool IsClosedAttempt => Reason != SealValidationReason.NotClosed && Reason != SealValidationReason.NotEnoughPoints;
     }
 
+    // 笔迹规则校验工具，负责闭合、面积、自交和点在多边形内判定。
     public static class StrokeValidator
     {
         public const float DefaultCloseDistance = 0.5f;
@@ -52,6 +55,7 @@ namespace OneStrokeDemon
             float minimumArea = DefaultMinimumArea,
             int minimumPointCount = DefaultMinimumPointCount)
         {
+            // 封阵至少需要足够点数、首尾闭合、面积达标且不自交。
             if (points == null || points.Length < minimumPointCount)
             {
                 return new SealValidationResult(false, SealValidationReason.NotEnoughPoints, Array.Empty<Vector3>(), 0f, float.PositiveInfinity);
@@ -103,6 +107,7 @@ namespace OneStrokeDemon
 
         public static bool ContainsPoint(Vector3[] polygon, Vector3 point)
         {
+            // 使用射线法判断点是否位于封阵多边形内。
             if (polygon == null || polygon.Length < 3)
             {
                 return false;
@@ -145,6 +150,7 @@ namespace OneStrokeDemon
 
         private static bool HasSelfIntersection(Vector3[] polygon)
         {
+            // 检查非相邻边是否相交，相邻边共享端点不视为自交。
             for (var i = 0; i < polygon.Length; i++)
             {
                 var a1 = polygon[i];

@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon.PlatformSpike
 {
+    // 微信小游戏 Spike 探针，只验证屏幕、按钮和音频基础能力，不承载游戏业务逻辑。
     public sealed class WechatSpikeProbe : MonoBehaviour
     {
         [SerializeField] private Text screenSizeText;
@@ -19,6 +20,7 @@ namespace OneStrokeDemon.PlatformSpike
 
         private void Start()
         {
+            // 启动时生成临时音频、刷新屏幕尺寸，并输出 Spike 证据日志。
             EnsureAudioClip();
             UpdateScreenSizeText();
             Debug.Log($"TASK-020 spike scene started at {Screen.width}x{Screen.height}.");
@@ -34,6 +36,7 @@ namespace OneStrokeDemon.PlatformSpike
 
         private void OnTestButtonClicked()
         {
+            // 测试按钮只写日志并播放提示音，用于人工确认导出环境交互正常。
             Debug.Log("TASK-020 spike button clicked.");
             if (audioSource != null)
             {
@@ -51,6 +54,7 @@ namespace OneStrokeDemon.PlatformSpike
 
         private void EnsureAudioClip()
         {
+            // 若未配置音频资源，则生成一段短蜂鸣音避免引入额外素材依赖。
             if (audioSource == null || audioSource.clip != null)
             {
                 return;

@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-220 封阵几何测试，覆盖闭合、多边形面积、自交和禁锢优先级。
     public sealed class Task220SealGeometryTests
     {
         [Test]
@@ -27,6 +28,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void ConcaveClosedPolygonIsValidSeal()
         {
+            // 凹多边形允许成为封阵，但点在多边形内判定仍需区分凹陷区域。
             var result = StrokeValidator.ValidateSeal(new[]
             {
                 new Vector3(0f, 0f, 0f),
@@ -96,6 +98,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void EnemyMoverImmobilizeOverridesSlow()
         {
+            // 禁锢期间速度倍率为零，结束后恢复之前的减速状态。
             var pathObject = new GameObject("Path");
             var enemyObject = new GameObject("Enemy");
             try

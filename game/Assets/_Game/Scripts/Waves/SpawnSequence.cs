@@ -4,6 +4,7 @@ using UnityEngine;
 namespace OneStrokeDemon
 {
     [Serializable]
+    // 单段刷怪序列，定义敌人类型、数量、间隔和使用的路径。
     public sealed class SpawnSequence
     {
         [SerializeField] private EnemyConfig enemyConfig;

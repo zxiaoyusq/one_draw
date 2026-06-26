@@ -6,6 +6,7 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-230 PlayMode 测试，验证火/风阵眼在战斗场景中的组合效果。
     public sealed class Task230ElementNodePlayModeTests
     {
         [UnityTest]
@@ -34,6 +35,7 @@ namespace OneStrokeDemon.Tests
             runtime.ClearSegments();
             var points = new[]
             {
+                // 该水平线穿过火与风阵眼，应该同时激活两个元素。
                 new Vector3(-3f, 0.2f, 0f),
                 new Vector3(3f, 0.2f, 0f)
             };
@@ -65,6 +67,7 @@ namespace OneStrokeDemon.Tests
             var segment = runtime.GetActiveSegment(0);
             Assert.That(segment.TryApply(enemy, Time.time), Is.True);
 
+            // 命中后同时断言燃烧状态和风击退沿路径回退。
             Assert.That(enemy.Burning.IsBurning, Is.True);
             Assert.That(enemy.Mover.DistanceTravelled, Is.EqualTo(beforeDistance - 0.5f).Within(0.001f));
             Assert.That(enemy.transform.position, Is.EqualTo(path.EvaluatePosition(enemy.Mover.DistanceTravelled)));

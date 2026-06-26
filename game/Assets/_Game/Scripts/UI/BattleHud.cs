@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 战斗 HUD，集中展示神龛血量、波次、敌人数量、朱砂和符势。
     public sealed class BattleHud : MonoBehaviour
     {
         [SerializeField] private TMP_Text shrineHealthLabel;
@@ -15,6 +16,7 @@ namespace OneStrokeDemon
 
         public void Bind(ShrineController shrineController)
         {
+            // 绑定前先解绑旧神龛，避免重复订阅血量事件。
             Unbind();
             shrine = shrineController;
             if (shrine != null)
@@ -35,6 +37,7 @@ namespace OneStrokeDemon
 
         public void SetWave(int currentWave, int totalWaves, string waveName)
         {
+            // 波次未开始时使用占位显示，避免 UI 暴露无效索引。
             if (waveLabel == null)
             {
                 return;
@@ -61,6 +64,7 @@ namespace OneStrokeDemon
 
         public void SetPlaceholders(float cinnabarLength, int force)
         {
+            // MVP 阶段朱砂只显示长度占位，实际消耗规则由后续任务扩展。
             if (cinnabarLabel != null)
             {
                 cinnabarLabel.text = $"Cinnabar {cinnabarLength:0.#}";

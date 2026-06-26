@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-210 开放符线测试，覆盖生命、印记、减速、符线冷却和线段池。
     public sealed class Task210OpenRuneTests
     {
         [Test]
@@ -92,6 +93,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void RuneSegmentCooldownBlocksSameSegmentButNotDifferentSegments()
         {
+            // 同一线段命中受冷却限制，不同线段应能独立生效。
             var context = CreateEnemyContext();
             try
             {
@@ -124,6 +126,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void OpenRuneSkipsDuplicateSegmentsAndReusesPool()
         {
+            // 往返重复笔迹只生成一条有效线段，清理后复用池内触发器。
             var runtimeObject = new GameObject("OpenRuneRuntime");
             try
             {
@@ -155,6 +158,7 @@ namespace OneStrokeDemon.Tests
 
         private static EnemyTestContext CreateEnemyContext()
         {
+            // 创建最小敌人上下文，供符线触发测试复用。
             var pathObject = new GameObject("Path");
             var shrineObject = new GameObject("Shrine");
             var enemyObject = new GameObject("Enemy");
@@ -180,6 +184,7 @@ namespace OneStrokeDemon.Tests
 
         private static RuneSegmentTrigger CreateSegment(int segmentId)
         {
+            // 测试线段使用固定伤害、减速和无元素配置，方便断言基础效果。
             var segmentObject = new GameObject("Segment");
             var segment = segmentObject.AddComponent<RuneSegmentTrigger>();
             segment.Configure(
@@ -202,6 +207,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class EnemyTestContext
         {
+            // 测试夹具集中销毁临时 GameObject 和 ScriptableObject。
             private readonly GameObject pathObject;
             private readonly GameObject shrineObject;
             private readonly GameObject enemyObject;

@@ -36,6 +36,10 @@
 - 完成后更新 `docs/TASKS.md`、`docs/PROGRESS.md`；发现缺陷更新 `docs/BUGS.md`；发生取舍更新 `docs/DECISIONS.md`。
 - 不提交 `Library/`、`Temp/`、`Logs/`、构建产物和 `ArtSource/Generated/` 中未选中的大文件。
 
+## 代码注释规范
+
+- 新增或修改的 C# 代码都要有明确易懂的中文注释
+
 ## 完成定义
 
 任务只有同时满足以下条件才可标记 DONE：

@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 通用生命组件，为普通敌人、Boss 和测试对象提供统一受伤/死亡事件。
     public sealed class Damageable : MonoBehaviour
     {
         [SerializeField] private int maxHealth = 20;
@@ -24,6 +25,7 @@ namespace OneStrokeDemon
 
         public bool TakeDamage(int amount)
         {
+            // 伤害事件只在实际扣血时派发，死亡事件只在生命首次归零时派发。
             if (amount <= 0 || CurrentHealth <= 0)
             {
                 return false;

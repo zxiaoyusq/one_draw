@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 符势控制器，集中维护敕令能量的获得、消耗和 HUD 同步。
     public sealed class RuneForceController : MonoBehaviour
     {
         [SerializeField] private BattleHud hud;
@@ -22,6 +23,7 @@ namespace OneStrokeDemon
 
         public bool Gain(int amount)
         {
+            // 非正数输入不产生符势，避免外部误调用造成状态抖动。
             if (amount <= 0)
             {
                 return false;
@@ -40,6 +42,7 @@ namespace OneStrokeDemon
 
         public bool TrySpendFull()
         {
+            // 敕令必须满符势才能释放，释放后一次性清空。
             if (!IsReady)
             {
                 return false;
@@ -69,6 +72,7 @@ namespace OneStrokeDemon
 
         private void PublishForceChanged()
         {
+            // HUD 和监听者共用同一个发布点，保证显示与逻辑状态一致。
             hud?.SetForce(CurrentForce, MaxForce);
             ForceChanged?.Invoke(CurrentForce, MaxForce);
         }

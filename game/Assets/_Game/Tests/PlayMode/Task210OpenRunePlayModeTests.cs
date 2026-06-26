@@ -6,6 +6,7 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-210 PlayMode 测试，验证开放符线在真实战斗场景中伤害、加印和减速。
     public sealed class Task210OpenRunePlayModeTests
     {
         [UnityTest]
@@ -38,6 +39,7 @@ namespace OneStrokeDemon.Tests
 
             var pathObject = new GameObject("Task210Path");
             var poolRoot = new GameObject("Task210PoolRoot");
+            // 手动创建短路径，让敌人必定穿过绘制出的三段符线。
             var path = pathObject.AddComponent<WaypointPath>();
             path.SetLocalPoints(new[]
             {

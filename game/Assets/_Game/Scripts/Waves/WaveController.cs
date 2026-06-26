@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 波次控制器，驱动预览、绘制、刷怪、结算和祝福选择流程。
     public sealed class WaveController : MonoBehaviour
     {
         [SerializeField] private WaveConfig[] waves = new WaveConfig[0];
@@ -72,6 +73,7 @@ namespace OneStrokeDemon
 
         public void Initialize(BattleBootstrap bootstrap)
         {
+            // BattleBootstrap 负责场景装配，这里只补齐缺失引用。
             stateMachine = bootstrap.StateMachine;
 
             if (shrine == null)
@@ -112,6 +114,7 @@ namespace OneStrokeDemon
 
         public void BeginRun()
         {
+            // 新一局开始前停止旧协程并重置所有运行统计。
             StopRunningWave();
             RunId++;
             IsPaused = false;
@@ -159,6 +162,7 @@ namespace OneStrokeDemon
 
         public int CopyActiveEnemies(List<EnemyController> buffer)
         {
+            // 对外复制活动敌人列表，避免调用方直接修改内部集合。
             if (buffer == null)
             {
                 return 0;
@@ -184,6 +188,7 @@ namespace OneStrokeDemon
 
         private IEnumerator RunWaves()
         {
+            // 主波次协程按预览、绘制、战斗、结算顺序推进状态机。
             if (waves == null || waves.Length == 0)
             {
                 IsRunComplete = true;
@@ -232,6 +237,7 @@ namespace OneStrokeDemon
 
         private IEnumerator SpawnCurrentWave()
         {
+            // 逐个执行当前波次的刷怪序列，并在间隔中响应暂停。
             if (currentWave == null || currentWave.SpawnSequences == null)
             {
                 yield break;
@@ -255,6 +261,7 @@ namespace OneStrokeDemon
 
         private void SpawnEnemy(SpawnSequence sequence)
         {
+            // 刷怪前校验必要引用，避免生成半初始化敌人。
             if (enemyPrefab == null || enemyPaths == null || enemyPaths.Length == 0 || shrine == null)
             {
                 Debug.LogError("WaveController is missing enemy, path, or shrine references.");
@@ -271,6 +278,7 @@ namespace OneStrokeDemon
             }
 
             var enemy = enemyPool.Get();
+            // 订阅敌人事件后再 Spawn，确保极端情况下抵达或死亡不会漏统计。
             activeEnemies.Add(enemy);
             enemy.ReachedShrine += HandleEnemyReachedShrine;
             enemy.Died += HandleEnemyDied;
@@ -314,6 +322,7 @@ namespace OneStrokeDemon
 
         private IEnumerator WaitForSecondsOrPaused(float seconds)
         {
+            // 逻辑等待会尊重波次暂停，暂停期间不累计 elapsed。
             var elapsed = 0f;
             while (elapsed < seconds)
             {
@@ -337,6 +346,7 @@ namespace OneStrokeDemon
 
         private void DespawnActiveEnemies()
         {
+            // 重开或销毁时倒序回收，避免遍历中集合变化影响索引。
             for (var i = activeEnemies.Count - 1; i >= 0; i--)
             {
                 if (activeEnemies[i] != null)
@@ -351,6 +361,7 @@ namespace OneStrokeDemon
 
         private void EnsurePool()
         {
+            // 敌人池延迟创建，只有第一次真正刷怪时才实例化池根节点。
             if (enemyPool != null)
             {
                 return;
@@ -391,6 +402,7 @@ namespace OneStrokeDemon
 
         private bool ShouldOfferBlessingChoice()
         {
+            // MVP 只在指定波次后提供一次祝福，且最后一波之后不再弹出。
             return !blessingOffered
                 && blessingRuntime != null
                 && CurrentWaveNumber == Mathf.Max(1, blessingAfterWaveNumber)

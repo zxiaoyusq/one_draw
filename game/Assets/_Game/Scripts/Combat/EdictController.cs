@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon
 {
+    // 主动敕令控制器，负责消耗符势并按当前符线或封阵引爆敌人印记。
     public sealed class EdictController : MonoBehaviour
     {
         private readonly List<EnemyController> enemyBuffer = new List<EnemyController>(64);
@@ -66,6 +67,7 @@ namespace OneStrokeDemon
         {
             ResolveReferences();
             enemyBuffer.Clear();
+            // 实战释放时优先复用波次和 Boss 维护的敌人列表，避免频繁全场扫描。
             if (waveController != null)
             {
                 waveController.CopyActiveEnemies(enemyBuffer);
@@ -100,6 +102,7 @@ namespace OneStrokeDemon
 
         public int ApplyCurrentRune(IReadOnlyList<EnemyController> enemies)
         {
+            // 每次敕令重新统计命中、伤害和组合信息，供 UI、测试和反馈系统读取。
             affectedBuffer.Clear();
             firstPassDamageBuffer.Clear();
             LastAffectedEnemyCount = 0;
@@ -127,6 +130,7 @@ namespace OneStrokeDemon
 
             for (var i = 0; i < affectedBuffer.Count; i++)
             {
+                // 先统一收集命中对象，再结算伤害，保证回锋敕可以复用首轮伤害结果。
                 var damage = DetonateMarks(affectedBuffer[i]);
                 firstPassDamageBuffer.Add(damage);
                 LastTotalDamage += damage;
@@ -136,6 +140,7 @@ namespace OneStrokeDemon
             LastAffectedEnemyCount = affectedBuffer.Count;
             if (LastCastUsedFireWindCombo && affectedBuffer.Count > 0)
             {
+                // 火+风组合当前记录触发中心，具体旋风表现由后续反馈任务接入。
                 LastFireWindComboCenter = ComputeCenter(affectedBuffer);
             }
 
@@ -278,6 +283,7 @@ namespace OneStrokeDemon
             var seal = runeRuntime.ActiveSealField;
             if (seal != null)
             {
+                // 封阵敕令用点在多边形内判定，避免依赖美术贴图或道路像素。
                 return seal.ContainsPoint(point);
             }
 
@@ -286,6 +292,7 @@ namespace OneStrokeDemon
                 var segment = runeRuntime.GetActiveSegment(i);
                 if (segment != null && DistancePointToSegment(point, segment.StartPoint, segment.EndPoint) <= openPulseRadius)
                 {
+                    // 开放符线用点到线段距离模拟脉冲宽度。
                     return true;
                 }
             }
@@ -305,6 +312,7 @@ namespace OneStrokeDemon
 
         private void ApplyReturningEdictIfNeeded()
         {
+            // 回锋敕只对开放符线生效；封阵敕令不触发返回脉冲。
             if (blessingRuntime == null
                 || !blessingRuntime.ShouldReturnOpenEdict()
                 || runeRuntime == null
@@ -355,6 +363,7 @@ namespace OneStrokeDemon
 
         private static float DistancePointToSegment(Vector3 point, Vector3 start, Vector3 end)
         {
+            // 使用平方长度先处理退化线段，避免极短线段带来的除零风险。
             var a = (Vector2)start;
             var b = (Vector2)end;
             var p = (Vector2)point;

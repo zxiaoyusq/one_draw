@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // Battle 场景的根启动器，负责把场景引用接入状态机和波次系统。
     public sealed class BattleBootstrap : MonoBehaviour
     {
         [SerializeField] private TMP_Text stateLabel;
@@ -32,6 +33,7 @@ namespace OneStrokeDemon
 
         private void Start()
         {
+            // 有 WaveController 时由波次系统驱动首个状态；测试夹具缺失时退回基础预告状态。
             if (waveController != null)
             {
                 waveController.Initialize(this);
@@ -49,6 +51,7 @@ namespace OneStrokeDemon
 
         private void OnStateChanged(BattleState previous, BattleState current)
         {
+            // 灰盒阶段用文本和日志直接暴露状态流，方便 MCP 与 PlayMode 测试定位问题。
             if (stateLabel != null)
             {
                 stateLabel.text = current.ToString();

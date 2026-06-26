@@ -6,11 +6,13 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-110 PlayMode 测试，验证真实战斗场景中敌人抵达神龛并回收到对象池。
     public sealed class Task110EnemyMovementPlayModeTests
     {
         [UnityTest]
         public IEnumerator TwentyPaperDemonsReachShrineAndReturnToPool()
         {
+            // 暂停系统波次后手动生成敌人，隔离验证路径移动和神龛扣血。
             SceneManager.LoadScene(MvpSceneNames.Battle);
             yield return null;
             yield return null;
@@ -38,6 +40,7 @@ namespace OneStrokeDemon.Tests
             const int spawnCount = 20;
             for (var i = 0; i < spawnCount; i++)
             {
+                // 轮流使用场景路径，确保双路入口都经过真实路径组件。
                 var path = bootstrap.EnemyPaths[i % bootstrap.EnemyPaths.Length];
                 var enemy = pool.Get();
                 enemy.Spawn(bootstrap.PaperDemonConfig, path, bootstrap.Shrine, pool);

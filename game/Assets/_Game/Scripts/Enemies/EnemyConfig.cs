@@ -3,6 +3,7 @@ using UnityEngine;
 namespace OneStrokeDemon
 {
     [CreateAssetMenu(fileName = "EnemyConfig", menuName = "One Stroke Demon/Enemy Config")]
+    // 敌人配置数据，集中管理血量、速度、伤害和符线交互参数。
     public sealed class EnemyConfig : ScriptableObject
     {
         [SerializeField] private EnemyArchetype archetype = EnemyArchetype.PaperDemon;

@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 火阵眼燃烧状态：刷新持续时间，不叠加每秒伤害，符合 MVP 阵眼规则。
     [RequireComponent(typeof(Damageable))]
     public sealed class BurningStatus : MonoBehaviour
     {
@@ -16,6 +17,7 @@ namespace OneStrokeDemon
 
         public void ApplyBurn(float dps, float seconds)
         {
+            // 重复燃烧取更高 DPS 并刷新时长，避免同一敌人被火线无限堆叠伤害。
             if (dps <= 0f || seconds <= 0f)
             {
                 return;
@@ -40,6 +42,7 @@ namespace OneStrokeDemon
 
         public void Tick(float deltaTime)
         {
+            // 用累积小数伤害转整数扣血，保证低 DPS 在不同帧率下总伤害稳定。
             if (remainingSeconds <= 0f || damagePerSecond <= 0f)
             {
                 return;

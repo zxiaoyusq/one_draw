@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 namespace OneStrokeDemon
 {
     [RequireComponent(typeof(LineRenderer))]
+    // 玩家绘符输入控制器，统一处理鼠标/触屏采样、预览线和确认事件。
     public sealed class StrokeInputController : MonoBehaviour
     {
         [SerializeField] private Camera worldCamera;
@@ -40,6 +41,7 @@ namespace OneStrokeDemon
 
         public bool BeginStrokeAtScreen(Vector2 screenPosition, bool isOverUi = false)
         {
+            // 起笔必须满足战斗状态、UI 遮挡和可绘制区域约束。
             if (!CanDraw() || !IsScreenPositionDrawable(screenPosition, isOverUi))
             {
                 return false;
@@ -83,6 +85,7 @@ namespace OneStrokeDemon
 
         public RuneStroke Confirm()
         {
+            // 确认时如果仍在绘制，先结束采样再生成最终笔迹。
             RuneStroke stroke;
             if (sampler != null && sampler.IsDrawing)
             {
@@ -115,6 +118,7 @@ namespace OneStrokeDemon
 
         public void Redraw()
         {
+            // 重绘会清空当前采样、确认状态和预览线，并通知运行时清理符线。
             EnsureSampler();
             sampler.Clear();
             ConfirmedStroke = null;
@@ -182,6 +186,7 @@ namespace OneStrokeDemon
 #if ENABLE_INPUT_SYSTEM
         private void UpdateInputSystem()
         {
+            // 新输入系统下优先处理主触点，编辑器鼠标作为无触屏时的回退输入。
             if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
             {
                 var touch = Touchscreen.current.primaryTouch;
@@ -235,6 +240,7 @@ namespace OneStrokeDemon
 #if ENABLE_LEGACY_INPUT_MANAGER
         private void UpdateTouchInput()
         {
+            // 旧输入管理器路径保留移动端触屏支持。
             if (Input.touchCount == 0)
             {
                 return;
@@ -287,6 +293,7 @@ namespace OneStrokeDemon
 
         private bool CanDraw()
         {
+            // 外部授权可用于测试或教程强制开放绘制权限。
             return externalDrawingAllowed || !requireWaveDrawingState || waveController == null || waveController.DrawingEnabled;
         }
 
@@ -303,6 +310,7 @@ namespace OneStrokeDemon
 
         private Vector3 ScreenToWorld(Vector2 screenPosition)
         {
+            // 统一把屏幕点投影到 XY 平面，保证绘符逻辑不依赖相机深度。
             if (worldCamera == null)
             {
                 worldCamera = Camera.main;

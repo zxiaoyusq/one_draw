@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon
 {
+    // 结算面板，展示胜负、评级、摘要，并向外发出重开或返回菜单请求。
     public sealed class ResultPanel : MonoBehaviour
     {
         [SerializeField] private GameObject panelRoot;
@@ -35,6 +36,7 @@ namespace OneStrokeDemon
             Button restart,
             Button menu)
         {
+            // Configure 支持测试或场景构建脚本在运行时注入 UI 引用。
             panelRoot = root;
             titleLabel = title;
             ratingLabel = rating;
@@ -54,6 +56,7 @@ namespace OneStrokeDemon
             float elapsedSeconds,
             string reason)
         {
+            // 展示时缓存本次结算结果，方便测试读取最终胜负和评级。
             LastWasVictory = victory;
             LastReason = string.IsNullOrEmpty(reason) ? (victory ? "Boss sealed." : "Shrine fell.") : reason;
             LastRating = CalculateRating(victory, shrineHealth, shrineMaxHealth, elapsedSeconds);
@@ -113,6 +116,7 @@ namespace OneStrokeDemon
 
         private void RegisterListeners()
         {
+            // 面板生命周期中按钮监听只注册一次，避免点击事件重复广播。
             if (listenersRegistered)
             {
                 return;
@@ -169,6 +173,7 @@ namespace OneStrokeDemon
 
         private static string CalculateRating(bool victory, int shrineHealth, int shrineMaxHealth, float elapsedSeconds)
         {
+            // MVP 评级只依据胜利、剩余血量比例和耗时，不引入额外经济指标。
             if (!victory)
             {
                 return "C";

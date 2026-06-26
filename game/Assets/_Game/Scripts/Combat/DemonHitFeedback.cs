@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 灰盒命中反馈：短暂闪白，让符线、敕令和神龛补攻都有可见命中感。
     public sealed class DemonHitFeedback : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer[] renderers;
@@ -44,6 +45,7 @@ namespace OneStrokeDemon
 
         private void EnsureRenderers()
         {
+            // 自动收集子 SpriteRenderer，减少敌人 Prefab 手动绑定成本。
             if (renderers == null || renderers.Length == 0)
             {
                 renderers = GetComponentsInChildren<SpriteRenderer>(true);

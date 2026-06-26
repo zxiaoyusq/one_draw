@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 神龛自动攻击组件，周期性锁定最近的带印记敌人并造成少量伤害。
     public sealed class ShrineAutoAttack : MonoBehaviour
     {
         private readonly List<EnemyController> enemyBuffer = new List<EnemyController>(64);
@@ -34,6 +35,7 @@ namespace OneStrokeDemon
             }
 
             enemyBuffer.Clear();
+            // 普通敌人和 Boss 召唤物统一进入候选列表，保证自动攻击目标来源一致。
             waveController.CopyActiveEnemies(enemyBuffer);
             bossPhaseController?.CopyActiveBossEnemies(enemyBuffer);
             return TryAttackOnce(enemyBuffer);
@@ -93,6 +95,7 @@ namespace OneStrokeDemon
 
         private EnemyController FindNearestMarkedEnemy(IReadOnlyList<EnemyController> enemies)
         {
+            // 只攻击仍存活且带有印记的敌人，强化玩家绘符与自动攻击之间的联动。
             if (enemies == null)
             {
                 return null;

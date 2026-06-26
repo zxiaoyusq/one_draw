@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 敌人路径移动器，按 WaypointPath 的距离推进并处理减速、禁锢和击退。
     public sealed class EnemyMover : MonoBehaviour
     {
         private WaypointPath path;
@@ -23,6 +24,7 @@ namespace OneStrokeDemon
 
         public void Begin(WaypointPath waypointPath, float moveSpeed)
         {
+            // 开始移动时重置所有临时控制效果，并定位到路径起点。
             path = waypointPath != null ? waypointPath : throw new ArgumentNullException(nameof(waypointPath));
             baseSpeed = Mathf.Max(0.01f, moveSpeed);
             slowSpeedMultiplier = 1f;
@@ -52,6 +54,7 @@ namespace OneStrokeDemon
 
         public bool ApplySlow(float speedMultiplier, float seconds)
         {
+            // 多个减速叠加时保留更强的减速倍率，并延长剩余时间。
             if (seconds <= 0f || speedMultiplier >= 1f)
             {
                 return false;
@@ -69,6 +72,7 @@ namespace OneStrokeDemon
 
         public bool KnockbackAlongPath(float distance)
         {
+            // 击退通过减少已行进距离实现，敌人仍严格沿路径移动。
             if (path == null || distance <= 0f)
             {
                 return false;
@@ -81,6 +85,7 @@ namespace OneStrokeDemon
 
         public void Tick(float deltaTime)
         {
+            // 暂停、未开始或缺少路径时不推进距离。
             if (!IsMoving || isPaused || path == null)
             {
                 return;

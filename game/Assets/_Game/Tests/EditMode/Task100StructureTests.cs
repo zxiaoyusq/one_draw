@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-100 结构测试，覆盖 MVP 场景、构建顺序和基础状态机约束。
     public sealed class Task100StructureTests
     {
         [Test]
@@ -30,6 +31,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void BattleStateMachineAdvancesBetweenDistinctStates()
         {
+            // 状态机允许进入新状态，但重复进入当前状态会被拒绝。
             var stateMachine = new BattleStateMachine();
             Assert.That(stateMachine.Current, Is.EqualTo(BattleState.Boot));
 

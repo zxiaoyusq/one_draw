@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 符线可激活的阵眼类型，当前 MVP 只包含火与风两种。
     [Flags]
     public enum RuneElementFlags
     {
@@ -11,6 +12,7 @@ namespace OneStrokeDemon
         Wind = 2
     }
 
+    // 场景中的阵眼节点，负责判断笔画是否经过半径并切换激活视觉。
     public sealed class ElementNode : MonoBehaviour
     {
         [SerializeField] private RuneElementFlags element = RuneElementFlags.Fire;
@@ -38,6 +40,7 @@ namespace OneStrokeDemon
 
         public bool IntersectsStroke(Vector3[] points)
         {
+            // 使用点到线段距离而不是碰撞器，保证 EditMode 下也能测试阵眼激活。
             if (points == null || points.Length < 2)
             {
                 return false;
@@ -57,6 +60,7 @@ namespace OneStrokeDemon
 
         public static float DistancePointToSegment(Vector3 point, Vector3 start, Vector3 end)
         {
+            // 退化线段按点距离处理，避免极短采样段造成除零。
             var segment = end - start;
             var lengthSquared = segment.sqrMagnitude;
             if (lengthSquared <= Mathf.Epsilon)

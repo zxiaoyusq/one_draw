@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 镇妖印层数与简易图标表现，供符线叠印、神龛补攻和敕令引爆共用。
     public sealed class DemonMarkController : MonoBehaviour
     {
         private static Sprite generatedMarkSprite;
@@ -37,6 +38,7 @@ namespace OneStrokeDemon
 
         private bool SetMarks(int value)
         {
+            // 所有层数变化都走同一入口，确保图标和监听事件保持同步。
             value = Mathf.Clamp(value, 0, MaxMarks);
             if (MarkCount == value)
             {
@@ -62,6 +64,7 @@ namespace OneStrokeDemon
 
         private void EnsureIcon()
         {
+            // 没有正式美术时运行时生成占位图标，保证灰盒可读性和测试稳定。
             if (markIcon != null)
             {
                 return;
@@ -99,6 +102,7 @@ namespace OneStrokeDemon
 
         private static Sprite GetGeneratedMarkSprite()
         {
+            // 生成一次隐藏 Sprite 并复用，避免每个敌人重复创建纹理资源。
             if (generatedMarkSprite != null)
             {
                 return generatedMarkSprite;

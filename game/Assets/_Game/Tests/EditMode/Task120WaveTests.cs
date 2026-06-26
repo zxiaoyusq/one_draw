@@ -3,6 +3,7 @@ using UnityEditor;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-120 波次资源测试，校验临时两波配置的敌人数和路径索引。
     public sealed class Task120WaveTests
     {
         [Test]

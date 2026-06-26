@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-240 PlayMode 测试，验证真实场景中的符势、敕令按钮和神龛自动攻击。
     public sealed class Task240EdictPlayModeTests
     {
         [UnityTest]
@@ -46,6 +47,7 @@ namespace OneStrokeDemon.Tests
             runtime.ClearSegments();
             force.ResetForce();
 
+            // 使用静止敌人测试敕令伤害，避免路径移动影响范围判定。
             var pathObject = new GameObject("Task240Path");
             var poolRoot = new GameObject("Task240PoolRoot");
             var path = pathObject.AddComponent<WaypointPath>();
@@ -71,6 +73,7 @@ namespace OneStrokeDemon.Tests
             Assert.That(button.interactable, Is.False);
             force.Gain(100);
             yield return null;
+            // 符势满值后，敕令按钮应从不可交互变为可点击。
             Assert.That(button.interactable, Is.True);
 
             enemy.Damageable.ResetHealth(100);

@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-300 敌人、波次和祝福测试，覆盖资源配置与祝福规则。
     public sealed class Task300EnemyWaveBlessingTests
     {
         [Test]
@@ -26,6 +27,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void IroncladReducesOpenRuneDamageButNotEdictMarkDetonation()
         {
+            // 铁甲只降低开放符线伤害，不影响敕令按印记引爆的伤害。
             var iron = LoadEnemy("Assets/_Game/Data/Enemies/IroncladDemonConfig.asset");
             var runtimeObject = new GameObject("OpenRuneRuntime");
             var edictObject = new GameObject("Edict");
@@ -64,6 +66,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void MvpWaveAssetsContainSixConfiguredWavesAndFastTestWave()
         {
+            // MVP 正式波次和快速测试波次都需要保持资源可加载且敌人构成正确。
             var expectedTotals = new[] { 8, 14, 16, 12, 20, 26 };
             for (var i = 0; i < expectedTotals.Length; i++)
             {
@@ -128,6 +131,7 @@ namespace OneStrokeDemon.Tests
 
         private static bool ContainsArchetype(WaveConfig wave, EnemyArchetype archetype)
         {
+            // 逐个刷怪序列查找指定敌人类型，避免测试依赖序列顺序。
             for (var i = 0; i < wave.SpawnSequences.Length; i++)
             {
                 var config = wave.SpawnSequences[i].EnemyConfig;
@@ -142,6 +146,7 @@ namespace OneStrokeDemon.Tests
 
         private static EnemyTestContext CreateEnemyContext(EnemyConfig config, Vector3 position)
         {
+            // 按传入配置生成静止敌人，隔离测试不同敌人规则。
             var pathObject = new GameObject("Task300Path");
             var shrineObject = new GameObject("Task300Shrine");
             var enemyObject = new GameObject("Task300Enemy");
@@ -169,6 +174,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class EnemyTestContext
         {
+            // TASK-300 专用测试夹具，负责回收临时敌人与场景对象。
             private readonly GameObject pathObject;
             private readonly GameObject shrineObject;
             private readonly GameObject enemyObject;

@@ -3,10 +3,12 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 笔迹简化工具，使用 Ramer-Douglas-Peucker 逻辑并在必要时按长度重采样。
     public static class StrokeSimplifier
     {
         public static Vector3[] Simplify(Vector3[] points, float tolerance, int maxPoints)
         {
+            // 空输入返回空数组，调用方无需额外处理 null。
             if (points == null || points.Length == 0)
             {
                 return new Vector3[0];
@@ -20,6 +22,7 @@ namespace OneStrokeDemon
             var keep = new bool[points.Length];
             keep[0] = true;
             keep[points.Length - 1] = true;
+            // 递归标记必须保留的拐点，再按原顺序收集结果。
             SimplifySection(points, keep, 0, points.Length - 1, Mathf.Max(0f, tolerance));
 
             var simplified = new List<Vector3>();
@@ -97,6 +100,7 @@ namespace OneStrokeDemon
 
         private static Vector3[] ResampleByDistance(Vector3[] points, int maxPoints)
         {
+            // 简化后点数仍超限时，按路径距离均匀采样到目标点数。
             var totalLength = CalculateLength(points);
             if (totalLength <= Mathf.Epsilon)
             {

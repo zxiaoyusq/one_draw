@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 吞墨年兽本体逻辑：根据血量切换三阶段，并把移动路径交给 EnemyMover 执行。
     [RequireComponent(typeof(EnemyController))]
     public sealed class InkNianBoss : MonoBehaviour
     {
@@ -41,6 +42,7 @@ namespace OneStrokeDemon
 
         public void BeginEncounter()
         {
+            // Boss 作为特殊 EnemyController 生成，但不进入普通波次对象池。
             EnsureReferences();
             if (bossConfig == null || shrine == null || GetPhasePath(BossPhase.PhaseOneCharge) == null)
             {
@@ -74,6 +76,7 @@ namespace OneStrokeDemon
 
         public void ResetEncounter()
         {
+            // 重开或退出结算时撤销事件并隐藏 Boss，避免残留阶段继续触发。
             UnsubscribeDamageable();
             IsEncounterActive = false;
             CurrentPhase = BossPhase.Inactive;
@@ -91,6 +94,7 @@ namespace OneStrokeDemon
 
         public bool SwitchPhaseOnePath()
         {
+            // P1 在左右冲阵路径间切换，用路径切换模拟快速换线压力。
             if (CurrentPhase != BossPhase.PhaseOneCharge || chargePaths == null || chargePaths.Length < 2)
             {
                 return false;
@@ -167,6 +171,7 @@ namespace OneStrokeDemon
 
         private void EvaluatePhaseThresholds()
         {
+            // 阶段阈值来自设计规格：65% 进入 P2，30% 进入 P3。
             if (CurrentPhase == BossPhase.PhaseOneCharge && HealthRatio <= 0.65f)
             {
                 EnterPhase(BossPhase.PhaseTwoDevour, false);
@@ -181,6 +186,7 @@ namespace OneStrokeDemon
 
         private void EnterPhase(BossPhase next, bool force)
         {
+            // 统一入口确保路径重绑、计数和 PhaseChanged 事件顺序稳定。
             if (!force && CurrentPhase == next)
             {
                 return;

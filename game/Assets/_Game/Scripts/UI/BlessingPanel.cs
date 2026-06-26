@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon
 {
+    // 祝福选择面板，展示三选一祝福并把选择写入 BlessingRuntime。
     public sealed class BlessingPanel : MonoBehaviour
     {
         [SerializeField] private GameObject panelRoot;
@@ -18,6 +19,7 @@ namespace OneStrokeDemon
 
         public void Show(BlessingRuntime blessingRuntime)
         {
+            // 显示时刷新运行时引用和标签，确保选项对应当前局祝福数据。
             runtime = blessingRuntime;
             RegisterListeners();
             RefreshLabels();
@@ -55,6 +57,7 @@ namespace OneStrokeDemon
 
         private void RegisterListeners()
         {
+            // 按钮监听只注册一次，防止面板反复显示后重复触发。
             if (listenersRegistered || optionButtons == null)
             {
                 return;
@@ -105,6 +108,7 @@ namespace OneStrokeDemon
 
         private void RefreshLabels()
         {
+            // 没有运行时配置时使用兜底文案，保证空场景测试也能显示。
             if (titleLabel != null)
             {
                 titleLabel.text = "Choose Blessing";
@@ -146,6 +150,7 @@ namespace OneStrokeDemon
 
         private void SelectIndex(int index)
         {
+            // 只有成功选中有效祝福后才关闭面板。
             if (runtime == null)
             {
                 return;

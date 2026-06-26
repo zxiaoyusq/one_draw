@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // Boss 遭遇战编排器，负责阶段预览、P2 禁线召唤、P3 封阵提示和胜利状态转发。
     public sealed class BossPhaseController : MonoBehaviour
     {
         private readonly List<EnemyController> summons = new List<EnemyController>();
@@ -41,6 +42,7 @@ namespace OneStrokeDemon
 
         public void BeginEncounter()
         {
+            // 普通 6 波结束后只允许启动一次 Boss 遭遇，避免重复订阅阶段事件。
             ResolveReferences();
             if (EncounterStarted || boss == null)
             {
@@ -56,6 +58,7 @@ namespace OneStrokeDemon
 
         public void CopyActiveBossEnemies(List<EnemyController> buffer)
         {
+            // 敕令和神龛补攻需要把 Boss 本体与召唤物合并进同一敌人列表。
             if (buffer == null)
             {
                 return;
@@ -81,6 +84,7 @@ namespace OneStrokeDemon
 
         public void ResetEncounter()
         {
+            // 重开时必须撤销协程、事件和召唤物，保证下一局 Boss 从初始状态开始。
             if (phasePreviewCoroutine != null)
             {
                 StopCoroutine(phasePreviewCoroutine);
@@ -121,6 +125,7 @@ namespace OneStrokeDemon
 
         public EnemyController SummonPaperDemon()
         {
+            // P2 召唤使用对象池和现有路径，避免 Boss 压力阶段频繁 Instantiate。
             ResolveReferences();
             if (paperDemonPrefab == null || paperDemonConfig == null || shrine == null || summonPaths == null || summonPaths.Length == 0)
             {
@@ -148,6 +153,7 @@ namespace OneStrokeDemon
 
         private void Update()
         {
+            // 普通波全部完成后自动进入 Boss；P2 的禁线和召唤只在非预览期推进。
             ResolveReferences();
             if (!EncounterStarted && waveController != null && waveController.IsRunComplete)
             {
@@ -172,6 +178,7 @@ namespace OneStrokeDemon
 
         private void TickPhaseTwoRules()
         {
+            // P2 同时考察符线冗余和清杂能力：定期禁用高触发线段并补充纸傀妖。
             if (runeRuntime != null && Time.time >= nextDisableTime)
             {
                 if (runeRuntime.TryDisableMostTriggeredSegment(phaseTwoDisableSeconds, Time.time))
@@ -191,6 +198,7 @@ namespace OneStrokeDemon
 
         private void HandleBossPhaseChanged(BossPhase previous, BossPhase current)
         {
+            // 每次阶段切换都进入短预览，允许玩家按设计规则重画一笔。
             if (current == BossPhase.Defeated)
             {
                 IsInPhasePreview = false;
@@ -214,6 +222,7 @@ namespace OneStrokeDemon
 
         private IEnumerator RunPhasePreview()
         {
+            // 预览期暂停 Boss 移动并开放外部绘制权限，结束后回到 BossCombat。
             IsInPhasePreview = true;
             boss?.SetMovementPaused(true);
             bootstrap?.StateMachine.TryEnter(BattleState.BossPhasePreview);
@@ -246,6 +255,7 @@ namespace OneStrokeDemon
 
         private void EnsureSummonPool()
         {
+            // 召唤物池按需创建，根节点挂在控制器下便于场景层级管理。
             if (summonPool != null)
             {
                 return;
@@ -263,6 +273,7 @@ namespace OneStrokeDemon
 
         private void ResolveReferences()
         {
+            // Boss 控制器跨多个任务逐步接入，保留运行时兜底查找以兼容测试场景。
             if (bootstrap == null)
             {
                 bootstrap = GetComponent<BattleBootstrap>();

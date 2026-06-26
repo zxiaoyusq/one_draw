@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-240 敕令测试，覆盖符势充能、封阵充能、敕令范围和神龛自动攻击。
     public sealed class Task240EdictTests
     {
         [Test]
@@ -40,6 +41,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void OpenRuneValidHitsGainForceOncePerSegmentCooldown()
         {
+            // 开放符线每次有效命中都会充能，但同一线段冷却内不会重复充能。
             var forceObject = new GameObject("RuneForce");
             var runtimeObject = new GameObject("OpenRuneRuntime");
             var context = CreateEnemyContext(Vector3.zero);
@@ -115,6 +117,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void OpenRuneEdictDetonatesOnlyEnemiesNearActiveSegments()
         {
+            // 开放符线敕令只引爆线段脉冲半径内的敌人印记。
             var runtimeObject = new GameObject("OpenRuneRuntime");
             var edictObject = new GameObject("Edict");
             var near = CreateEnemyContext(new Vector3(0f, 0.2f, 0f));
@@ -152,6 +155,7 @@ namespace OneStrokeDemon.Tests
         [Test]
         public void SealEdictDetonatesOnlyEnemiesInsideSeal()
         {
+            // 封阵敕令只影响位于封阵多边形内的敌人。
             var runtimeObject = new GameObject("OpenRuneRuntime");
             var edictObject = new GameObject("Edict");
             var inside = CreateEnemyContext(Vector3.zero);
@@ -230,6 +234,7 @@ namespace OneStrokeDemon.Tests
 
         private static EnemyTestContext CreateEnemyContext(Vector3 position)
         {
+            // 创建静止敌人上下文，方便精确断言敕令范围。
             var pathObject = new GameObject("Task240Path");
             var shrineObject = new GameObject("Task240Shrine");
             var enemyObject = new GameObject("Task240Enemy");
@@ -258,6 +263,7 @@ namespace OneStrokeDemon.Tests
 
         private sealed class EnemyTestContext
         {
+            // 统一持有敌人、生命和印记引用，并负责销毁测试对象。
             private readonly GameObject pathObject;
             private readonly GameObject shrineObject;
             private readonly GameObject enemyObject;

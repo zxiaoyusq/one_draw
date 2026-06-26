@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 法诀的静态展示数据，供第 3 波后的三选一面板读取名称和描述。
     [CreateAssetMenu(fileName = "BlessingDefinition", menuName = "One Stroke Demon/Blessing Definition")]
     public sealed class BlessingDefinition : ScriptableObject
     {

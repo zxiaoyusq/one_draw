@@ -1,5 +1,6 @@
 namespace OneStrokeDemon
 {
+    // 集中维护场景名和路径，避免按钮、测试、构建设置中出现散落字符串。
     public static class MvpSceneNames
     {
         public const string Boot = "Boot";

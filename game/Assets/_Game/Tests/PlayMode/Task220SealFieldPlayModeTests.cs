@@ -6,6 +6,7 @@ using UnityEngine.TestTools;
 
 namespace OneStrokeDemon.Tests
 {
+    // TASK-220 PlayMode 测试，验证真实场景封阵只影响阵内敌人。
     public sealed class Task220SealFieldPlayModeTests
     {
         [UnityTest]
@@ -33,6 +34,7 @@ namespace OneStrokeDemon.Tests
 
             var points = new[]
             {
+                // 闭合多边形点用于生成封阵，而不是开放符线段。
                 new Vector3(-1.2f, -1f, 0f),
                 new Vector3(1.2f, -1f, 0f),
                 new Vector3(1.4f, 0.2f, 0f),
@@ -59,6 +61,7 @@ namespace OneStrokeDemon.Tests
             var insideEnemy = pool.Get();
             insideEnemy.name = "Task220InsideEnemy";
             insideEnemy.Spawn(bootstrap.PaperDemonConfig, path, bootstrap.Shrine, pool);
+            // 停止移动后手动摆位，精确验证封阵内外判定。
             insideEnemy.transform.position = Vector3.zero;
             insideEnemy.Mover.Stop();
 

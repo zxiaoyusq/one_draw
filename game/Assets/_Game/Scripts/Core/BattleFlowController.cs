@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 namespace OneStrokeDemon
 {
+    // 负责完整单局闭环：暂停、静音、胜负结算、结果页、重开和评分统计。
     public sealed class BattleFlowController : MonoBehaviour
     {
         [SerializeField] private BattleBootstrap bootstrap;
@@ -52,6 +53,7 @@ namespace OneStrokeDemon
 
         public void RestartRun()
         {
+            // 重开必须先恢复全局时间，再清理 Boss、符线、符势和法诀，避免 Result 冻结残留到新局。
             RestoreTimeScale();
             resolved = false;
             IsPaused = false;
@@ -100,6 +102,7 @@ namespace OneStrokeDemon
 
         private void RegisterListeners()
         {
+            // UI 与状态事件只注册一次，避免重开后重复回调造成多次结算或多次重开。
             if (listenersRegistered)
             {
                 return;
@@ -208,6 +211,7 @@ namespace OneStrokeDemon
 
         private void HandleStrokeConfirmed(RuneStroke stroke)
         {
+            // 结算评分只记录确认后的剩余朱砂比例，不跨波累计具体长度。
             if (stroke == null || strokeInput == null || strokeInput.MaxLength <= 0f)
             {
                 return;
@@ -220,6 +224,7 @@ namespace OneStrokeDemon
 
         private void ObserveEdictMetrics()
         {
+            // 通过敕令计数变化采样最大命中数，避免每帧扫描战场对象。
             if (edictController == null || edictController.CastCount == observedCastCount)
             {
                 return;
@@ -241,6 +246,7 @@ namespace OneStrokeDemon
 
         private void ResolveGame(bool victory, string reason)
         {
+            // 胜负进入 Result 后冻结玩法时间，但保留 UI 可交互，等待玩家重开或回菜单。
             if (resolved)
             {
                 return;
@@ -270,6 +276,7 @@ namespace OneStrokeDemon
 
         private void SetPaused(bool paused)
         {
+            // 暂停既控制 Time.timeScale，也通知波次和 Boss，覆盖使用自定义 tick 的对象。
             if (resolved || IsPaused == paused)
             {
                 return;
@@ -306,6 +313,7 @@ namespace OneStrokeDemon
 
         private void BeginMetrics()
         {
+            // 每次新局重置评分采样，确保连续重开不会污染本局结算。
             runStartTime = Time.time;
             cinnabarRatioTotal = 0f;
             cinnabarSamples = 0;
@@ -315,6 +323,7 @@ namespace OneStrokeDemon
 
         private string GetFailureReason()
         {
+            // MVP 失败提示只给一个最可能原因，避免结果页出现过长教学文本。
             if (waveController != null && waveController.CurrentWaveNumber >= 4)
             {
                 return "Ironclad demons need marks before Edict.";
@@ -331,6 +340,7 @@ namespace OneStrokeDemon
 
         private void ResolveReferences()
         {
+            // 场景引用优先走 Inspector；测试场景和对象重建时再做运行时兜底查找。
             if (bootstrap == null)
             {
                 bootstrap = GetComponent<BattleBootstrap>();

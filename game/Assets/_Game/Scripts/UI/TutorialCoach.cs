@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace OneStrokeDemon
 {
+    // 新手提示控制器，根据战斗状态、符势和 Boss 阶段显示当前提示。
     public sealed class TutorialCoach : MonoBehaviour
     {
         [SerializeField] private GameObject panelRoot;
@@ -18,6 +19,7 @@ namespace OneStrokeDemon
 
         public void Bind(BattleBootstrap targetBootstrap)
         {
+            // 绑定战斗入口后立即按当前状态刷新提示，避免开局空白。
             bootstrap = targetBootstrap;
             ResolveReferences();
             ShowForState(bootstrap == null ? BattleState.Boot : bootstrap.StateMachine.Current);
@@ -105,6 +107,7 @@ namespace OneStrokeDemon
 
         private void HandleForceChanged(int current, int maximum)
         {
+            // 符势首次满值时只提示一次，避免战斗中反复覆盖其它提示。
             if (sawForceReady || maximum <= 0 || current < maximum)
             {
                 return;
@@ -116,6 +119,7 @@ namespace OneStrokeDemon
 
         private void ShowForState(BattleState state)
         {
+            // 教程文案直接跟随战斗状态切换，避免在主流程里散落提示逻辑。
             switch (state)
             {
                 case BattleState.WavePreview:

@@ -4,6 +4,7 @@ using UnityEngine;
 namespace OneStrokeDemon
 {
     [RequireComponent(typeof(AudioSource))]
+    // 开放符线运行时，负责把确认后的笔迹转换成可命中的符线或封阵。
     public sealed class OpenRuneRuntime : MonoBehaviour
     {
         private readonly List<RuneSegmentTrigger> activeSegments = new List<RuneSegmentTrigger>();
@@ -72,6 +73,7 @@ namespace OneStrokeDemon
 
         public void ApplyStroke(RuneStroke stroke)
         {
+            // 新笔迹会替换旧符线，避免场上同时存在多套玩家绘制结果。
             ClearSegments();
             ActiveStroke = stroke;
             SetRuneLineColor(Color.white);
@@ -85,6 +87,7 @@ namespace OneStrokeDemon
             LastSealValidation = StrokeValidator.ValidateSeal(stroke, sealCloseDistance, sealMinimumArea, sealMinimumPointCount);
             if (LastSealValidation.IsValid)
             {
+                // 合格闭合笔迹优先生成封阵，不再拆成开放符线段。
                 LastRejectedSealReason = SealValidationReason.None;
                 EnsureSealField();
                 var sealArea = LastSealValidation.Area;
@@ -100,6 +103,7 @@ namespace OneStrokeDemon
 
             if (LastSealValidation.IsClosedAttempt)
             {
+                // 玩家明显尝试闭合但未达标时保留失败原因，并用颜色提示。
                 LastRejectedSealReason = LastSealValidation.Reason;
                 ShowInvalidSealHint();
             }
@@ -112,6 +116,7 @@ namespace OneStrokeDemon
                 var end = stroke.Points[i];
                 if (Vector3.Distance(start, end) <= Mathf.Epsilon || HasDuplicateSegment(start, end))
                 {
+                    // 跳过零长度或近似重复线段，避免同一笔迹重复刷伤害。
                     continue;
                 }
 
@@ -137,6 +142,7 @@ namespace OneStrokeDemon
 
         public void ClearSegments()
         {
+            // 清理时回收线段对象，同时重置封阵、元素阵眼和验证状态。
             for (var i = activeSegments.Count - 1; i >= 0; i--)
             {
                 var segment = activeSegments[i];
@@ -218,6 +224,7 @@ namespace OneStrokeDemon
 
         public static bool AreSegmentsNearDuplicate(Vector3 aStart, Vector3 aEnd, Vector3 bStart, Vector3 bEnd, float tolerance)
         {
+            // 近似重复允许正向或反向匹配，也允许大段共线重叠。
             var a = (Vector2)aStart;
             var b = (Vector2)aEnd;
             var c = (Vector2)bStart;
@@ -323,6 +330,7 @@ namespace OneStrokeDemon
 
             if (inactiveSegments.Count > 0)
             {
+                // 线段触发器走本地池复用，降低频繁重绘时的对象创建成本。
                 return inactiveSegments.Pop();
             }
 
@@ -343,6 +351,7 @@ namespace OneStrokeDemon
 
         private void ActivateElementNodes(Vector3[] points)
         {
+            // 阵眼按场景顺序最多激活指定数量，形成本次符线的元素标记。
             EnsureElementNodes();
             ResetElementNodes();
 
@@ -388,6 +397,7 @@ namespace OneStrokeDemon
                 return;
             }
 
+            // 封阵运行体作为当前绘符对象的子节点创建，便于整套逻辑一起管理。
             var fieldTransform = transform.Find("SealFieldRuntime");
             var fieldObject = fieldTransform == null ? new GameObject("SealFieldRuntime") : fieldTransform.gameObject;
             fieldObject.transform.SetParent(transform, false);
@@ -430,6 +440,7 @@ namespace OneStrokeDemon
 
         private static AudioClip CreateHitClip()
         {
+            // MVP 临时命中音效由代码生成，后续可替换为正式音频资源。
             const int sampleRate = 22050;
             const float duration = 0.08f;
             var sampleCount = Mathf.CeilToInt(sampleRate * duration);
@@ -454,6 +465,7 @@ namespace OneStrokeDemon
 
         private void SetRuneLineColor(Color color)
         {
+            // 线条颜色只用于即时反馈，不改变符线命中规则。
             var lineRenderer = GetComponent<LineRenderer>();
             if (lineRenderer == null)
             {
