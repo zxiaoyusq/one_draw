@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: PaperDemonConfig
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.EnemyConfig
   archetype: 0
-  displayName: Paper Demon
+  displayName: "\u7EB8\u5080\u5996"
   maxHealth: 20
   moveSpeed: 4.5
   shrineDamage: 4
   openRuneDamageMultiplier: 1
+  canBeImmobilizedBySeal: 1
+  despawnOnReachShrine: 1
   bodyColor: {r: 0.95, g: 0.86, b: 0.66, a: 1}

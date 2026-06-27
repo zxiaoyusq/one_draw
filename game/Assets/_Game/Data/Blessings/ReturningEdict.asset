@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: ReturningEdict
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.BlessingDefinition
   blessingType: 20
-  displayName: Returning Edict
-  description: Open edict returns at 50%
+  displayName: "\u56DE\u950B\u6555"
+  description: "\u6555\u4EE4\u8109\u51B2\u5230\u7EC8\u70B9\u540E\u6298\u8FD4\u4E00\u6B21\uFF0C\u8FD4\u7A0B\u4F24\u5BB3
+    50%"

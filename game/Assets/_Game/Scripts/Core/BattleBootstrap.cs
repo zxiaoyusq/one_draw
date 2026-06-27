@@ -54,10 +54,44 @@ namespace OneStrokeDemon
             // 灰盒阶段用文本和日志直接暴露状态流，方便 MCP 与 PlayMode 测试定位问题。
             if (stateLabel != null)
             {
-                stateLabel.text = current.ToString();
+                stateLabel.text = GetStateText(current);
             }
 
             Debug.Log($"Battle state changed: {previous} -> {current}");
+        }
+
+        private static string GetStateText(BattleState state)
+        {
+            // 状态枚举保留英文用于日志和测试，屏幕显示转为中文。
+            switch (state)
+            {
+                case BattleState.Boot:
+                    return "启动";
+                case BattleState.Menu:
+                    return "菜单";
+                case BattleState.WavePreview:
+                    return "波次预告";
+                case BattleState.Drawing:
+                    return "画符";
+                case BattleState.WaveCombat:
+                    return "迎敌";
+                case BattleState.WaveResolved:
+                    return "清场";
+                case BattleState.BlessingChoice:
+                    return "选择法诀";
+                case BattleState.BossPhasePreview:
+                    return "Boss 换阶段";
+                case BattleState.BossCombat:
+                    return "Boss 战";
+                case BattleState.Victory:
+                    return "胜利";
+                case BattleState.Defeat:
+                    return "失败";
+                case BattleState.Result:
+                    return "结算";
+                default:
+                    return state.ToString();
+            }
         }
     }
 }

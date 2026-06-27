@@ -1,0 +1,44 @@
+﻿{
+    "success":  true,
+    "message":  "Test job status retrieved.",
+    "error":  null,
+    "data":  {
+                 "job_id":  "c83b6738123d4182b1a30088eb8a3794",
+                 "status":  "succeeded",
+                 "mode":  "PlayMode",
+                 "started_unix_ms":  1782543363535,
+                 "finished_unix_ms":  1782543386471,
+                 "last_update_unix_ms":  1782543386471,
+                 "progress":  {
+                                  "completed":  13,
+                                  "total":  13,
+                                  "current_test_full_name":  null,
+                                  "current_test_started_unix_ms":  1782543385836,
+                                  "last_finished_test_full_name":  "OneStrokeDemon.Tests.Task400LoopPlayModeTests.MainMenuStartAndMuteAreConnected",
+                                  "last_finished_unix_ms":  1782543386453,
+                                  "stuck_suspected":  false,
+                                  "editor_is_focused":  true,
+                                  "blocked_reason":  null,
+                                  "failures_so_far":  [
+
+                                                      ],
+                                  "failures_capped":  false
+                              },
+                 "error":  null,
+                 "result":  {
+                                "mode":  "PlayMode",
+                                "summary":  {
+                                                "total":  13,
+                                                "passed":  13,
+                                                "failed":  0,
+                                                "skipped":  0,
+                                                "durationSeconds":  21.1861376,
+                                                "resultState":  "Passed"
+                                            },
+                                "results":  [
+
+                                            ]
+                            }
+             },
+    "hint":  null
+}

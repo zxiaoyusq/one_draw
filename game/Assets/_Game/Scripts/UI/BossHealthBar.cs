@@ -73,9 +73,9 @@ namespace OneStrokeDemon
 
             if (phaseLabel != null)
             {
-                phaseLabel.text = $"Ink Nian {GetPhaseName(boss.CurrentPhase)} {damageable.CurrentHealth}/{damageable.MaxHealth}";
+                phaseLabel.text = $"吞墨年兽 {GetPhaseName(boss.CurrentPhase)} {damageable.CurrentHealth}/{damageable.MaxHealth}";
                 phaseLabel.textWrappingMode = TextWrappingModes.NoWrap;
-                phaseLabel.fontSize = boss.CurrentPhase == BossPhase.PhaseThreeRing ? 36f : 28f;
+                phaseLabel.fontSize = boss.CurrentPhase == BossPhase.PhaseThreeRing ? 30f : 28f;
                 phaseLabel.color = new Color(1f, 0.92f, 0.62f, 1f);
             }
         }
@@ -91,13 +91,13 @@ namespace OneStrokeDemon
             switch (phase)
             {
                 case BossPhase.PhaseOneCharge:
-                    return "P1";
+                    return "一阶·冲阵";
                 case BossPhase.PhaseTwoDevour:
-                    return "P2";
+                    return "二阶·吞符";
                 case BossPhase.PhaseThreeRing:
-                    return "P3 Close Seal";
+                    return "三阶·绕龛";
                 case BossPhase.Defeated:
-                    return "Defeated";
+                    return "已镇住";
                 default:
                     return "--";
             }

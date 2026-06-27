@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: SwiftWispConfig
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.EnemyConfig
   archetype: 10
-  displayName: Swift Wisp
+  displayName: "\u75BE\u884C\u9B3C\u706B"
   maxHealth: 10
   moveSpeed: 8.2
   shrineDamage: 4
   openRuneDamageMultiplier: 1
+  canBeImmobilizedBySeal: 1
+  despawnOnReachShrine: 1
   bodyColor: {r: 0.38, g: 0.95, b: 1, a: 1}

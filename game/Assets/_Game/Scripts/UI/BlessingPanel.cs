@@ -111,7 +111,7 @@ namespace OneStrokeDemon
             // 没有运行时配置时使用兜底文案，保证空场景测试也能显示。
             if (titleLabel != null)
             {
-                titleLabel.text = "Choose Blessing";
+                titleLabel.text = "选择法诀";
             }
 
             if (optionLabels == null)
@@ -174,13 +174,13 @@ namespace OneStrokeDemon
             switch (index)
             {
                 case 0:
-                    return "Cinnabar Fierce";
+                    return "朱砂烈";
                 case 1:
-                    return "Returning Edict";
+                    return "回锋敕";
                 case 2:
-                    return "Small Seal Art";
+                    return "小阵真诀";
                 default:
-                    return "Blessing";
+                    return "法诀";
             }
         }
     }

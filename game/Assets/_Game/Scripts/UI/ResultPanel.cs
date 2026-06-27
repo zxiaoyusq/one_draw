@@ -58,26 +58,26 @@ namespace OneStrokeDemon
         {
             // 展示时缓存本次结算结果，方便测试读取最终胜负和评级。
             LastWasVictory = victory;
-            LastReason = string.IsNullOrEmpty(reason) ? (victory ? "Boss sealed." : "Shrine fell.") : reason;
+            LastReason = string.IsNullOrEmpty(reason) ? (victory ? "已镇住年兽。" : "神龛失守。") : reason;
             LastRating = CalculateRating(victory, shrineHealth, shrineMaxHealth, elapsedSeconds);
 
             if (titleLabel != null)
             {
-                titleLabel.text = victory ? "Victory" : "Defeat";
+                titleLabel.text = victory ? "胜利" : "失败";
             }
 
             if (ratingLabel != null)
             {
-                ratingLabel.text = $"Rating {LastRating}";
+                ratingLabel.text = $"评级 {LastRating}";
             }
 
             if (summaryLabel != null)
             {
                 summaryLabel.text =
-                    $"Shrine {Mathf.Max(0, shrineHealth)}/{Mathf.Max(1, shrineMaxHealth)}\n" +
-                    $"Average Cinnabar {Mathf.Clamp01(averageCinnabarRatio):P0}\n" +
-                    $"Max Edict Targets {Mathf.Max(0, maxEdictTargets)}\n" +
-                    $"Time {Mathf.Max(0f, elapsedSeconds):0}s";
+                    $"神龛 {Mathf.Max(0, shrineHealth)}/{Mathf.Max(1, shrineMaxHealth)}\n" +
+                    $"平均剩余朱砂 {Mathf.Clamp01(averageCinnabarRatio):P0}\n" +
+                    $"单次敕令最多命中 {Mathf.Max(0, maxEdictTargets)}\n" +
+                    $"用时 {Mathf.Max(0f, elapsedSeconds):0} 秒";
             }
 
             if (reasonLabel != null)

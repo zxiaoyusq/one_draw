@@ -64,11 +64,11 @@ namespace OneStrokeDemon.Tests
                 var enemyLabel = FindHudText("HudEnemyCount");
                 var cinnabarLabel = FindHudText("HudCinnabar");
                 var forceLabel = FindHudText("HudForce");
-                Assert.That(waveLabel.text, Does.Contain("Wave 6/6"));
-                Assert.That(shrineLabel.text, Does.Contain("Shrine"));
-                Assert.That(enemyLabel.text, Does.Contain("Enemies 0"));
-                Assert.That(cinnabarLabel.text, Does.Contain("Cinnabar"));
-                Assert.That(forceLabel.text, Does.Contain("Force"));
+                Assert.That(waveLabel.text, Does.Contain("第 6/6 波"));
+                Assert.That(shrineLabel.text, Does.Contain("神龛"));
+                Assert.That(enemyLabel.text, Does.Contain("敌人 0"));
+                Assert.That(cinnabarLabel.text, Does.Contain("朱砂"));
+                Assert.That(forceLabel.text, Does.Contain("符势"));
             }
             finally
             {

@@ -97,7 +97,7 @@ namespace OneStrokeDemon.Tests
                 yield return WaitFor(() => bossController.Boss.CurrentPhase == BossPhase.PhaseThreeRing, 1f);
                 yield return WaitFor(() => !bossController.IsInPhasePreview && bootstrap.StateMachine.Current == BattleState.BossCombat, 3f);
                 Assert.That(bossController.Boss.Enemy.Mover.IsMoving, Is.True);
-                Assert.That(healthBar.CurrentLabelText, Does.Contain("Close Seal"));
+                Assert.That(healthBar.CurrentLabelText, Does.Contain("三阶·绕龛"));
                 Assert.That(bossController.IsSealPromptVisible, Is.True);
 
                 bossController.Boss.Enemy.Damageable.TakeDamage(1000);

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SmallSealArt
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.BlessingDefinition
   blessingType: 30
-  displayName: Small Seal Art
-  description: Small seals tick faster and hit harder
+  displayName: "\u5C0F\u9635\u771F\u8BC0"
+  description: "\u5C0F\u5C01\u9635\u53E0\u5370\u66F4\u5FEB\uFF0C\u6555\u4EE4\u4F24\u5BB3\u66F4\u9AD8"

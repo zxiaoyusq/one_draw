@@ -96,7 +96,7 @@ namespace OneStrokeDemon
                 && bossPhaseController.Boss != null
                 && bossPhaseController.Boss.CurrentPhase == BossPhase.PhaseThreeRing)
             {
-                ShowTip("Close a seal around the Boss");
+                ShowTip("尝试把年兽圈进封阵");
             }
         }
 
@@ -114,7 +114,7 @@ namespace OneStrokeDemon
             }
 
             sawForceReady = true;
-            ShowTip("Edict is ready");
+            ShowTip("敕令已就绪");
         }
 
         private void ShowForState(BattleState state)
@@ -123,22 +123,22 @@ namespace OneStrokeDemon
             switch (state)
             {
                 case BattleState.WavePreview:
-                    ShowTip("Watch the gates");
+                    ShowTip("观察妖门");
                     break;
                 case BattleState.Drawing:
-                    ShowTip("Draw one stroke across the road");
+                    ShowTip("一笔划过道路");
                     break;
                 case BattleState.WaveCombat:
-                    ShowTip("Use Edict when Force is full");
+                    ShowTip("符势满时点击“敕”");
                     break;
                 case BattleState.BlessingChoice:
-                    ShowTip("Choose one blessing");
+                    ShowTip("选择一个法诀");
                     break;
                 case BattleState.BossPhasePreview:
-                    ShowTip("Redraw for the Boss phase");
+                    ShowTip("Boss 阶段可重画");
                     break;
                 case BattleState.BossCombat:
-                    ShowTip("Mark the Boss, then cast Edict");
+                    ShowTip("给年兽叠印，再用敕令");
                     break;
                 case BattleState.Result:
                 case BattleState.Victory:

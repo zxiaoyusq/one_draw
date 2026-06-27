@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86c54f8fe9a2c3444979b7e28c61a191, type: 3}
   m_Name: MVP_Wave05
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.WaveConfig
-  displayName: Mixed Pressure
+  displayName: "\u6DF7\u5408\u538B\u5883"
   spawnSequences:
   - enemyConfig: {fileID: 11400000, guid: 445b5146f194c684aa3d580952824ca2, type: 2}
     count: 8

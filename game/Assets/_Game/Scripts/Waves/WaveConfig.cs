@@ -6,7 +6,7 @@ namespace OneStrokeDemon
     // 波次配置资源，按多个刷怪序列组合出一波敌人。
     public sealed class WaveConfig : ScriptableObject
     {
-        [SerializeField] private string displayName = "Wave";
+        [SerializeField] private string displayName = "波次";
         [SerializeField] private SpawnSequence[] spawnSequences = new SpawnSequence[0];
 
         public string DisplayName => displayName;

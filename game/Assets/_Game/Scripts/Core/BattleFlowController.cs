@@ -236,7 +236,7 @@ namespace OneStrokeDemon
 
         private void ResolveVictory()
         {
-            ResolveGame(true, "Boss sealed.");
+            ResolveGame(true, "已镇住年兽。");
         }
 
         private void ResolveDefeat(string reason)
@@ -326,10 +326,10 @@ namespace OneStrokeDemon
             // MVP 失败提示只给一个最可能原因，避免结果页出现过长教学文本。
             if (waveController != null && waveController.CurrentWaveNumber >= 4)
             {
-                return "Ironclad demons need marks before Edict.";
+                return "铁甲妖需要先叠印，再用敕令引爆。";
             }
 
-            return "Draw across roads earlier to protect the shrine.";
+            return "更早划过道路，守住神龛。";
         }
 
         private void LoadMainMenu()

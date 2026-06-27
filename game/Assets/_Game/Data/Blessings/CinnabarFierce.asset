@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: CinnabarFierce
   m_EditorClassIdentifier: OneStrokeDemon.Runtime::OneStrokeDemon.BlessingDefinition
   blessingType: 10
-  displayName: Cinnabar Fierce
-  description: Open rune damage +25%
+  displayName: "\u6731\u7802\u70C8"
+  description: "\u5F00\u653E\u7B26\u7EBF\u57FA\u7840\u4F24\u5BB3 +25%"

@@ -7,8 +7,8 @@ namespace OneStrokeDemon
     public sealed class BlessingDefinition : ScriptableObject
     {
         [SerializeField] private BlessingType blessingType = BlessingType.CinnabarFierce;
-        [SerializeField] private string displayName = "Blessing";
-        [SerializeField] private string description = "Effect";
+        [SerializeField] private string displayName = "法诀";
+        [SerializeField] private string description = "法诀效果";
 
         public BlessingType BlessingType => blessingType;
         public string DisplayName => displayName;

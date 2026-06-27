@@ -45,20 +45,20 @@ namespace OneStrokeDemon
 
             if (currentWave <= 0)
             {
-                waveLabel.text = "Wave --";
+                waveLabel.text = "波次 --";
                 return;
             }
 
             waveLabel.text = string.IsNullOrEmpty(waveName)
-                ? $"Wave {currentWave}/{totalWaves}"
-                : $"Wave {currentWave}/{totalWaves} {waveName}";
+                ? $"第 {currentWave}/{totalWaves} 波"
+                : $"第 {currentWave}/{totalWaves} 波 · {waveName}";
         }
 
         public void SetEnemyCount(int activeEnemies, int spawnedEnemies, int totalEnemies)
         {
             if (enemyCountLabel != null)
             {
-                enemyCountLabel.text = $"Enemies {activeEnemies} ({spawnedEnemies}/{totalEnemies})";
+                enemyCountLabel.text = $"敌人 {activeEnemies}（{spawnedEnemies}/{totalEnemies}）";
             }
         }
 
@@ -67,7 +67,7 @@ namespace OneStrokeDemon
             // MVP 阶段朱砂只显示长度占位，实际消耗规则由后续任务扩展。
             if (cinnabarLabel != null)
             {
-                cinnabarLabel.text = $"Cinnabar {cinnabarLength:0.#}";
+                cinnabarLabel.text = $"朱砂 {cinnabarLength:0.#}";
             }
 
             SetForce(force, 100);
@@ -77,7 +77,7 @@ namespace OneStrokeDemon
         {
             if (forceLabel != null)
             {
-                forceLabel.text = $"Force {Mathf.Max(0, current)}/{Mathf.Max(1, maximum)}";
+                forceLabel.text = $"符势 {Mathf.Max(0, current)}/{Mathf.Max(1, maximum)}";
             }
         }
 
@@ -90,7 +90,7 @@ namespace OneStrokeDemon
         {
             if (shrineHealthLabel != null)
             {
-                shrineHealthLabel.text = $"Shrine {current}/{maximum}";
+                shrineHealthLabel.text = $"神龛 {current}/{maximum}";
             }
         }
 

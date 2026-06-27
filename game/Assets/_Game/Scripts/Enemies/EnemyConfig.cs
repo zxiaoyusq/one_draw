@@ -7,7 +7,7 @@ namespace OneStrokeDemon
     public sealed class EnemyConfig : ScriptableObject
     {
         [SerializeField] private EnemyArchetype archetype = EnemyArchetype.PaperDemon;
-        [SerializeField] private string displayName = "Paper Demon";
+        [SerializeField] private string displayName = "纸傀妖";
         [SerializeField] private int maxHealth = 20;
         [SerializeField] private float moveSpeed = 4f;
         [SerializeField] private int shrineDamage = 5;

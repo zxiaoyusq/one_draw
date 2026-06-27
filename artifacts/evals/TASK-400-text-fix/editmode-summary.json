@@ -1,0 +1,44 @@
+﻿{
+    "success":  true,
+    "message":  "Test job status retrieved.",
+    "error":  null,
+    "data":  {
+                 "job_id":  "2a39a0f597c443f9be9f00f7edff3bd6",
+                 "status":  "succeeded",
+                 "mode":  "EditMode",
+                 "started_unix_ms":  1782543342950,
+                 "finished_unix_ms":  1782543349921,
+                 "last_update_unix_ms":  1782543349921,
+                 "progress":  {
+                                  "completed":  44,
+                                  "total":  44,
+                                  "current_test_full_name":  null,
+                                  "current_test_started_unix_ms":  1782543349633,
+                                  "last_finished_test_full_name":  "OneStrokeDemon.Tests.Task310BossTests.SealMarksBossButDoesNotImmobilize",
+                                  "last_finished_unix_ms":  1782543349635,
+                                  "stuck_suspected":  false,
+                                  "editor_is_focused":  true,
+                                  "blocked_reason":  null,
+                                  "failures_so_far":  [
+
+                                                      ],
+                                  "failures_capped":  false
+                              },
+                 "error":  null,
+                 "result":  {
+                                "mode":  "EditMode",
+                                "summary":  {
+                                                "total":  44,
+                                                "passed":  44,
+                                                "failed":  0,
+                                                "skipped":  0,
+                                                "durationSeconds":  1.6407597,
+                                                "resultState":  "Passed"
+                                            },
+                                "results":  [
+
+                                            ]
+                            }
+             },
+    "hint":  null
+}
