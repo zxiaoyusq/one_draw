@@ -24,6 +24,7 @@
 ## 最近工程改动
 
 - CONFIG-PIPELINE — 已按“代码写规则，配置写内容，运行时写状态”接入 MVP 配置管线：策划编辑 `config/excel/one_draw_config.xlsx`，通过 `tools/config_workbook.py` 导出 `game/Assets/_Game/Resources/Config/one_draw_config.json`，运行时由 `GameplayConfigService` 校验并覆盖现有敌人、波次、刷怪、法诀、战斗平衡和 Boss 参数；证据位于 `artifacts/evals/CONFIG-PIPELINE/`。
+- CONFIG-SCHEMA — 已新增 `docs/CONFIG_SCHEMA.md` 和 `config/excel/one_draw_config_fields.csv` 说明每个配置字段含义；导出工具模板会生成 `FieldDoc` sheet，并新增 `update-field-doc` 命令用于在 Excel 关闭后把字段说明写回工作簿。当前 `one_draw_config.xlsx` 被 Excel/其他进程锁定，本次未强行写入该 sheet；证据位于 `artifacts/evals/CONFIG-SCHEMA/`。
 
 ## 当前风险
 
@@ -49,6 +50,7 @@
 ## 会话交接模板
 
 最新补充：CONFIG-PIPELINE 已完成 Excel 源表、导出工具、运行时 JSON、`GameplayConfigService`、配置覆盖入口和 EditMode 校验测试；验证结果为配置专项 3/3、全量 EditMode 47/47、全量 PlayMode 13/13 通过；证据位于 `artifacts/evals/CONFIG-PIPELINE/`。
+配置补充：CONFIG-SCHEMA 已完成字段说明文档、字段 CSV、配置变更规则和工具模板 `FieldDoc` sheet 支持；若需把字段说明写入正式 xlsx，先关闭 Excel，再运行 `python tools\config_workbook.py update-field-doc config\excel\one_draw_config.xlsx`。
 
 ```text
 日期：2026-06-27

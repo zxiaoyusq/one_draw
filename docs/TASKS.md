@@ -2,6 +2,8 @@
 
 状态只允许：`BLOCKED`、`READY`、`IN_PROGRESS`、`REVIEW`、`DONE`。
 
+全局规则：任何任务如果新增或修改可策划调整的数值、文案或内容列表，必须同步更新配置表、导出 JSON、`docs/CONFIG_SCHEMA.md`、运行时配置数据类、校验逻辑和相关测试；不得只把内容写死在 C#、MonoBehaviour Inspector 或场景兜底值里。
+
 ## 任务总览
 
 | ID | 任务 | 依赖 | 状态 |

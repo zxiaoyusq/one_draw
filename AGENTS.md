@@ -23,6 +23,7 @@
 - 游戏代码放在 `game/Assets/_Game/`；第三方资源不得混入 `_Game`。
 - 使用 assembly definitions 分隔 Runtime、Editor、EditMode Tests 和 PlayMode Tests。
 - 配置数据优先使用 ScriptableObject；禁止把完整波次、敌人数值和关卡数据散落硬编码在 MonoBehaviour 中。
+- 后续涉及配置相关的新增代码或代码更改时，必须以配置表表达可策划调整的内容：同步更新 `config/excel/one_draw_config.xlsx` 或其模板、导出的 JSON、`docs/CONFIG_SCHEMA.md`、运行时数据类、校验逻辑和测试；不得把数值、文案、敌人/波次/掉落等内容列表直接写死在代码里。
 - MVP 不引入依赖注入框架、热更新框架、网络框架、行为树插件或商业 Tween 插件。
 - 使用对象池管理敌人、弹道和频繁 VFX；热路径避免每帧 LINQ 和可避免的 GC 分配。
 - UI 使用 uGUI + TextMeshPro；UI Toolkit 暂不用于运行时 MVP。
