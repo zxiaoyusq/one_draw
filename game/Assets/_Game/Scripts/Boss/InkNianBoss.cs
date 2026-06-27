@@ -14,6 +14,8 @@ namespace OneStrokeDemon
         [SerializeField] private WaypointPath phaseTwoPath;
         [SerializeField] private WaypointPath phaseThreeRingPath;
         [SerializeField] private float phaseOneSwitchSeconds = 2.5f;
+        [SerializeField] private float phaseTwoHealthRatio = 0.65f;
+        [SerializeField] private float phaseThreeHealthRatio = 0.3f;
 
         private int chargePathIndex;
         private float nextPathSwitchTime;
@@ -38,6 +40,29 @@ namespace OneStrokeDemon
             chargePaths = p1Paths ?? Array.Empty<WaypointPath>();
             phaseTwoPath = p2Path;
             phaseThreeRingPath = p3Path;
+        }
+
+        public void ApplyConfig(GameplayConfigDatabase database)
+        {
+            // Boss 本体血量和移动来自敌人表，换路节奏与阶段阈值来自 BossConfig。
+            if (database == null)
+            {
+                return;
+            }
+
+            EnsureReferences();
+            var bossRow = database.boss;
+            if (bossRow != null)
+            {
+                phaseOneSwitchSeconds = Mathf.Max(0.1f, bossRow.phaseOneSwitchSeconds);
+                phaseTwoHealthRatio = Mathf.Clamp01(bossRow.phaseTwoHealthRatio);
+                phaseThreeHealthRatio = Mathf.Clamp01(bossRow.phaseThreeHealthRatio);
+            }
+
+            if (bossConfig != null && bossRow != null)
+            {
+                bossConfig.ApplyConfig(database.FindEnemy(bossRow.bossId));
+            }
         }
 
         public void BeginEncounter()
@@ -171,14 +196,14 @@ namespace OneStrokeDemon
 
         private void EvaluatePhaseThresholds()
         {
-            // 阶段阈值来自设计规格：65% 进入 P2，30% 进入 P3。
-            if (CurrentPhase == BossPhase.PhaseOneCharge && HealthRatio <= 0.65f)
+            // 阶段阈值由 BossConfig 控制，便于策划调节 P2/P3 压力点。
+            if (CurrentPhase == BossPhase.PhaseOneCharge && HealthRatio <= phaseTwoHealthRatio)
             {
                 EnterPhase(BossPhase.PhaseTwoDevour, false);
                 return;
             }
 
-            if (CurrentPhase == BossPhase.PhaseTwoDevour && HealthRatio <= 0.3f)
+            if (CurrentPhase == BossPhase.PhaseTwoDevour && HealthRatio <= phaseThreeHealthRatio)
             {
                 EnterPhase(BossPhase.PhaseThreeRing, false);
             }

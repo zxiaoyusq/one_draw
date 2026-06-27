@@ -51,6 +51,34 @@ namespace OneStrokeDemon
         public int ActiveElementNodeCount { get; private set; }
         public bool HasFireWindCombo => (ActiveElements & RuneElementFlags.Fire) != 0 && (ActiveElements & RuneElementFlags.Wind) != 0;
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 符线、封阵、阵眼数值来自配置表，笔迹和线段池仍是运行时状态。
+            if (config == null)
+            {
+                return;
+            }
+
+            maxActivatedElementNodes = Mathf.Max(0, config.maxActivatedElementNodes);
+            baseDamage = Mathf.Max(0, config.openRuneBaseDamage);
+            openHitForceGain = Mathf.Max(0, config.openHitForceGain);
+            segmentCooldownSeconds = Mathf.Max(0f, config.segmentCooldownSeconds);
+            slowSpeedMultiplier = Mathf.Max(0f, config.openSlowMultiplier);
+            slowSeconds = Mathf.Max(0f, config.openSlowSeconds);
+            duplicateTolerance = Mathf.Max(0f, config.duplicateTolerance);
+            sealCloseDistance = Mathf.Max(0.01f, config.sealCloseDistance);
+            sealMinimumArea = Mathf.Max(0.01f, config.sealMinimumArea);
+            sealMinimumPointCount = Mathf.Max(3, config.sealMinimumPointCount);
+            sealMarkTickSeconds = Mathf.Max(0.05f, config.sealMarkTickSeconds);
+            sealSlowSpeedMultiplier = Mathf.Max(0f, config.sealSlowMultiplier);
+            sealImmobilizeMarkThreshold = Mathf.Max(1, config.sealImmobilizeMarks);
+            sealImmobilizeSeconds = Mathf.Max(0f, config.sealImmobilizeSeconds);
+            fireDamagePerSecond = Mathf.Max(0f, config.fireDamagePerSecond);
+            fireBurnSeconds = Mathf.Max(0f, config.fireBurnSeconds);
+            windKnockbackDistance = Mathf.Max(0f, config.windKnockbackDistance);
+            windCooldownSeconds = Mathf.Max(0f, config.windCooldownSeconds);
+        }
+
         public void SetRuneForceController(RuneForceController controller)
         {
             runeForce = controller;

@@ -20,6 +20,18 @@ namespace OneStrokeDemon
         public EnemyController LastTarget { get; private set; }
         public int LastDamage { get; private set; }
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 神龛补攻频率和伤害是平衡表内容，攻击计数等仍是运行时状态。
+            if (config == null)
+            {
+                return;
+            }
+
+            intervalSeconds = Mathf.Max(0.05f, config.shrineAttackInterval);
+            damage = Mathf.Max(0, config.shrineAttackDamage);
+        }
+
         public void Configure(WaveController waves, Transform origin)
         {
             waveController = waves;

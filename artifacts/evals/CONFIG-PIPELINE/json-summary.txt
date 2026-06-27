@@ -1,0 +1,7 @@
+configVersion: 2026.06.27.001
+stage: 1001 旧镇妖司
+enemies: 4
+waves: 6
+spawns: 15
+blessings: 3
+wave6_total: 26

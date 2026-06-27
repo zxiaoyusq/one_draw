@@ -39,6 +39,21 @@ namespace OneStrokeDemon
         public int PreviewPositionCount => lineRenderer == null ? 0 : lineRenderer.positionCount;
         public float MaxLength => maxLength;
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 输入采样参数由配置控制；重建 sampler 让长度上限立即生效。
+            if (config == null)
+            {
+                return;
+            }
+
+            maxLength = Mathf.Max(0.01f, config.strokeMaxLength);
+            minSampleDistance = Mathf.Max(0.01f, config.strokeMinSampleDistance);
+            simplifyTolerance = Mathf.Max(0f, config.strokeSimplifyTolerance);
+            maxSimplifiedPoints = Mathf.Max(2, config.strokeMaxSimplifiedPoints);
+            sampler = new StrokeSampler(minSampleDistance, maxLength);
+        }
+
         public bool BeginStrokeAtScreen(Vector2 screenPosition, bool isOverUi = false)
         {
             // 起笔必须满足战斗状态、UI 遮挡和可绘制区域约束。

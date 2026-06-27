@@ -22,6 +22,8 @@ namespace OneStrokeDemon
         [SerializeField] private float cinnabarLength = 14f;
 
         private readonly List<EnemyController> activeEnemies = new List<EnemyController>();
+        private readonly List<SpawnConfigRecord> spawnConfigBuffer = new List<SpawnConfigRecord>();
+        private readonly List<EnemyConfig> enemyConfigBuffer = new List<EnemyConfig>();
         private ObjectPool<EnemyController> enemyPool;
         private BattleStateMachine stateMachine;
         private Coroutine runCoroutine;
@@ -110,6 +112,28 @@ namespace OneStrokeDemon
             {
                 blessingPanel = bootstrap.BlessingPanel != null ? bootstrap.BlessingPanel : FindAnyObjectByType<BlessingPanel>(FindObjectsInactive.Include);
             }
+        }
+
+        public void ApplyConfig(GameplayConfigDatabase database)
+        {
+            // 波次控制器只保留场景引用和运行状态，具体敌人、刷怪和节奏数值由 JSON 配置覆盖。
+            if (database == null)
+            {
+                return;
+            }
+
+            var balance = database.battleBalance;
+            if (balance != null)
+            {
+                blessingAfterWaveNumber = Mathf.Max(1, balance.blessingAfterWaveNumber);
+                previewSeconds = Mathf.Max(0f, balance.wavePreviewSeconds);
+                drawingSeconds = Mathf.Max(0f, balance.drawingSeconds);
+                resolvedSeconds = Mathf.Max(0f, balance.resolvedSeconds);
+                cinnabarLength = Mathf.Max(0.01f, balance.cinnabarLength);
+            }
+
+            ApplyEnemyConfigRows(database);
+            ApplyWaveConfigRows(database);
         }
 
         public void BeginRun()
@@ -233,6 +257,100 @@ namespace OneStrokeDemon
             DrawingEnabled = false;
             SpawningEnabled = false;
             UpdateHud();
+        }
+
+        private void ApplyEnemyConfigRows(GameplayConfigDatabase database)
+        {
+            // 收集场景当前持有的 EnemyConfig 资产，再用 archetype 匹配表格行覆盖数值。
+            enemyConfigBuffer.Clear();
+            CollectEnemyConfig(defaultEnemyConfig);
+            if (waves != null)
+            {
+                for (var waveIndex = 0; waveIndex < waves.Length; waveIndex++)
+                {
+                    var wave = waves[waveIndex];
+                    if (wave == null || wave.SpawnSequences == null)
+                    {
+                        continue;
+                    }
+
+                    for (var sequenceIndex = 0; sequenceIndex < wave.SpawnSequences.Length; sequenceIndex++)
+                    {
+                        var sequence = wave.SpawnSequences[sequenceIndex];
+                        if (sequence != null)
+                        {
+                            CollectEnemyConfig(sequence.EnemyConfig);
+                        }
+                    }
+                }
+            }
+
+            for (var i = 0; i < enemyConfigBuffer.Count; i++)
+            {
+                var config = enemyConfigBuffer[i];
+                if (config != null)
+                {
+                    config.ApplyConfig(database.FindEnemy(config.Archetype));
+                }
+            }
+        }
+
+        private void ApplyWaveConfigRows(GameplayConfigDatabase database)
+        {
+            if (waves == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < waves.Length; i++)
+            {
+                var wave = waves[i];
+                var row = database.FindWaveByIndex(i + 1);
+                if (wave == null || row == null)
+                {
+                    continue;
+                }
+
+                var spawnCount = database.CopySpawns(row.spawnGroup, spawnConfigBuffer);
+                var sequences = new SpawnSequence[spawnCount];
+                for (var sequenceIndex = 0; sequenceIndex < spawnCount; sequenceIndex++)
+                {
+                    var spawnRow = spawnConfigBuffer[sequenceIndex];
+                    var sequence = new SpawnSequence();
+                    sequence.ApplyConfig(FindEnemyConfigForSpawn(database, spawnRow.enemyId), spawnRow);
+                    sequences[sequenceIndex] = sequence;
+                }
+
+                wave.ApplyConfig(row, sequences);
+            }
+        }
+
+        private EnemyConfig FindEnemyConfigForSpawn(GameplayConfigDatabase database, int enemyId)
+        {
+            var row = database.FindEnemy(enemyId);
+            if (row != null && row.TryGetArchetype(out var archetype))
+            {
+                for (var i = 0; i < enemyConfigBuffer.Count; i++)
+                {
+                    var config = enemyConfigBuffer[i];
+                    if (config != null && config.Archetype == archetype)
+                    {
+                        return config;
+                    }
+                }
+            }
+
+            return defaultEnemyConfig;
+        }
+
+        private void CollectEnemyConfig(EnemyConfig config)
+        {
+            if (config == null || enemyConfigBuffer.Contains(config))
+            {
+                return;
+            }
+
+            enemyConfigBuffer.Add(config);
         }
 
         private IEnumerator SpawnCurrentWave()

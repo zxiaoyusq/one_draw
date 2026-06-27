@@ -25,5 +25,23 @@ namespace OneStrokeDemon
         public bool CanBeImmobilizedBySeal => canBeImmobilizedBySeal;
         public bool DespawnOnReachShrine => despawnOnReachShrine;
         public Color BodyColor => bodyColor;
+
+        public void ApplyConfig(EnemyConfigRecord row)
+        {
+            // ScriptableObject 保留 Unity 引用身份，数值内容由 JSON 配置覆盖。
+            if (row == null || !row.TryGetArchetype(out var parsed) || parsed != archetype)
+            {
+                return;
+            }
+
+            displayName = string.IsNullOrWhiteSpace(row.name) ? displayName : row.name;
+            maxHealth = Mathf.Max(1, row.maxHealth);
+            moveSpeed = Mathf.Max(0.01f, row.moveSpeed);
+            shrineDamage = Mathf.Max(0, row.shrineDamage);
+            openRuneDamageMultiplier = Mathf.Max(0f, row.openRuneDamageMultiplier);
+            canBeImmobilizedBySeal = row.canBeImmobilizedBySeal;
+            despawnOnReachShrine = row.despawnOnReachShrine;
+            bodyColor = row.GetBodyColor(bodyColor);
+        }
     }
 }

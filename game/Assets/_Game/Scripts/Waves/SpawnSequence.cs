@@ -16,5 +16,19 @@ namespace OneStrokeDemon
         public int Count => Mathf.Max(0, count);
         public float IntervalSeconds => Mathf.Max(0f, intervalSeconds);
         public int PathIndex => Mathf.Max(0, pathIndex);
+
+        public void ApplyConfig(EnemyConfig config, SpawnConfigRecord row)
+        {
+            // 刷怪序列保留运行时对象，内容由 SpawnConfig 行覆盖。
+            if (row == null)
+            {
+                return;
+            }
+
+            enemyConfig = config;
+            count = Mathf.Max(0, row.count);
+            intervalSeconds = Mathf.Max(0f, row.interval);
+            pathIndex = Mathf.Max(0, row.pathIndex);
+        }
     }
 }

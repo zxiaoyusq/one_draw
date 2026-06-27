@@ -17,10 +17,12 @@
 /
 ├── AGENTS.md
 ├── .codex/config.toml
+├── config/
 ├── docs/
 ├── prompts/
 ├── artifacts/evals/
 ├── ArtSource/
+├── tools/
 └── game/
     ├── Assets/
     │   └── _Game/
@@ -96,7 +98,15 @@ Scripts/
 
 ## 5. 数据资产
 
-使用 ScriptableObject：
+设计原则：代码写规则，配置写内容，运行时写状态。MVP 使用策划 Excel 源表导出 JSON，运行时由 `GameplayConfigService` 统一加载和校验；详见 `docs/CONFIG_PIPELINE.md`。
+
+当前源表与导出文件：
+
+- `config/excel/one_draw_config.xlsx`：策划可编辑源表。
+- `tools/config_workbook.py`：Excel 到 JSON 导出与校验工具。
+- `game/Assets/_Game/Resources/Config/one_draw_config.json`：运行时加载的配置快照。
+
+ScriptableObject 保留为 Unity 引用载体和兜底配置：
 
 - `EnemyConfig`：生命、速度、神龛伤害、抗性、视觉 Prefab。
 - `WaveConfig`：SpawnSequence 列表、路径、间隔、波次提示。
@@ -104,7 +114,7 @@ Scripts/
 - `RuneBalanceConfig`：符线、封阵、印记、敕令和阵眼数值。
 - `BlessingDefinition`：名称、说明、图标、运行时效果枚举。
 
-不在 MonoBehaviour Inspector 中复制大量平衡数据。
+不在 MonoBehaviour Inspector 中复制大量平衡数据；敌人、波次、刷怪、法诀、战斗平衡和 Boss 阶段参数以 JSON 覆盖现有运行时对象。
 
 ## 6. 笔画几何
 

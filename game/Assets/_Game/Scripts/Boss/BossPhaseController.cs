@@ -40,6 +40,30 @@ namespace OneStrokeDemon
         public bool IsSealPromptVisible => sealPrompt != null && sealPrompt.activeSelf;
         public InkNianBoss Boss => boss;
 
+        public void ApplyConfig(GameplayConfigDatabase database)
+        {
+            // Boss 编排参数来自 BossConfig，召唤用纸傀配置继续复用敌人表。
+            if (database == null)
+            {
+                return;
+            }
+
+            ResolveReferences();
+            var bossRow = database.boss;
+            if (bossRow != null)
+            {
+                phasePreviewSeconds = Mathf.Max(0f, bossRow.phasePreviewSeconds);
+                phaseTwoDisableIntervalSeconds = Mathf.Max(0.1f, bossRow.phaseTwoDisableIntervalSeconds);
+                phaseTwoDisableSeconds = Mathf.Max(0.1f, bossRow.phaseTwoDisableSeconds);
+                phaseTwoSummonIntervalSeconds = Mathf.Max(0.1f, bossRow.phaseTwoSummonIntervalSeconds);
+            }
+
+            if (paperDemonConfig != null)
+            {
+                paperDemonConfig.ApplyConfig(database.FindEnemy(paperDemonConfig.Archetype));
+            }
+        }
+
         public void BeginEncounter()
         {
             // 普通 6 波结束后只允许启动一次 Boss 遭遇，避免重复订阅阶段事件。

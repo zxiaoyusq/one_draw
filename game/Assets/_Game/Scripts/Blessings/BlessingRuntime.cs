@@ -26,6 +26,58 @@ namespace OneStrokeDemon
             definitions = blessingDefinitions ?? Array.Empty<BlessingDefinition>();
         }
 
+        public void ApplyConfig(GameplayConfigDatabase database)
+        {
+            // 法诀运行数值来自配置表；缺字段时保留 Inspector 兜底值。
+            if (database == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < definitions.Length; i++)
+            {
+                if (definitions[i] == null)
+                {
+                    continue;
+                }
+
+                definitions[i].ApplyConfig(database.FindBlessing(definitions[i].BlessingType));
+            }
+
+            var fierce = database.FindBlessing(BlessingType.CinnabarFierce);
+            if (fierce != null && fierce.openDamageMultiplier > 0f)
+            {
+                cinnabarFierceDamageMultiplier = fierce.openDamageMultiplier;
+            }
+
+            var returning = database.FindBlessing(BlessingType.ReturningEdict);
+            if (returning != null && returning.returnDamageMultiplier > 0f)
+            {
+                returningEdictDamageMultiplier = returning.returnDamageMultiplier;
+            }
+
+            var smallSeal = database.FindBlessing(BlessingType.SmallSealArt);
+            if (smallSeal == null)
+            {
+                return;
+            }
+
+            if (smallSeal.smallSealAreaThreshold > 0f)
+            {
+                smallSealAreaThreshold = smallSeal.smallSealAreaThreshold;
+            }
+
+            if (smallSeal.smallSealMarkTickMultiplier > 0f)
+            {
+                smallSealMarkTickMultiplier = smallSeal.smallSealMarkTickMultiplier;
+            }
+
+            if (smallSeal.smallSealEdictDamageMultiplier > 0f)
+            {
+                smallSealEdictDamageMultiplier = smallSeal.smallSealEdictDamageMultiplier;
+            }
+        }
+
         public bool SelectBlessing(BlessingType blessingType)
         {
             // MVP 只允许第 3 波后选择一次法诀，后续重复点击不会覆盖已有选择。

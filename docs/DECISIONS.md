@@ -38,6 +38,15 @@
 - 影响：仓库会暂时包含第三方 SDK 源码和一处可审计补丁；后续若官方发布兼容版本，应移除 embedded package 并回到官方 Git dependency。
 - 日期：2026-06-25
 
+## D-007 — MVP 配置采用 Excel 导出 JSON
+
+- 状态：ACCEPTED
+- 背景：当前敌人、波次、法诀、战斗平衡和 Boss 数值已经成形，需要让策划按表格维护内容，避免继续把平衡数值散落在 MonoBehaviour Inspector 或代码中。
+- 选择：使用 `config/excel/one_draw_config.xlsx` 作为策划源表，通过 `tools/config_workbook.py` 导出到 `Assets/_Game/Resources/Config/one_draw_config.json`，运行时由 `GameplayConfigService` 加载、校验并覆盖现有 ScriptableObject/组件数值。
+- 替代方案：直接在 ScriptableObject 中维护；或引入第三方 Excel/配置框架。前者不利于批量策划填表和版本审查，后者会扩大 MVP 依赖面。
+- 影响：MVP 保留 ScriptableObject 作为 Unity 引用载体和兜底值；JSON 是运行时内容快照。后续如需要远端配置或二进制协议，可在 `GameplayConfigService` 后替换数据源，不改核心玩法规则。
+- 日期：2026-06-27
+
 ## 新决策模板
 
 ```text

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:44:06Z" duration="21.6415841">
+  <test-suite type="TestSuite" id="1104" name="one_draw" fullname="one_draw" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:44:06Z" duration="21.641584" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1098" name="OneStrokeDemon.Tests.PlayMode.dll" fullname="D:/dev/game/one_draw/game/Library/ScriptAssemblies/OneStrokeDemon.Tests.PlayMode.dll" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:44:06Z" duration="21.638744" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29448" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1099" name="OneStrokeDemon" fullname="OneStrokeDemon" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:44:06Z" duration="21.635801" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1100" name="Tests" fullname="OneStrokeDemon.Tests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:44:06Z" duration="21.633468" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1074" name="MainMenuNavigationTests" fullname="OneStrokeDemon.Tests.MainMenuNavigationTests" classname="OneStrokeDemon.Tests.MainMenuNavigationTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:43:45Z" duration="0.731377" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1075" name="StartButtonLoadsBattleScene" fullname="OneStrokeDemon.Tests.MainMenuNavigationTests.StartButtonLoadsBattleScene" methodname="StartButtonLoadsBattleScene" classname="OneStrokeDemon.Tests.MainMenuNavigationTests" runstate="Runnable" seed="1267202340" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:43:45Z" duration="0.728798" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1076" name="Task110EnemyMovementPlayModeTests" fullname="OneStrokeDemon.Tests.Task110EnemyMovementPlayModeTests" classname="OneStrokeDemon.Tests.Task110EnemyMovementPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:45Z" end-time="2026-06-27 12:43:48Z" duration="2.831590" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1077" name="TwentyPaperDemonsReachShrineAndReturnToPool" fullname="OneStrokeDemon.Tests.Task110EnemyMovementPlayModeTests.TwentyPaperDemonsReachShrineAndReturnToPool" methodname="TwentyPaperDemonsReachShrineAndReturnToPool" classname="OneStrokeDemon.Tests.Task110EnemyMovementPlayModeTests" runstate="Runnable" seed="815135731" result="Passed" start-time="2026-06-27 12:43:46Z" end-time="2026-06-27 12:43:48Z" duration="2.760949" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1078" name="Task120WaveControllerPlayModeTests" fullname="OneStrokeDemon.Tests.Task120WaveControllerPlayModeTests" classname="OneStrokeDemon.Tests.Task120WaveControllerPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:48Z" end-time="2026-06-27 12:43:57Z" duration="8.527929" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1079" name="ConfiguredWavesResolveOnceAndRestartCleanly" fullname="OneStrokeDemon.Tests.Task120WaveControllerPlayModeTests.ConfiguredWavesResolveOnceAndRestartCleanly" methodname="ConfiguredWavesResolveOnceAndRestartCleanly" classname="OneStrokeDemon.Tests.Task120WaveControllerPlayModeTests" runstate="Runnable" seed="59655314" result="Passed" start-time="2026-06-27 12:43:48Z" end-time="2026-06-27 12:43:57Z" duration="8.523482" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> BlessingChoice
+Battle state changed: BlessingChoice -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> BlessingChoice
+Battle state changed: BlessingChoice -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1080" name="Task200StrokeInputPlayModeTests" fullname="OneStrokeDemon.Tests.Task200StrokeInputPlayModeTests" classname="OneStrokeDemon.Tests.Task200StrokeInputPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:57Z" end-time="2026-06-27 12:43:57Z" duration="0.310795" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <output><![CDATA[Battle state changed: WaveResolved -> BossPhasePreview
+]]></output>
+            <test-case id="1081" name="StrokeInputHandlesDrawingLimitsUiAndRedraw" fullname="OneStrokeDemon.Tests.Task200StrokeInputPlayModeTests.StrokeInputHandlesDrawingLimitsUiAndRedraw" methodname="StrokeInputHandlesDrawingLimitsUiAndRedraw" classname="OneStrokeDemon.Tests.Task200StrokeInputPlayModeTests" runstate="Runnable" seed="194096682" result="Passed" start-time="2026-06-27 12:43:57Z" end-time="2026-06-27 12:43:57Z" duration="0.301871" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1082" name="Task210OpenRunePlayModeTests" fullname="OneStrokeDemon.Tests.Task210OpenRunePlayModeTests" classname="OneStrokeDemon.Tests.Task210OpenRunePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:57Z" end-time="2026-06-27 12:43:58Z" duration="0.950333" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1083" name="OpenRuneSegmentsDamageMarkAndSlowEnemyInBattleScene" fullname="OneStrokeDemon.Tests.Task210OpenRunePlayModeTests.OpenRuneSegmentsDamageMarkAndSlowEnemyInBattleScene" methodname="OpenRuneSegmentsDamageMarkAndSlowEnemyInBattleScene" classname="OneStrokeDemon.Tests.Task210OpenRunePlayModeTests" runstate="Runnable" seed="414569257" result="Passed" start-time="2026-06-27 12:43:57Z" end-time="2026-06-27 12:43:58Z" duration="0.945191" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1084" name="Task220SealFieldPlayModeTests" fullname="OneStrokeDemon.Tests.Task220SealFieldPlayModeTests" classname="OneStrokeDemon.Tests.Task220SealFieldPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:43:58Z" end-time="2026-06-27 12:44:01Z" duration="3.351988" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="SealFieldMarksSlowsAndImmobilizesOnlyInsideEnemies" fullname="OneStrokeDemon.Tests.Task220SealFieldPlayModeTests.SealFieldMarksSlowsAndImmobilizesOnlyInsideEnemies" methodname="SealFieldMarksSlowsAndImmobilizesOnlyInsideEnemies" classname="OneStrokeDemon.Tests.Task220SealFieldPlayModeTests" runstate="Runnable" seed="533892070" result="Passed" start-time="2026-06-27 12:43:58Z" end-time="2026-06-27 12:44:01Z" duration="3.348623" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1086" name="Task230ElementNodePlayModeTests" fullname="OneStrokeDemon.Tests.Task230ElementNodePlayModeTests" classname="OneStrokeDemon.Tests.Task230ElementNodePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:44:01Z" end-time="2026-06-27 12:44:02Z" duration="0.685916" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1087" name="FireAndWindNodesModifyOpenRuneHitInBattleScene" fullname="OneStrokeDemon.Tests.Task230ElementNodePlayModeTests.FireAndWindNodesModifyOpenRuneHitInBattleScene" methodname="FireAndWindNodesModifyOpenRuneHitInBattleScene" classname="OneStrokeDemon.Tests.Task230ElementNodePlayModeTests" runstate="Runnable" seed="340714079" result="Passed" start-time="2026-06-27 12:44:01Z" end-time="2026-06-27 12:44:02Z" duration="0.682805" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1088" name="Task240EdictPlayModeTests" fullname="OneStrokeDemon.Tests.Task240EdictPlayModeTests" classname="OneStrokeDemon.Tests.Task240EdictPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:44:02Z" end-time="2026-06-27 12:44:02Z" duration="0.343625" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1089" name="BattleSceneSupportsRuneForceEdictAndShrineAutoAttack" fullname="OneStrokeDemon.Tests.Task240EdictPlayModeTests.BattleSceneSupportsRuneForceEdictAndShrineAutoAttack" methodname="BattleSceneSupportsRuneForceEdictAndShrineAutoAttack" classname="OneStrokeDemon.Tests.Task240EdictPlayModeTests" runstate="Runnable" seed="633503458" result="Passed" start-time="2026-06-27 12:44:02Z" end-time="2026-06-27 12:44:02Z" duration="0.340681" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1090" name="Task300BlessingWavePlayModeTests" fullname="OneStrokeDemon.Tests.Task300BlessingWavePlayModeTests" classname="OneStrokeDemon.Tests.Task300BlessingWavePlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:44:02Z" end-time="2026-06-27 12:44:04Z" duration="1.817778" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1091" name="BattleSceneOffersBlessingAfterThirdWaveAndContinues" fullname="OneStrokeDemon.Tests.Task300BlessingWavePlayModeTests.BattleSceneOffersBlessingAfterThirdWaveAndContinues" methodname="BattleSceneOffersBlessingAfterThirdWaveAndContinues" classname="OneStrokeDemon.Tests.Task300BlessingWavePlayModeTests" runstate="Runnable" seed="1392289108" result="Passed" start-time="2026-06-27 12:44:02Z" end-time="2026-06-27 12:44:04Z" duration="1.813411" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> WavePreview
+Battle state changed: WavePreview -> Drawing
+Battle state changed: Drawing -> WaveCombat
+Battle state changed: WaveCombat -> WaveResolved
+Battle state changed: WaveResolved -> BlessingChoice
+Battle state changed: BlessingChoice -> WavePreview
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1092" name="Task310BossPlayModeTests" fullname="OneStrokeDemon.Tests.Task310BossPlayModeTests" classname="OneStrokeDemon.Tests.Task310BossPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-06-27 12:44:04Z" end-time="2026-06-27 12:44:05Z" duration="0.798351" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1093" name="BattleSceneRunsBossPhasesDisableLineAndSummons" fullname="OneStrokeDemon.Tests.Task310BossPlayModeTests.BattleSceneRunsBossPhasesDisableLineAndSummons" methodname="BattleSceneRunsBossPhasesDisableLineAndSummons" classname="OneStrokeDemon.Tests.Task310BossPlayModeTests" runstate="Runnable" seed="1976940824" result="Passed" start-time="2026-06-27 12:44:04Z" end-time="2026-06-27 12:44:05Z" duration="0.794884" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+Battle state changed: WavePreview -> BossPhasePreview
+Battle state changed: BossPhasePreview -> BossCombat
+Battle state changed: BossCombat -> BossPhasePreview
+Battle state changed: BossPhasePreview -> BossCombat
+Battle state changed: BossCombat -> BossPhasePreview
+Battle state changed: BossPhasePreview -> BossCombat
+Battle state changed: BossCombat -> Victory
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1094" name="Task400LoopPlayModeTests" fullname="OneStrokeDemon.Tests.Task400LoopPlayModeTests" classname="OneStrokeDemon.Tests.Task400LoopPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-06-27 12:44:05Z" end-time="2026-06-27 12:44:06Z" duration="1.280728" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1097" name="BattleSceneDefeatResultAndThreeRestartsDoNotLeakState" fullname="OneStrokeDemon.Tests.Task400LoopPlayModeTests.BattleSceneDefeatResultAndThreeRestartsDoNotLeakState" methodname="BattleSceneDefeatResultAndThreeRestartsDoNotLeakState" classname="OneStrokeDemon.Tests.Task400LoopPlayModeTests" runstate="Runnable" seed="1850465548" result="Passed" start-time="2026-06-27 12:44:05Z" end-time="2026-06-27 12:44:05Z" duration="0.365657" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+Battle state changed: WavePreview -> Defeat
+Battle state changed: Defeat -> Result
+Battle state changed: Result -> WavePreview
+Battle state changed: WavePreview -> Defeat
+Battle state changed: Defeat -> Result
+Battle state changed: Result -> WavePreview
+Battle state changed: WavePreview -> Defeat
+Battle state changed: Defeat -> Result
+Battle state changed: Result -> WavePreview
+]]></output>
+            </test-case>
+            <test-case id="1096" name="BattleSceneShowsTutorialSupportsPauseMuteVictoryAndRestart" fullname="OneStrokeDemon.Tests.Task400LoopPlayModeTests.BattleSceneShowsTutorialSupportsPauseMuteVictoryAndRestart" methodname="BattleSceneShowsTutorialSupportsPauseMuteVictoryAndRestart" classname="OneStrokeDemon.Tests.Task400LoopPlayModeTests" runstate="Runnable" seed="1257653402" result="Passed" start-time="2026-06-27 12:44:05Z" end-time="2026-06-27 12:44:06Z" duration="0.331577" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+Battle state changed: WavePreview -> BossPhasePreview
+Battle state changed: BossPhasePreview -> Victory
+Battle state changed: Victory -> Result
+Battle state changed: Result -> WavePreview
+]]></output>
+            </test-case>
+            <test-case id="1095" name="MainMenuStartAndMuteAreConnected" fullname="OneStrokeDemon.Tests.Task400LoopPlayModeTests.MainMenuStartAndMuteAreConnected" methodname="MainMenuStartAndMuteAreConnected" classname="OneStrokeDemon.Tests.Task400LoopPlayModeTests" runstate="Runnable" seed="1793159505" result="Passed" start-time="2026-06-27 12:44:06Z" end-time="2026-06-27 12:44:06Z" duration="0.580388" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Battle state changed: Boot -> WavePreview
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/54662/AppData/LocalLow/DefaultCompany/one_draw\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

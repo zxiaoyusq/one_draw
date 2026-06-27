@@ -1,0 +1,297 @@
+{
+  "configVersion": "2026.06.27.001",
+  "minClientVersion": "0.1.0",
+  "stage": {
+    "id": 1001,
+    "name": "旧镇妖司"
+  },
+  "battleBalance": {
+    "blessingAfterWaveNumber": 3,
+    "wavePreviewSeconds": 0.25,
+    "drawingSeconds": 0.15,
+    "resolvedSeconds": 0.2,
+    "cinnabarLength": 14,
+    "shrineMaxHealth": 100,
+    "maxRuneForce": 100,
+    "strokeMaxLength": 14,
+    "strokeMinSampleDistance": 0.1,
+    "strokeSimplifyTolerance": 0.04,
+    "strokeMaxSimplifiedPoints": 64,
+    "maxActivatedElementNodes": 2,
+    "openRuneBaseDamage": 10,
+    "openHitForceGain": 8,
+    "segmentCooldownSeconds": 0.35,
+    "openSlowMultiplier": 0.8,
+    "openSlowSeconds": 0.8,
+    "duplicateTolerance": 0.12,
+    "sealCloseDistance": 0.5,
+    "sealMinimumArea": 1.0,
+    "sealMinimumPointCount": 5,
+    "sealMarkTickSeconds": 1.0,
+    "sealSlowMultiplier": 0.75,
+    "sealImmobilizeMarks": 3,
+    "sealImmobilizeSeconds": 0.5,
+    "fireDamagePerSecond": 3.0,
+    "fireBurnSeconds": 2.0,
+    "windKnockbackDistance": 0.5,
+    "windCooldownSeconds": 1.0,
+    "edictBaseDamage": 15,
+    "edictDamagePerMark": 8,
+    "edictPulseRadius": 0.55,
+    "shrineAttackInterval": 0.7,
+    "shrineAttackDamage": 5
+  },
+  "boss": {
+    "bossId": 9001,
+    "phasePreviewSeconds": 0.6,
+    "phaseOneSwitchSeconds": 2.5,
+    "phaseTwoDisableIntervalSeconds": 2.5,
+    "phaseTwoDisableSeconds": 4.0,
+    "phaseTwoSummonIntervalSeconds": 4.0,
+    "phaseTwoHealthRatio": 0.65,
+    "phaseThreeHealthRatio": 0.3
+  },
+  "enemies": [
+    {
+      "id": 1001,
+      "key": "paper_demon",
+      "archetype": "PaperDemon",
+      "name": "纸傀妖",
+      "maxHealth": 20,
+      "moveSpeed": 4.5,
+      "shrineDamage": 4,
+      "openRuneDamageMultiplier": 1.0,
+      "canBeImmobilizedBySeal": true,
+      "despawnOnReachShrine": true,
+      "bodyColor": "#F2DBA8"
+    },
+    {
+      "id": 1002,
+      "key": "swift_wisp",
+      "archetype": "SwiftWisp",
+      "name": "疾行鬼火",
+      "maxHealth": 10,
+      "moveSpeed": 8.2,
+      "shrineDamage": 4,
+      "openRuneDamageMultiplier": 1.0,
+      "canBeImmobilizedBySeal": true,
+      "despawnOnReachShrine": true,
+      "bodyColor": "#61F2FF"
+    },
+    {
+      "id": 1003,
+      "key": "ironclad_demon",
+      "archetype": "IroncladDemon",
+      "name": "铁甲妖",
+      "maxHealth": 55,
+      "moveSpeed": 2.2,
+      "shrineDamage": 10,
+      "openRuneDamageMultiplier": 0.45,
+      "canBeImmobilizedBySeal": true,
+      "despawnOnReachShrine": true,
+      "bodyColor": "#9EA3AD"
+    },
+    {
+      "id": 9001,
+      "key": "ink_nian_boss",
+      "archetype": "InkNianBoss",
+      "name": "吞墨年兽",
+      "maxHealth": 300,
+      "moveSpeed": 5.5,
+      "shrineDamage": 12,
+      "openRuneDamageMultiplier": 1.0,
+      "canBeImmobilizedBySeal": false,
+      "despawnOnReachShrine": false,
+      "bodyColor": "#730D14"
+    }
+  ],
+  "waves": [
+    {
+      "id": 100101,
+      "stageId": 1001,
+      "waveIndex": 1,
+      "name": "左路纸傀",
+      "spawnGroup": 7001,
+      "clearRequired": true
+    },
+    {
+      "id": 100102,
+      "stageId": 1001,
+      "waveIndex": 2,
+      "name": "双路纸傀",
+      "spawnGroup": 7002,
+      "clearRequired": true
+    },
+    {
+      "id": 100103,
+      "stageId": 1001,
+      "waveIndex": 3,
+      "name": "火眼疾行",
+      "spawnGroup": 7003,
+      "clearRequired": true
+    },
+    {
+      "id": 100104,
+      "stageId": 1001,
+      "waveIndex": 4,
+      "name": "风眼铁甲",
+      "spawnGroup": 7004,
+      "clearRequired": true
+    },
+    {
+      "id": 100105,
+      "stageId": 1001,
+      "waveIndex": 5,
+      "name": "混合压境",
+      "spawnGroup": 7005,
+      "clearRequired": true
+    },
+    {
+      "id": 100106,
+      "stageId": 1001,
+      "waveIndex": 6,
+      "name": "双门急袭",
+      "spawnGroup": 7006,
+      "clearRequired": true
+    }
+  ],
+  "spawns": [
+    {
+      "spawnGroup": 7001,
+      "enemyId": 1001,
+      "count": 8,
+      "interval": 0.08,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7002,
+      "enemyId": 1001,
+      "count": 7,
+      "interval": 0.08,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7002,
+      "enemyId": 1001,
+      "count": 7,
+      "interval": 0.08,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7003,
+      "enemyId": 1002,
+      "count": 5,
+      "interval": 0.06,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7003,
+      "enemyId": 1002,
+      "count": 5,
+      "interval": 0.06,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7003,
+      "enemyId": 1001,
+      "count": 6,
+      "interval": 0.08,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7004,
+      "enemyId": 1003,
+      "count": 2,
+      "interval": 0.12,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7004,
+      "enemyId": 1003,
+      "count": 2,
+      "interval": 0.12,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7004,
+      "enemyId": 1001,
+      "count": 8,
+      "interval": 0.08,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7005,
+      "enemyId": 1001,
+      "count": 8,
+      "interval": 0.06,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7005,
+      "enemyId": 1002,
+      "count": 6,
+      "interval": 0.05,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7005,
+      "enemyId": 1003,
+      "count": 6,
+      "interval": 0.1,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7006,
+      "enemyId": 1001,
+      "count": 10,
+      "interval": 0.05,
+      "pathIndex": 0
+    },
+    {
+      "spawnGroup": 7006,
+      "enemyId": 1002,
+      "count": 8,
+      "interval": 0.05,
+      "pathIndex": 1
+    },
+    {
+      "spawnGroup": 7006,
+      "enemyId": 1003,
+      "count": 8,
+      "interval": 0.08,
+      "pathIndex": 1
+    }
+  ],
+  "blessings": [
+    {
+      "type": "CinnabarFierce",
+      "name": "朱砂烈",
+      "description": "开放符线基础伤害 +25%",
+      "openDamageMultiplier": 1.25,
+      "returnDamageMultiplier": "",
+      "smallSealAreaThreshold": "",
+      "smallSealMarkTickMultiplier": "",
+      "smallSealEdictDamageMultiplier": ""
+    },
+    {
+      "type": "ReturningEdict",
+      "name": "回锋敕",
+      "description": "敕令脉冲到终点后折返一次，返程伤害 50%",
+      "openDamageMultiplier": "",
+      "returnDamageMultiplier": 0.5,
+      "smallSealAreaThreshold": "",
+      "smallSealMarkTickMultiplier": "",
+      "smallSealEdictDamageMultiplier": ""
+    },
+    {
+      "type": "SmallSealArt",
+      "name": "小阵真诀",
+      "description": "小封阵叠印更快，敕令伤害更高",
+      "openDamageMultiplier": "",
+      "returnDamageMultiplier": "",
+      "smallSealAreaThreshold": 2.5,
+      "smallSealMarkTickMultiplier": 0.6,
+      "smallSealEdictDamageMultiplier": 1.4
+    }
+  ]
+}

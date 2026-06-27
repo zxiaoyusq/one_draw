@@ -14,6 +14,18 @@ namespace OneStrokeDemon
         public int CurrentHealth { get; private set; }
         public int DamageEvents { get; private set; }
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 神龛基础生命属于静态数值，运行时当前血量仍由 CurrentHealth 单独记录。
+            if (config == null)
+            {
+                return;
+            }
+
+            maxHealth = Mathf.Max(1, config.shrineMaxHealth);
+            ResetHealth();
+        }
+
         public void ResetHealth()
         {
             // 每局开始重置生命和受击计数，确保战斗流程读取到干净状态。

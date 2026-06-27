@@ -37,10 +37,12 @@ namespace OneStrokeDemon
             if (waveController != null)
             {
                 waveController.Initialize(this);
+                ApplyGameplayConfig();
                 waveController.BeginRun();
                 return;
             }
 
+            ApplyGameplayConfig();
             StateMachine.TryEnter(BattleState.WavePreview);
         }
 
@@ -58,6 +60,28 @@ namespace OneStrokeDemon
             }
 
             Debug.Log($"Battle state changed: {previous} -> {current}");
+        }
+
+        private void ApplyGameplayConfig()
+        {
+            // 启动时统一注入导出的表格配置；缺失或校验失败时保留场景内兜底配置。
+            var database = GameplayConfigService.Database;
+            if (database == null)
+            {
+                return;
+            }
+
+            var balance = database.battleBalance;
+            waveController?.ApplyConfig(database);
+            shrine?.ApplyConfig(balance);
+            blessingRuntime?.ApplyConfig(database);
+            FindAnyObjectByType<StrokeInputController>()?.ApplyConfig(balance);
+            FindAnyObjectByType<OpenRuneRuntime>()?.ApplyConfig(balance);
+            FindAnyObjectByType<RuneForceController>()?.ApplyConfig(balance);
+            FindAnyObjectByType<EdictController>()?.ApplyConfig(balance);
+            FindAnyObjectByType<ShrineAutoAttack>()?.ApplyConfig(balance);
+            FindAnyObjectByType<BossPhaseController>(FindObjectsInactive.Include)?.ApplyConfig(database);
+            FindAnyObjectByType<InkNianBoss>(FindObjectsInactive.Include)?.ApplyConfig(database);
         }
 
         private static string GetStateText(BattleState state)

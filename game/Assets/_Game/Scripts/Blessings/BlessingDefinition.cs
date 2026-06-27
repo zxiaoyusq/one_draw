@@ -13,5 +13,17 @@ namespace OneStrokeDemon
         public BlessingType BlessingType => blessingType;
         public string DisplayName => displayName;
         public string Description => description;
+
+        public void ApplyConfig(BlessingConfigRecord row)
+        {
+            // 法诀资产用于绑定按钮顺序，展示文案由配置表覆盖。
+            if (row == null || !row.TryGetType(out var parsed) || parsed != blessingType)
+            {
+                return;
+            }
+
+            displayName = string.IsNullOrWhiteSpace(row.name) ? displayName : row.name;
+            description = string.IsNullOrWhiteSpace(row.description) ? description : row.description;
+        }
     }
 }

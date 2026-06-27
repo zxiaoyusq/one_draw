@@ -31,6 +31,19 @@ namespace OneStrokeDemon
         public bool LastCastUsedFireWindCombo { get; private set; }
         public Vector3 LastFireWindComboCenter { get; private set; }
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 敕令基础伤害、印记伤害和脉冲半径来自平衡配置。
+            if (config == null)
+            {
+                return;
+            }
+
+            baseDamage = Mathf.Max(0, config.edictBaseDamage);
+            damagePerMark = Mathf.Max(0, config.edictDamagePerMark);
+            openPulseRadius = Mathf.Max(0.01f, config.edictPulseRadius);
+        }
+
         public void Configure(RuneForceController force, OpenRuneRuntime runtime, WaveController waves)
         {
             runeForce = force;

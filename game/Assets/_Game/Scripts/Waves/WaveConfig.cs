@@ -29,5 +29,17 @@ namespace OneStrokeDemon
                 return total;
             }
         }
+
+        public void ApplyConfig(WaveConfigRecord row, SpawnSequence[] sequences)
+        {
+            // WaveConfig 只保留 Unity 资产身份，波次名和刷怪内容来自 JSON。
+            if (row == null)
+            {
+                return;
+            }
+
+            displayName = string.IsNullOrWhiteSpace(row.name) ? displayName : row.name;
+            spawnSequences = sequences ?? new SpawnSequence[0];
+        }
     }
 }

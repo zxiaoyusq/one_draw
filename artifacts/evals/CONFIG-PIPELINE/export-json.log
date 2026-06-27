@@ -1,0 +1,3 @@
+﻿command: python tools/config_workbook.py export-json config/excel/one_draw_config.xlsx game/Assets/_Game/Resources/Config/one_draw_config.json
+result: PASS
+output: <no stdout/stderr>

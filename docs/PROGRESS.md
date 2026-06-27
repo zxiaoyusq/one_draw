@@ -21,6 +21,10 @@
 - TASK-310 — 吞墨年兽三阶段 Boss
 - TASK-400 — 教程、结算、重开和完整闭环
 
+## 最近工程改动
+
+- CONFIG-PIPELINE — 已按“代码写规则，配置写内容，运行时写状态”接入 MVP 配置管线：策划编辑 `config/excel/one_draw_config.xlsx`，通过 `tools/config_workbook.py` 导出 `game/Assets/_Game/Resources/Config/one_draw_config.json`，运行时由 `GameplayConfigService` 校验并覆盖现有敌人、波次、刷怪、法诀、战斗平衡和 Boss 参数；证据位于 `artifacts/evals/CONFIG-PIPELINE/`。
+
 ## 当前风险
 
 - TASK-020 结论为 KNOWN ISSUE：Unity 内微信转换已完成，但未在微信开发者工具或手机上验证。
@@ -35,6 +39,7 @@
 ## 最近修复
 
 - BUG-0004 — 已修正 MainMenu/Battle_MVP 可见 TMP 文本、运行时 HUD/教程/结算文案和 MVP 数据显示名的中英混杂与中文缺字问题；新增 `NotoSansSC SDF` TMP 动态字体，证据位于 `artifacts/evals/TASK-400-text-fix/`。
+- CONFIG-PIPELINE — 新增 Excel 到 JSON 导出工具、运行时配置服务和配置校验测试；全量 EditMode 47/47、全量 PlayMode 13/13 通过。
 
 ## 下一步
 
@@ -42,6 +47,8 @@
 - 微信开发者工具和真机验证保留为 TASK-020 的人工后续步骤；不得把未运行的设备结果当作 PASS。
 
 ## 会话交接模板
+
+最新补充：CONFIG-PIPELINE 已完成 Excel 源表、导出工具、运行时 JSON、`GameplayConfigService`、配置覆盖入口和 EditMode 校验测试；验证结果为配置专项 3/3、全量 EditMode 47/47、全量 PlayMode 13/13 通过；证据位于 `artifacts/evals/CONFIG-PIPELINE/`。
 
 ```text
 日期：2026-06-27

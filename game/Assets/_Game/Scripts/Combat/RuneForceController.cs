@@ -15,6 +15,19 @@ namespace OneStrokeDemon
         public int MaxForce => Mathf.Max(1, maxForce);
         public bool IsReady => CurrentForce >= MaxForce;
 
+        public void ApplyConfig(BattleBalanceConfig config)
+        {
+            // 符势上限由配置表控制，当前符势作为运行时状态重置到合法区间。
+            if (config == null)
+            {
+                return;
+            }
+
+            maxForce = Mathf.Max(1, config.maxRuneForce);
+            CurrentForce = Mathf.Clamp(CurrentForce, 0, MaxForce);
+            PublishForceChanged();
+        }
+
         public void BindHud(BattleHud battleHud)
         {
             hud = battleHud;
