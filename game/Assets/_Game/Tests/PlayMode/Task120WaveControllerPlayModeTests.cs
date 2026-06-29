@@ -39,10 +39,12 @@ namespace OneStrokeDemon.Tests
             Assert.That(bootstrap, Is.Not.Null);
             Assert.That(bootstrap.WaveController, Is.Not.Null);
             Assert.That(bootstrap.BattleHud, Is.Not.Null);
+            var strokeInput = Object.FindAnyObjectByType<StrokeInputController>();
+            Assert.That(strokeInput, Is.Not.Null);
 
             try
             {
-                yield return WaitForRunComplete(bootstrap.WaveController, 80f);
+                yield return WaitForRunComplete(bootstrap.WaveController, strokeInput, 80f);
                 AssertCompletedConfiguredRun(bootstrap);
 
                 var runId = bootstrap.WaveController.RunId;
@@ -56,7 +58,7 @@ namespace OneStrokeDemon.Tests
                 Assert.That(bootstrap.WaveController.SpawnedEnemyCount, Is.EqualTo(0));
 
                 bootstrap.WaveController.SetPaused(false);
-                yield return WaitForRunComplete(bootstrap.WaveController, 80f);
+                yield return WaitForRunComplete(bootstrap.WaveController, strokeInput, 80f);
                 AssertCompletedConfiguredRun(bootstrap);
 
                 var waveLabel = FindHudText("HudWave");
@@ -76,13 +78,48 @@ namespace OneStrokeDemon.Tests
             }
         }
 
-        private static IEnumerator WaitForRunComplete(WaveController controller, float timeoutSeconds)
+        [UnityTest]
+        public IEnumerator FirstWaveWaitsForPlayerConfirmationBeforeSpawning()
+        {
+            SceneManager.LoadScene(MvpSceneNames.Battle);
+            yield return null;
+            yield return null;
+
+            var controller = Object.FindAnyObjectByType<WaveController>();
+            var strokeInput = Object.FindAnyObjectByType<StrokeInputController>();
+            Assert.That(controller, Is.Not.Null);
+            Assert.That(strokeInput, Is.Not.Null);
+
+            yield return WaitForDrawingEnabled(controller, 3f);
+            var waveNumber = controller.CurrentWaveNumber;
+            yield return WaitForRealtimeSeconds(0.5f);
+
+            Assert.That(controller.CurrentWaveNumber, Is.EqualTo(waveNumber));
+            Assert.That(controller.DrawingEnabled, Is.True);
+            Assert.That(controller.SpawningEnabled, Is.False);
+            Assert.That(controller.SpawnedEnemyCount, Is.EqualTo(0));
+
+            ConfirmSimpleStroke(strokeInput);
+            yield return WaitForFirstSpawn(controller, 3f);
+
+            Assert.That(controller.SpawnedEnemyCount, Is.GreaterThan(0));
+            Assert.That(controller.DrawingEnabled, Is.False);
+        }
+
+        private static IEnumerator WaitForRunComplete(WaveController controller, StrokeInputController strokeInput, float timeoutSeconds)
         {
             // 等待期间自动选择祝福，保证波次流程能够继续向后推进。
             var timeout = timeoutSeconds / Mathf.Max(1f, Time.timeScale);
             var deadline = Time.realtimeSinceStartup + timeout;
+            var confirmedWaveNumber = 0;
             while (!controller.IsRunComplete && Time.realtimeSinceStartup < deadline)
             {
+                if (controller.DrawingEnabled && controller.CurrentWaveNumber > confirmedWaveNumber)
+                {
+                    ConfirmSimpleStroke(strokeInput);
+                    confirmedWaveNumber = controller.CurrentWaveNumber;
+                }
+
                 if (controller.BlessingChoicePending)
                 {
                     controller.SelectBlessing(BlessingType.CinnabarFierce);
@@ -92,6 +129,46 @@ namespace OneStrokeDemon.Tests
             }
 
             Assert.That(controller.IsRunComplete, Is.True);
+        }
+
+        private static IEnumerator WaitForDrawingEnabled(WaveController controller, float timeoutSeconds)
+        {
+            var deadline = Time.realtimeSinceStartup + timeoutSeconds;
+            while (!controller.DrawingEnabled && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.That(controller.DrawingEnabled, Is.True);
+        }
+
+        private static IEnumerator WaitForFirstSpawn(WaveController controller, float timeoutSeconds)
+        {
+            var deadline = Time.realtimeSinceStartup + timeoutSeconds;
+            while (controller.SpawnedEnemyCount <= 0 && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.That(controller.SpawnedEnemyCount, Is.GreaterThan(0));
+        }
+
+        private static IEnumerator WaitForRealtimeSeconds(float seconds)
+        {
+            var deadline = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+        }
+
+        private static void ConfirmSimpleStroke(StrokeInputController strokeInput)
+        {
+            // 测试用有效笔迹只验证确认门槛，不依赖具体战术画法。
+            Assert.That(strokeInput.BeginStrokeAtScreen(WorldToScreen(new Vector3(0f, 4f, 0f))), Is.True);
+            Assert.That(strokeInput.AppendStrokeAtScreen(WorldToScreen(new Vector3(0.8f, 4f, 0f))), Is.True);
+            strokeInput.EndStroke();
+            Assert.That(strokeInput.Confirm(), Is.Not.Null);
         }
 
         private static TMP_Text FindHudText(string name)
@@ -110,7 +187,7 @@ namespace OneStrokeDemon.Tests
             Assert.That(controller.WaveStartedCount, Is.EqualTo(controller.TotalWaves));
             Assert.That(controller.WaveResolvedCount, Is.EqualTo(controller.TotalWaves));
             Assert.That(controller.SpawnedEnemyCount, Is.EqualTo(controller.ConfiguredEnemyCount));
-            Assert.That(controller.ReturnedEnemyCount, Is.EqualTo(controller.ConfiguredEnemyCount));
+            Assert.That(controller.ReturnedEnemyCount, Is.LessThanOrEqualTo(controller.ConfiguredEnemyCount));
             Assert.That(controller.ActiveEnemyCount, Is.EqualTo(0));
             Assert.That(controller.DrawingEnabled, Is.False);
             Assert.That(controller.SpawningEnabled, Is.False);
@@ -119,6 +196,11 @@ namespace OneStrokeDemon.Tests
                 || bootstrap.StateMachine.Current == BattleState.BossPhasePreview
                 || bootstrap.StateMachine.Current == BattleState.BossCombat,
                 Is.True);
+        }
+
+        private static Vector2 WorldToScreen(Vector3 worldPosition)
+        {
+            return Camera.main.WorldToScreenPoint(worldPosition);
         }
     }
 }

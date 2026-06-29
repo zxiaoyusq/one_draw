@@ -56,8 +56,8 @@ namespace OneStrokeDemon
 
         public bool BeginStrokeAtScreen(Vector2 screenPosition, bool isOverUi = false)
         {
-            // 起笔必须满足战斗状态、UI 遮挡和可绘制区域约束。
-            if (!CanDraw() || !IsScreenPositionDrawable(screenPosition, isOverUi))
+            // 起笔必须满足战斗状态、未确认、UI 遮挡和可绘制区域约束。
+            if (IsConfirmed || !CanDraw() || !IsScreenPositionDrawable(screenPosition, isOverUi))
             {
                 return false;
             }

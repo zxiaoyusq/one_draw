@@ -35,7 +35,7 @@ BattleBalance,stageId,int,True,当前配置对应的关卡 ID。,当前 MVP 只�
 BattleBalance,stageName,string,True,关卡显示名。,当前为旧镇妖司。
 BattleBalance,blessingAfterWaveNumber,int,True,第几波结束后弹出法诀三选一。,当前为 3。
 BattleBalance,wavePreviewSeconds,float,True,进入每波前的预告时长，单位秒。,>= 0。
-BattleBalance,drawingSeconds,float,True,普通波次自动绘制窗口时长，单位秒。,>= 0；当前测试节奏很短。
+BattleBalance,drawingSeconds,float,True,普通波次进入画符阶段后的最短停留时长，单位秒；到时后仍必须等待玩家点击确认才出怪。,>= 0；设为 0 表示确认后可立刻出怪。
 BattleBalance,resolvedSeconds,float,True,波次清场后的结算等待时长，单位秒。,>= 0。
 BattleBalance,cinnabarLength,float,True,HUD 显示的朱砂长度占位值。,> 0。
 BattleBalance,shrineMaxHealth,int,True,神龛最大生命值。,> 0。

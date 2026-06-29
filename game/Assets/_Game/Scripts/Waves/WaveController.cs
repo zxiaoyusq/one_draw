@@ -13,6 +13,7 @@ namespace OneStrokeDemon
         [SerializeField] private WaypointPath[] enemyPaths = new WaypointPath[0];
         [SerializeField] private ShrineController shrine;
         [SerializeField] private BattleHud hud;
+        [SerializeField] private StrokeInputController strokeInput;
         [SerializeField] private BlessingRuntime blessingRuntime;
         [SerializeField] private BlessingPanel blessingPanel;
         [SerializeField] private int blessingAfterWaveNumber = 3;
@@ -32,6 +33,8 @@ namespace OneStrokeDemon
         private int currentWaveTotalEnemies;
         private int spawnedInCurrentWave;
         private bool blessingOffered;
+        private bool strokeConfirmedForCurrentWave;
+        private bool strokeInputListenerRegistered;
 
         public int RunId { get; private set; }
         public bool IsPaused { get; private set; }
@@ -103,6 +106,8 @@ namespace OneStrokeDemon
                 hud = bootstrap.BattleHud;
             }
 
+            ResolveStrokeInputReference();
+
             if (blessingRuntime == null)
             {
                 blessingRuntime = bootstrap.BlessingRuntime != null ? bootstrap.BlessingRuntime : FindAnyObjectByType<BlessingRuntime>();
@@ -153,6 +158,7 @@ namespace OneStrokeDemon
             currentWaveTotalEnemies = 0;
             spawnedInCurrentWave = 0;
             blessingOffered = false;
+            strokeConfirmedForCurrentWave = false;
             if (blessingRuntime != null)
             {
                 blessingRuntime.ResetSelection();
@@ -231,8 +237,9 @@ namespace OneStrokeDemon
                 EnterState(BattleState.WavePreview, false, false);
                 yield return WaitForSecondsOrPaused(previewSeconds);
 
-                EnterState(BattleState.Drawing, true, false);
+                BeginDrawingPhase();
                 yield return WaitForSecondsOrPaused(drawingSeconds);
+                yield return WaitForStrokeConfirmation();
 
                 EnterState(BattleState.WaveCombat, false, true);
                 yield return SpawnCurrentWave();
@@ -438,6 +445,86 @@ namespace OneStrokeDemon
             UpdateHud();
         }
 
+        private void BeginDrawingPhase()
+        {
+            // 每波必须从空白符线开始，等待玩家本波确认后才允许进入刷怪。
+            strokeConfirmedForCurrentWave = false;
+            ResolveStrokeInputReference();
+            EnterState(BattleState.Drawing, true, false);
+            strokeInput?.Redraw();
+        }
+
+        private IEnumerator WaitForStrokeConfirmation()
+        {
+            // 画符阶段没有倒计时自动出怪；确认事件才是进入战斗的唯一条件。
+            var loggedMissingInput = false;
+            while (!strokeConfirmedForCurrentWave || IsPaused)
+            {
+                ResolveStrokeInputReference();
+                if (strokeInput == null && !loggedMissingInput)
+                {
+                    Debug.LogError("WaveController requires a StrokeInputController before enemies can spawn.");
+                    loggedMissingInput = true;
+                }
+
+                yield return null;
+            }
+        }
+
+        private void ResolveStrokeInputReference()
+        {
+            if (strokeInput == null)
+            {
+                strokeInput = FindAnyObjectByType<StrokeInputController>();
+            }
+
+            RegisterStrokeInputListener();
+        }
+
+        private void RegisterStrokeInputListener()
+        {
+            if (strokeInput == null || strokeInputListenerRegistered)
+            {
+                return;
+            }
+
+            strokeInput.StrokeConfirmed += HandleStrokeConfirmedForWave;
+            strokeInput.StrokeCleared += HandleStrokeClearedForWave;
+            strokeInputListenerRegistered = true;
+        }
+
+        private void UnregisterStrokeInputListener()
+        {
+            if (strokeInput == null || !strokeInputListenerRegistered)
+            {
+                return;
+            }
+
+            strokeInput.StrokeConfirmed -= HandleStrokeConfirmedForWave;
+            strokeInput.StrokeCleared -= HandleStrokeClearedForWave;
+            strokeInputListenerRegistered = false;
+        }
+
+        private void HandleStrokeConfirmedForWave(RuneStroke stroke)
+        {
+            // 只接收普通波次 Drawing 状态下的有效确认，Boss 阶段重画不推动普通波次。
+            if (!DrawingEnabled || stroke == null || stroke.Points == null || stroke.Points.Length < 2)
+            {
+                return;
+            }
+
+            strokeConfirmedForCurrentWave = true;
+        }
+
+        private void HandleStrokeClearedForWave()
+        {
+            // 玩家在本波确认后又重画时，必须重新确认，避免无符线也开始出怪。
+            if (DrawingEnabled)
+            {
+                strokeConfirmedForCurrentWave = false;
+            }
+        }
+
         private IEnumerator WaitForSecondsOrPaused(float seconds)
         {
             // 逻辑等待会尊重波次暂停，暂停期间不累计 elapsed。
@@ -544,6 +631,7 @@ namespace OneStrokeDemon
         private void OnDestroy()
         {
             StopRunningWave();
+            UnregisterStrokeInputListener();
             if (hud != null)
             {
                 hud.Unbind();

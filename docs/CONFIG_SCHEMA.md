@@ -70,7 +70,7 @@
 | `stageName` | string | 是 | 关卡显示名。 | 当前为 `旧镇妖司`。 |
 | `blessingAfterWaveNumber` | int | 是 | 第几波结束后弹出法诀三选一。 | 当前为 `3`。 |
 | `wavePreviewSeconds` | float | 是 | 进入每波前的预告时长，单位秒。 | 不能为负数。 |
-| `drawingSeconds` | float | 是 | 普通波次自动绘制窗口时长，单位秒。 | 不能为负数；当前测试节奏很短。 |
+| `drawingSeconds` | float | 是 | 普通波次进入画符阶段后的最短停留时长，单位秒；到时后仍必须等待玩家点击确认才出怪。 | 不能为负数；设为 0 表示确认后可立刻出怪。 |
 | `resolvedSeconds` | float | 是 | 波次清场后的结算等待时长，单位秒。 | 不能为负数。 |
 | `cinnabarLength` | float | 是 | HUD 显示的朱砂长度占位值。 | 必须大于 0。 |
 | `shrineMaxHealth` | int | 是 | 神龛最大生命值。 | 必须大于 0。 |

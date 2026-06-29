@@ -41,13 +41,22 @@ namespace OneStrokeDemon.Tests
             Assert.That(bootstrap.BlessingPanel, Is.Not.Null);
             Assert.That(bootstrap.WaveController.TotalWaves, Is.EqualTo(6));
             Assert.That(bootstrap.WaveController.ConfiguredEnemyCount, Is.EqualTo(96));
+            var strokeInput = Object.FindAnyObjectByType<StrokeInputController>();
+            Assert.That(strokeInput, Is.Not.Null);
 
             try
             {
                 var deadline = Time.realtimeSinceStartup + 80f / Mathf.Max(1f, Time.timeScale);
+                var confirmedWaveNumber = 0;
                 while (!bootstrap.WaveController.BlessingChoicePending && Time.realtimeSinceStartup < deadline)
                 {
-                    // 等待波次控制器进入祝福选择状态。
+                    // 普通波现在必须等待玩家确认；测试用有效笔迹推进到祝福选择。
+                    if (bootstrap.WaveController.DrawingEnabled && bootstrap.WaveController.CurrentWaveNumber > confirmedWaveNumber)
+                    {
+                        ConfirmSimpleStroke(strokeInput);
+                        confirmedWaveNumber = bootstrap.WaveController.CurrentWaveNumber;
+                    }
+
                     yield return null;
                 }
 
@@ -77,6 +86,20 @@ namespace OneStrokeDemon.Tests
             {
                 Time.timeScale = previousTimeScale;
             }
+        }
+
+        private static void ConfirmSimpleStroke(StrokeInputController strokeInput)
+        {
+            // 测试笔迹放在远离路径的位置，只满足确认门槛，不主动影响波次平衡。
+            Assert.That(strokeInput.BeginStrokeAtScreen(WorldToScreen(new Vector3(0f, 4f, 0f))), Is.True);
+            Assert.That(strokeInput.AppendStrokeAtScreen(WorldToScreen(new Vector3(0.8f, 4f, 0f))), Is.True);
+            strokeInput.EndStroke();
+            Assert.That(strokeInput.Confirm(), Is.Not.Null);
+        }
+
+        private static Vector2 WorldToScreen(Vector3 worldPosition)
+        {
+            return Camera.main.WorldToScreenPoint(worldPosition);
         }
     }
 }
